@@ -1,10 +1,10 @@
 {
-  "latestVersionCode": 4,
-  "latestVersionName": "2.1.1",
+  "latestVersionCode": 5,
+  "latestVersionName": "2.1.2",
   "minSupportedVersionCode": 1,
   "releaseDate": "2026-12-13",
-  "fileSizeBytes": 18777146,
-  "sha256Checksum": "b6bc6f088f7b1da176df66855db7fb2d75f221e3ae780523aad8adea53964e84",
-  "officialDownloadUrl": "https://github.com/Mahadev91op/Verdant/releases/download/v2.1.1/Verdant-v2.1.1-release.apk",
-  "releaseNotes": "Verdant 2.1.1: Complete Auth upgrade (Google Sign-In fallback & diagnostics, Email/Password Sign-Up & Sign-In, Password Reset, and Offline Local Mode), Personalized Study Workspace, 30 Native Widgets, and Daily Reward once-per-day fix."
+  "fileSizeBytes": 18760762,
+  "sha256Checksum": "5dad6471d8bd584b37697b7cbaa5c80cf0fc986b8eafef7afad6ce0a885c1ba9",
+  "officialDownloadUrl": "https://github.com/Mahadev91op/Verdant/releases/download/v2.1.2/Verdant-v2.1.2-release.apk",
+  "releaseNotes": "Verdant 2.1.2: Compulsory Google Sign-In at launch, Personalized Study Workspace, 30 Native Android Home Screen Widgets, Daily Reward once-per-day fix, and responsive UI polish."
 }

@@ -130,7 +130,7 @@ fun onGoogleSignInClicked(
             Log.w("Auth", "Google Sign-In cancelled or rejected: ${e.message}", e)
             val msg = e.message.orEmpty()
             if (msg.contains("28444") || msg.contains("Developer", ignoreCase = true) || msg.contains("10:") || msg.contains("reauth", ignoreCase = true)) {
-                onAuthError("Google Sign-In failed verification (SHA-1/OAuth config). Please use Email Sign-Up below or register the APK SHA-1 in Firebase Console.")
+                onAuthError("Google Sign-In failed verification (SHA-1/OAuth config). Ensure this APK's SHA-1 is registered in Firebase Console and try again.")
             } else {
                 onAuthCancelled()
             }
