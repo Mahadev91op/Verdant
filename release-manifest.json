@@ -1,10 +1,10 @@
 {
-  "latestVersionCode": 2,
-  "latestVersionName": "2.0.0",
+  "latestVersionCode": 3,
+  "latestVersionName": "2.1.0",
   "minSupportedVersionCode": 1,
   "releaseDate": "2026-12-13",
   "fileSizeBytes": 0,
   "sha256Checksum": "REPLACE_WITH_ACTUAL_RELEASE_APK_SHA256_AFTER_SIGNING",
-  "officialDownloadUrl": "https://REPLACE_WITH_YOUR_VERIFIED_HTTPS_HOST/verdant-v2.0.0-release.apk",
-  "releaseNotes": "Verdant 2.0.0: 25 Native Android Home Screen Widgets (10 styles), 365 Active-Day Journey with Asia/Kolkata integrity, Offline-First sync & Local Mode, 10-Digit Public UID search, and scalable Garden viewport engine."
+  "officialDownloadUrl": "https://REPLACE_WITH_YOUR_VERIFIED_HTTPS_HOST/verdant-v2.1.0-release.apk",
+  "releaseNotes": "Verdant 2.1.0: Personalized Study Workspace (custom subjects, topic hierarchy, goals, reminders, analytics, calendar), 30 Native Android Home Screen Widgets, Daily Reward once-per-day integrity fix, streamlined Settings, and responsive UI polish."
 }

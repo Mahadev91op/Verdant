@@ -60,6 +60,7 @@ fun TodayAndHabitsScreen(
     val s = VerdantTheme.strings
     val context = LocalContext.current
     val todayKey = remember { DateUtils.todayDateKey() }
+    val isDailyRewardClaimedToday by viewModel.isDailyRewardClaimedToday.collectAsState()
 
     var showHabitsTab by remember { mutableStateOf(false) }
     var selectedHabitDateKey by remember { mutableStateOf(todayKey) }
@@ -390,7 +391,7 @@ fun TodayAndHabitsScreen(
                 }
 
                 // Daily Check-in Banner if unclaimed today
-                if (profile != null && profile.lastCheckInDate != todayKey) {
+                if (profile != null && !isDailyRewardClaimedToday) {
                     item {
                         Surface(
                             onClick = { viewModel.openDailyRewardDialog() },
@@ -1536,23 +1537,32 @@ private fun TaskEditorDialog(
                     modifier = Modifier.fillMaxWidth()
                 )
                 Text("Time Block", style = MaterialTheme.typography.labelMedium, color = c.onSurfaceMuted)
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                @OptIn(ExperimentalLayoutApi::class)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     TimeBlock.entries.forEach { tb ->
                         FilterChip(
                             selected = block == tb,
                             onClick = { block = tb },
-                            label = { Text(tb.label.take(4), maxLines = 1) },
-                            modifier = Modifier.weight(1f)
+                            label = { Text(tb.label, maxLines = 1, softWrap = false) }
                         )
                     }
                 }
                 Text("Priority", style = MaterialTheme.typography.labelMedium, color = c.onSurfaceMuted)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                @OptIn(ExperimentalLayoutApi::class)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     TaskPriority.entries.forEach { pr ->
                         FilterChip(
                             selected = priority == pr,
                             onClick = { priority = pr },
-                            label = { Text(pr.label) }
+                            label = { Text(pr.label, maxLines = 1, softWrap = false) }
                         )
                     }
                 }

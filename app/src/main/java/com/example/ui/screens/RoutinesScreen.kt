@@ -273,7 +273,12 @@ private fun RoutineEditorDialog(
                     modifier = Modifier.fillMaxWidth().testTag("routine_name_input")
                 )
                 Text("Template Slot", style = MaterialTheme.typography.labelMedium, color = c.onSurfaceMuted)
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
+                @OptIn(ExperimentalLayoutApi::class)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     RoutineSlot.entries.forEach { rs ->
                         FilterChip(
                             selected = slot == rs,
@@ -281,24 +286,30 @@ private fun RoutineEditorDialog(
                                 slot = rs
                                 startHour = (rs.defaultStartMin / 60L).toInt()
                             },
-                            label = { Text(rs.label.substringBefore(" ").take(5)) },
-                            modifier = Modifier.weight(1f)
+                            label = { Text(rs.label.substringBefore(" "), maxLines = 1, softWrap = false) }
                         )
                     }
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text("Start: ${DateUtils.formatMinutesToTimeLabel(startHour * 60)}", style = MaterialTheme.typography.bodyMedium)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        OutlinedButton(onClick = { startHour = (startHour - 1).coerceAtLeast(4) }, contentPadding = PaddingValues(horizontal = 10.dp)) { Text("-") }
-                        OutlinedButton(onClick = { startHour = (startHour + 1).coerceAtMost(22) }, contentPadding = PaddingValues(horizontal = 10.dp)) { Text("+") }
+                        OutlinedButton(onClick = { startHour = (startHour - 1).coerceAtLeast(4) }, contentPadding = PaddingValues(horizontal = 12.dp)) { Text("-") }
+                        OutlinedButton(onClick = { startHour = (startHour + 1).coerceAtMost(22) }, contentPadding = PaddingValues(horizontal = 12.dp)) { Text("+") }
                     }
                 }
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text("Length: ${durationMins}m", style = MaterialTheme.typography.bodyMedium)
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        listOf(30, 45, 60, 90).forEach { m ->
-                            FilterChip(selected = durationMins == m, onClick = { durationMins = m }, label = { Text("${m}m") })
-                        }
+                Text("Length: ${durationMins}m", style = MaterialTheme.typography.bodyMedium)
+                @OptIn(ExperimentalLayoutApi::class)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    listOf(30, 45, 60, 90).forEach { m ->
+                        FilterChip(
+                            selected = durationMins == m,
+                            onClick = { durationMins = m },
+                            label = { Text("${m}m", maxLines = 1, softWrap = false) }
+                        )
                     }
                 }
                 Text("Repeat Days", style = MaterialTheme.typography.labelMedium, color = c.onSurfaceMuted)

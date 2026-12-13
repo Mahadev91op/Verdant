@@ -412,7 +412,11 @@ data class CalendarEvent(
 @IgnoreExtraProperties
 data class StudySession(
     @DocumentId val id: String = "",
-    val subject: String = "History",
+    val ownerUserId: String = "",
+    val subject: String = "",
+    val subjectId: String = "",
+    val topicId: String = "",
+    val topicTitle: String = "",
     val mode: String = StudyMode.POMODORO.name,
     val durationMinutes: Long = 25L,
     val breakMinutes: Long = 0L,
@@ -421,6 +425,9 @@ data class StudySession(
     val startHour: Long = 9L,
     val timeRangeLabel: String = "",
     val notes: String = "",
+    val status: String = "COMPLETED",
+    val startedAtEpochMs: Long = 0L,
+    val endedAtEpochMs: Long = 0L,
     val sessionToken: String = "",
     @ServerTimestamp val createdAt: Timestamp? = null,
 )

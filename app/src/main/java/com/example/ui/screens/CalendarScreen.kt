@@ -37,6 +37,8 @@ fun CalendarScreen(
     tasks: List<DailyTask>,
     viewModel: VerdantViewModel,
     routines: List<Routine> = emptyList(),
+    studySessions: List<StudySession> = emptyList(),
+    studyGoals: List<StudyGoal> = emptyList(),
     onOpenHub: () -> Unit = {}
 ) {
     val c = VerdantTheme.colors
@@ -73,6 +75,15 @@ fun CalendarScreen(
 
     val todosForSelectedDay = remember(tasks, selectedDateKey) {
         tasks.filter { it.dateKey == selectedDateKey }
+    }
+
+    val studySessionsForDay = remember(studySessions, selectedDateKey) {
+        studySessions.filter { it.dateKey == selectedDateKey && it.status == "COMPLETED" }
+            .distinctBy { it.id.ifBlank { "${it.subject}_${it.timeRangeLabel}_${it.durationMinutes}" } }
+    }
+
+    val studyGoalsForDay = remember(studyGoals, selectedDateKey) {
+        studyGoals.filter { it.targetDate == selectedDateKey }
     }
 
     val nowMinutes = remember { DateUtils.currentMinutesOfDay() }
@@ -372,7 +383,10 @@ fun CalendarScreen(
                     modifier = Modifier.fillMaxWidth(),
                     contentPadding = PaddingValues(14.dp)
                 ) {
-                    if (eventsForSelectedDay.isEmpty() && routinesForSelectedDay.isEmpty() && (!showTodosOnTimeline || todosForSelectedDay.isEmpty())) {
+                    if (eventsForSelectedDay.isEmpty() && routinesForSelectedDay.isEmpty() &&
+                        studySessionsForDay.isEmpty() && studyGoalsForDay.isEmpty() &&
+                        (!showTodosOnTimeline || todosForSelectedDay.isEmpty())
+                    ) {
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -467,6 +481,94 @@ fun CalendarScreen(
                                 }
                             }
                             Spacer(Modifier.height(8.dp))
+                        }
+
+                        if (studySessionsForDay.isNotEmpty() || studyGoalsForDay.isNotEmpty()) {
+                            Spacer(Modifier.height(10.dp))
+                            HorizontalDivider(color = c.outlineSubtle)
+                            Spacer(Modifier.height(10.dp))
+                            Text(
+                                text = "STUDY ACTIVITY & GOALS",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = c.onSurfaceMuted
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            studySessionsForDay.forEach { sess ->
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = "${sess.durationMinutes}m",
+                                        style = MaterialTheme.typography.labelSmall.copy(fontFamily = RedHatMono),
+                                        color = c.secondaryText,
+                                        modifier = Modifier.width(48.dp)
+                                    )
+                                    Surface(
+                                        shape = RoundedCornerShape(10.dp),
+                                        color = c.secondarySoft,
+                                        border = BorderStroke(1.dp, c.secondary.copy(alpha = 0.25f)),
+                                        modifier = Modifier.weight(1f)
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Text(
+                                                text = sess.subject + if (sess.topicTitle.isNotBlank()) " • ${sess.topicTitle}" else "",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = c.secondaryText,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.weight(1f)
+                                            )
+                                            Text("Completed", style = MaterialTheme.typography.labelSmall, color = c.secondaryText)
+                                        }
+                                    }
+                                }
+                            }
+                            studyGoalsForDay.forEach { goal ->
+                                val isMissed = !goal.isCompleted && selectedDateKey < DateUtils.todayDateKey()
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = "Goal",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = if (isMissed) c.error else c.tertiaryText,
+                                        modifier = Modifier.width(48.dp)
+                                    )
+                                    Surface(
+                                        shape = RoundedCornerShape(10.dp),
+                                        color = if (isMissed) c.errorSoft else c.tertiarySoft,
+                                        modifier = Modifier.weight(1f)
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Text(
+                                                text = goal.title,
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = if (isMissed) c.error else c.tertiaryText,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.weight(1f)
+                                            )
+                                            Text(
+                                                text = if (goal.isCompleted) "Done" else if (isMissed) "Missed" else "Due",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = if (isMissed) c.error else c.tertiaryText
+                                            )
+                                        }
+                                    }
+                                }
+                            }
                         }
 
                         if (showTodosOnTimeline && todosForSelectedDay.isNotEmpty()) {

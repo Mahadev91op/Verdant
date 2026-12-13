@@ -6,6 +6,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -25,10 +27,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -54,6 +58,118 @@ enum class MainTab(
 }
 
 @Composable
+fun Modifier.verdantPressScale(
+    interactionSource: MutableInteractionSource,
+    enabled: Boolean = true
+): Modifier {
+    val reducedMotion = VerdantTheme.prefs.reducedMotion
+    if (!enabled || reducedMotion) return this
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (isPressed) 0.97f else 1f,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "press_scale"
+    )
+    return this.graphicsLayer {
+        scaleX = scale
+        scaleY = scale
+    }
+}
+
+/**
+ * Responsive primary button with guaranteed 48dp touch target, single-line non-clipping label,
+ * loading spinner state, and immediate press feedback.
+ */
+@Composable
+fun VerdantPrimaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    isLoading: Boolean = false,
+    leadingIcon: ImageVector? = null,
+    containerColor: Color = VerdantTheme.colors.primary,
+    contentColor: Color = VerdantTheme.colors.onPrimary,
+    cornerRadius: Dp = 14.dp
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    Button(
+        onClick = { if (!isLoading) onClick() },
+        enabled = enabled && !isLoading,
+        interactionSource = interactionSource,
+        shape = RoundedCornerShape(cornerRadius),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = containerColor,
+            contentColor = contentColor,
+            disabledContainerColor = containerColor.copy(alpha = 0.42f),
+            disabledContentColor = contentColor.copy(alpha = 0.7f)
+        ),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        modifier = modifier
+            .defaultMinSize(minHeight = 48.dp)
+            .verdantPressScale(interactionSource, enabled && !isLoading)
+    ) {
+        if (isLoading) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(18.dp),
+                color = contentColor,
+                strokeWidth = 2.dp
+            )
+            Spacer(Modifier.width(8.dp))
+        } else if (leadingIcon != null) {
+            Icon(leadingIcon, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+        }
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+@Composable
+fun VerdantOutlinedButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    leadingIcon: ImageVector? = null,
+    contentColor: Color = VerdantTheme.colors.onSurface,
+    borderColor: Color = VerdantTheme.colors.outlineSubtle,
+    cornerRadius: Dp = 14.dp
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    OutlinedButton(
+        onClick = onClick,
+        enabled = enabled,
+        interactionSource = interactionSource,
+        shape = RoundedCornerShape(cornerRadius),
+        border = BorderStroke(1.dp, borderColor),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = contentColor),
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
+        modifier = modifier
+            .defaultMinSize(minHeight = 48.dp)
+            .verdantPressScale(interactionSource, enabled)
+    ) {
+        if (leadingIcon != null) {
+            Icon(leadingIcon, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+        }
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+@Composable
 fun VerdantCard(
     modifier: Modifier = Modifier,
     containerColor: Color = VerdantTheme.colors.surfaceElevated,
@@ -64,9 +180,11 @@ fun VerdantCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     if (onClick != null) {
+        val interactionSource = remember { MutableInteractionSource() }
         Surface(
             onClick = onClick,
-            modifier = modifier,
+            interactionSource = interactionSource,
+            modifier = modifier.verdantPressScale(interactionSource, enabled = true),
             shape = RoundedCornerShape(cornerRadius),
             color = containerColor,
             border = BorderStroke(1.dp, borderColor),
@@ -313,13 +431,13 @@ fun VerdantBottomNavBar(
 @Composable
 fun DailyRewardModal(
     currentCycleDay: Int,
+    isClaiming: Boolean = false,
     onClaim: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val c = VerdantTheme.colors
     val nextDay = (currentCycleDay % 7) + 1
     val todayTier = DAILY_REWARD_CYCLE.first { it.day == nextDay }
-    var claiming by remember { mutableStateOf(false) }
 
     val reducedMotion = VerdantTheme.prefs.reducedMotion
     val pulse = if (reducedMotion) {
@@ -463,36 +581,24 @@ fun DailyRewardModal(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        OutlinedButton(
+                        VerdantOutlinedButton(
+                            text = "Later",
                             onClick = onDismiss,
+                            enabled = !isClaiming,
+                            contentColor = c.onSurfaceMuted,
+                            borderColor = c.outlineSubtle,
                             modifier = Modifier
                                 .weight(1f)
-                                .heightIn(min = 48.dp)
-                                .testTag("daily_reward_later_button"),
-                            shape = RoundedCornerShape(14.dp),
-                            border = BorderStroke(1.dp, c.outlineSubtle)
-                        ) {
-                            Text("Later", color = c.onSurfaceMuted)
-                        }
-                        Button(
-                            onClick = {
-                                if (!claiming) {
-                                    claiming = true
-                                    onClaim()
-                                }
-                            },
+                                .testTag("daily_reward_later_button")
+                        )
+                        VerdantPrimaryButton(
+                            text = if (isClaiming) "Claiming…" else "Claim Day $nextDay",
+                            onClick = onClaim,
+                            isLoading = isClaiming,
                             modifier = Modifier
                                 .weight(1.5f)
-                                .heightIn(min = 48.dp)
-                                .testTag("daily_reward_claim_button"),
-                            shape = RoundedCornerShape(14.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = c.primary,
-                                contentColor = c.onPrimary
-                            )
-                        ) {
-                            Text("Claim Day $nextDay", fontWeight = FontWeight.Bold)
-                        }
+                                .testTag("daily_reward_claim_button")
+                        )
                     }
                 }
             }

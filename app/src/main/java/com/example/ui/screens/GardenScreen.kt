@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.audio.ChimeSoundEngine
 import com.example.audio.NotificationHelper
@@ -362,7 +363,7 @@ fun GardenScreen(
                         ) {
                             Icon(Icons.Filled.WaterDrop, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("Water (-2)", style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                            Text("Water (-2)", style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
                         }
 
                         Button(
@@ -390,7 +391,7 @@ fun GardenScreen(
                             } else {
                                 "Bloom 550 XP"
                             }
-                            Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                            Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }

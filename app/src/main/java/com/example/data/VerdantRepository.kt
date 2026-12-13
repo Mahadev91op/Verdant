@@ -15,6 +15,7 @@ import com.google.firebase.firestore.firestoreSettings
 import com.google.firebase.firestore.persistentCacheSettings
 import com.google.firebase.firestore.snapshots
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.emitAll
@@ -534,7 +535,7 @@ class VerdantRepository(
             updates["activeDayCount"] = projectedActiveDay
             updates["lastActiveDayDate"] = today
         }
-        profileRef.update(updates).await()
+        withTimeoutOrNull(3_500L) { profileRef.update(updates).await() }
 
         // Record immutable idempotent ledger transactions when a transaction prefix is provided
         if (!ledgerTxPrefix.isNullOrBlank()) {
@@ -553,13 +554,15 @@ class VerdantRepository(
         if (xpDelta > 0L) {
             val targetPlotId = activePlotId ?: findFirstPlantedPlotId(uid)
             if (targetPlotId != null) {
-                plotsCol(uid).document(targetPlotId).update(
-                    mapOf(
-                        "treeXp" to FieldValue.increment(xpDelta),
-                        "lastWateredDate" to today,
-                        "updatedAt" to FieldValue.serverTimestamp()
-                    )
-                ).await()
+                withTimeoutOrNull(2_500L) {
+                    plotsCol(uid).document(targetPlotId).update(
+                        mapOf(
+                            "treeXp" to FieldValue.increment(xpDelta),
+                            "lastWateredDate" to today,
+                            "updatedAt" to FieldValue.serverTimestamp()
+                        )
+                    ).await()
+                }
             }
         }
 
@@ -1036,13 +1039,20 @@ class VerdantRepository(
         durationMinutes: Long,
         breakMinutes: Long = 0L,
         notes: String = "",
-        sessionToken: String = ""
+        sessionToken: String = "",
+        subjectId: String = "",
+        topicId: String = "",
+        topicTitle: String = "",
+        status: String = "COMPLETED",
+        startedAtEpochMs: Long = 0L,
+        endedAtEpochMs: Long = 0L
     ): Result<Pair<Long, Long>> {
-        val safeMinutes = durationMinutes.coerceIn(1L, 720L)
+        val isCompleted = status == "COMPLETED"
+        val safeMinutes = if (isCompleted) durationMinutes.coerceIn(1L, 720L) else durationMinutes.coerceIn(0L, 720L)
         val safeBreak = breakMinutes.coerceIn(0L, 180L)
-        // Proportional reward anchored at 30 mins => +25 XP & +3 Water Drops (minimum +5 XP, +1 Drop)
-        val xpEarned = ((safeMinutes * 25L) / 30L).coerceAtLeast(5L).coerceAtMost(2000L)
-        val dropsEarned = ((safeMinutes * 3L) / 30L).coerceAtLeast(1L).coerceAtMost(30L)
+        // Proportional reward anchored at 30 mins => +25 XP & +3 Water Drops (0 for cancelled/interrupted)
+        val xpEarned = if (isCompleted) ((safeMinutes * 25L) / 30L).coerceAtLeast(5L).coerceAtMost(2000L) else 0L
+        val dropsEarned = if (isCompleted) ((safeMinutes * 3L) / 30L).coerceAtLeast(1L).coerceAtMost(30L) else 0L
         val today = DateUtils.todayDateKey()
         val startHour = DateUtils.currentHourOfDay().toLong().coerceIn(0L, 23L)
         val rangeLabel = DateUtils.formatSessionRangeFromNow(safeMinutes.toInt()).take(40)
@@ -1053,8 +1063,8 @@ class VerdantRepository(
             // Deterministic document ID when sessionToken is provided prevents duplicate session completion
             val safeToken = sessionToken.replace(Regex("[^a-zA-Z0-9_\\-]"), "").take(60)
             val ref = if (safeToken.isNotBlank()) {
-                val existing = sessionsCol(uid).document(safeToken).get().await()
-                if (existing.exists()) {
+                val existing = withTimeoutOrNull(2_500L) { sessionsCol(uid).document(safeToken).get().await() }
+                if (existing?.exists() == true) {
                     return Result.success(Pair(0L, 0L))
                 }
                 sessionsCol(uid).document(safeToken)
@@ -1063,7 +1073,11 @@ class VerdantRepository(
             }
             docPath = ref.path
             val data = buildMap<String, Any> {
-                put("subject", subject.trim().ifBlank { "General Study" }.take(40))
+                put("ownerUserId", uid)
+                put("subject", subject.trim().ifBlank { "General Study" }.take(60))
+                if (subjectId.isNotBlank()) put("subjectId", subjectId.take(128))
+                if (topicId.isNotBlank()) put("topicId", topicId.take(128))
+                if (topicTitle.isNotBlank()) put("topicTitle", topicTitle.take(120))
                 put("mode", mode.name)
                 put("durationMinutes", safeMinutes)
                 put("breakMinutes", safeBreak)
@@ -1072,21 +1086,26 @@ class VerdantRepository(
                 put("startHour", startHour)
                 put("timeRangeLabel", rangeLabel)
                 put("notes", notes.trim().take(300))
+                put("status", status)
+                if (startedAtEpochMs > 0L) put("startedAtEpochMs", startedAtEpochMs)
+                if (endedAtEpochMs > 0L) put("endedAtEpochMs", endedAtEpochMs)
                 if (safeToken.isNotBlank()) put("sessionToken", safeToken)
                 put("createdAt", FieldValue.serverTimestamp())
             }
-            ref.set(data).await()
+            withTimeoutOrNull(3_500L) { ref.set(data).await() }
 
-            awardCurrencyAndGrowTree(
-                uid = uid,
-                xpDelta = xpEarned,
-                dropsDelta = dropsEarned,
-                studyMinutesDelta = safeMinutes,
-                activityIncrement = 1L,
-                ledgerTxPrefix = "study_${ref.id}",
-                ledgerSource = "STUDY_SESSION",
-                ledgerDescription = "${safeMinutes}m ${subject.take(30)} focus"
-            )
+            if (isCompleted && xpEarned > 0L) {
+                awardCurrencyAndGrowTree(
+                    uid = uid,
+                    xpDelta = xpEarned,
+                    dropsDelta = dropsEarned,
+                    studyMinutesDelta = safeMinutes,
+                    activityIncrement = 1L,
+                    ledgerTxPrefix = "study_${ref.id}",
+                    ledgerSource = "STUDY_SESSION",
+                    ledgerDescription = "${safeMinutes}m ${subject.take(30)} focus"
+                )
+            }
             Result.success(Pair(xpEarned, dropsEarned))
         } catch (e: CancellationException) {
             throw e
@@ -1258,13 +1277,32 @@ class VerdantRepository(
         val docPath = "users/$userId"
         return try {
             val uid = checkOwnership(userId)
-            userDoc(uid).update(
-                mapOf(
-                    "lastCheckInDate" to today,
-                    "checkInCycleDay" to nextDayIndex.toLong(),
-                    "updatedAt" to FieldValue.serverTimestamp()
-                )
-            ).await()
+            val existingLedger = runCatching {
+                withTimeoutOrNull(2_500L) {
+                    ledgerCol(uid).document("checkin_${today}_xp").get().await()
+                }
+            }.getOrNull()
+            if (existingLedger?.exists() == true) {
+                // Heal stale lastCheckInDate if ledger already recorded today's check-in
+                withTimeoutOrNull(2_500L) {
+                    userDoc(uid).update(
+                        mapOf(
+                            "lastCheckInDate" to today,
+                            "updatedAt" to FieldValue.serverTimestamp()
+                        )
+                    ).await()
+                }
+                return Result.failure(IllegalStateException("Today's reward was already claimed"))
+            }
+            withTimeoutOrNull(3_500L) {
+                userDoc(uid).update(
+                    mapOf(
+                        "lastCheckInDate" to today,
+                        "checkInCycleDay" to nextDayIndex.toLong(),
+                        "updatedAt" to FieldValue.serverTimestamp()
+                    )
+                ).await()
+            }
             awardCurrencyAndGrowTree(
                 uid = uid,
                 xpDelta = tier.xp.toLong(),

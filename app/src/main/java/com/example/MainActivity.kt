@@ -36,6 +36,7 @@ import com.example.ui.components.VerdantBottomNavBar
 import com.example.ui.screens.*
 import com.example.ui.theme.VerdantTheme
 import com.example.ui.viewmodel.EcosystemViewModel
+import com.example.ui.viewmodel.StudyViewModel
 import com.example.ui.viewmodel.UiState
 import com.example.ui.viewmodel.VerdantViewModel
 import com.google.firebase.Firebase
@@ -225,6 +226,18 @@ private fun AuthenticatedVerdantShell(
         }
     )
 
+    val studyViewModel: StudyViewModel = viewModel(
+        key = "study_$uid",
+        factory = viewModelFactory {
+            initializer {
+                StudyViewModel(
+                    repository = StudyRepository(appContext),
+                    currentUserId = uid
+                )
+            }
+        }
+    )
+
     val isOnline by connectivityFlow.collectAsStateWithLifecycle(initialValue = true)
     val syncStatus by viewModel.syncStatus.collectAsStateWithLifecycle()
 
@@ -242,6 +255,7 @@ private fun AuthenticatedVerdantShell(
     val timerState by viewModel.timerState.collectAsStateWithLifecycle()
     val feedbackMessage by viewModel.feedbackMessage.collectAsStateWithLifecycle()
     val showDailyRewardDialog by viewModel.showDailyRewardDialog.collectAsStateWithLifecycle()
+    val isClaimingDailyReward by viewModel.isClaimingDailyReward.collectAsStateWithLifecycle()
 
     val goalsState by ecosystemViewModel.goalsState.collectAsStateWithLifecycle()
     val skillsState by ecosystemViewModel.skillsState.collectAsStateWithLifecycle()
@@ -250,6 +264,17 @@ private fun AuthenticatedVerdantShell(
     val achievementsState by ecosystemViewModel.achievementsState.collectAsStateWithLifecycle()
     val notesState by ecosystemViewModel.notesState.collectAsStateWithLifecycle()
     val ecoFeedback by ecosystemViewModel.feedbackMessage.collectAsStateWithLifecycle()
+
+    val studySubjectsState by studyViewModel.subjectsState.collectAsStateWithLifecycle()
+    val studyTopicsState by studyViewModel.topicsState.collectAsStateWithLifecycle()
+    val studyGoalsState by studyViewModel.goalsState.collectAsStateWithLifecycle()
+    val studyRemindersState by studyViewModel.remindersState.collectAsStateWithLifecycle()
+    val studyFeedback by studyViewModel.feedbackMessage.collectAsStateWithLifecycle()
+
+    val studySubjects = (studySubjectsState as? UiState.Success)?.data ?: emptyList()
+    val studyTopics = (studyTopicsState as? UiState.Success)?.data ?: emptyList()
+    val studyGoals = (studyGoalsState as? UiState.Success)?.data ?: emptyList()
+    val studyReminders = (studyRemindersState as? UiState.Success)?.data ?: emptyList()
 
     val profile = (profileState as? UiState.Success)?.data
     val tasks = (tasksState as? UiState.Success)?.data ?: emptyList()
@@ -501,6 +526,12 @@ private fun AuthenticatedVerdantShell(
         ecosystemViewModel.dismissFeedback()
     }
 
+    LaunchedEffect(studyFeedback) {
+        val msg = studyFeedback ?: return@LaunchedEffect
+        snackbarHostState.showSnackbar(message = msg, duration = SnackbarDuration.Short)
+        studyViewModel.dismissFeedback()
+    }
+
     // Play chosen botanical chime & post local notification when a focus block completes
     LaunchedEffect(uid) {
         viewModel.timerCompletedEvent.collect { (subject, minutes) ->
@@ -542,13 +573,23 @@ private fun AuthenticatedVerdantShell(
         onDispose {}
     }
 
+    val systemReducedMotion = remember(context) {
+        runCatching {
+            android.provider.Settings.Global.getFloat(
+                context.contentResolver,
+                android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
+                1f
+            ) == 0f
+        }.getOrDefault(false)
+    }
+
     VerdantTheme(
         darkTheme = darkThemeEnabled,
-        accentTheme = profile?.accentTheme ?: "EMERALD",
-        fontScaleMode = profile?.fontScaleMode ?: "DEFAULT",
-        compactLayout = profile?.compactLayout ?: false,
-        reducedMotion = profile?.reducedMotion ?: false,
-        hapticsEnabled = profile?.hapticsEnabled ?: true,
+        accentTheme = "EMERALD",
+        fontScaleMode = "DEFAULT",
+        compactLayout = false,
+        reducedMotion = systemReducedMotion,
+        hapticsEnabled = true,
         languageCode = profile?.languageCode ?: "en"
     ) {
         val c = VerdantTheme.colors
@@ -560,6 +601,14 @@ private fun AuthenticatedVerdantShell(
                 .background(c.surfaceCanvas)
         ) {
             val useNavRail = maxWidth >= 600.dp
+            val autoCompact = maxWidth < 380.dp
+            CompositionLocalProvider(
+                com.example.ui.theme.LocalVerdantPrefs provides VerdantTheme.prefs.copy(
+                    compactLayout = autoCompact,
+                    reducedMotion = systemReducedMotion,
+                    hapticsEnabled = true
+                )
+            ) {
 
             Scaffold(
                 containerColor = c.surfaceCanvas,
@@ -904,6 +953,8 @@ private fun AuthenticatedVerdantShell(
                                                 tasks = tasks,
                                                 viewModel = viewModel,
                                                 routines = routines,
+                                                studySessions = studySessions,
+                                                studyGoals = studyGoals,
                                                 onOpenHub = { navigateOverlay(OverlayScreen.HUB) }
                                             )
 
@@ -923,7 +974,12 @@ private fun AuthenticatedVerdantShell(
                                             MainTab.STUDY -> StudyScreen(
                                                 timerState = timerState,
                                                 sessions = studySessions,
-                                                viewModel = viewModel
+                                                viewModel = viewModel,
+                                                subjects = studySubjects,
+                                                topics = studyTopics,
+                                                studyGoals = studyGoals,
+                                                studyReminders = studyReminders,
+                                                studyViewModel = studyViewModel
                                             )
 
                                             MainTab.ANALYTICS -> AnalyticsScreen(
@@ -951,6 +1007,7 @@ private fun AuthenticatedVerdantShell(
                 val cycleDay = (profile?.checkInCycleDay ?: 0L).toInt()
                 DailyRewardModal(
                     currentCycleDay = cycleDay,
+                    isClaiming = isClaimingDailyReward,
                     onClaim = {
                         viewModel.claimDailyReward {
                             if (profile?.soundEnabled != false) {
@@ -959,9 +1016,7 @@ private fun AuthenticatedVerdantShell(
                                 )
                                 ChimeSoundEngine.play(sound)
                             }
-                            if (profile?.hapticsEnabled != false) {
-                                NotificationHelper.lightHaptic(context)
-                            }
+                            NotificationHelper.lightHaptic(context)
                         }
                     },
                     onDismiss = { viewModel.dismissDailyRewardDialog() }
@@ -1038,6 +1093,7 @@ private fun AuthenticatedVerdantShell(
                     }
                 )
             }
+        }
         }
     }
 }

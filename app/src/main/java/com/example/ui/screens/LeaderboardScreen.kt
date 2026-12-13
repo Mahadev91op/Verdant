@@ -78,6 +78,7 @@ fun LeaderboardScreen(
     val c = VerdantTheme.colors
     var selectedMetric by remember { mutableStateOf(LeaderboardMetric.WEEKLY_XP) }
     var uidQuery by remember { mutableStateOf("") }
+    var visibleLimit by remember { mutableIntStateOf(20) }
 
     val sortedEntries = remember(entries, selectedMetric) {
         entries.filter { it.publicVisible || it.userId == currentUserId }.sortedWith(
@@ -96,14 +97,14 @@ fun LeaderboardScreen(
         )
     }
 
-    val top20 = remember(sortedEntries) { sortedEntries.take(20) }
+    val top20 = remember(sortedEntries, visibleLimit) { sortedEntries.take(visibleLimit) }
     val podiumEntries = remember(top20) { top20.take(3) }
     val listEntries = remember(top20) { if (top20.size > 3) top20.drop(3) else emptyList() }
     val currentUserRankIndex = remember(sortedEntries, currentUserId) {
         sortedEntries.indexOfFirst { it.userId == currentUserId }
     }
-    val pinnedUserOutsideTop20 = remember(sortedEntries, currentUserRankIndex) {
-        if (currentUserRankIndex >= 20) sortedEntries[currentUserRankIndex] else null
+    val pinnedUserOutsideTop20 = remember(sortedEntries, currentUserRankIndex, visibleLimit) {
+        if (currentUserRankIndex >= visibleLimit) sortedEntries[currentUserRankIndex] else null
     }
 
     Column(
@@ -355,6 +356,17 @@ fun LeaderboardScreen(
                             metric = selectedMetric,
                             isCurrentUser = entry.userId == currentUserId
                         )
+                    }
+                    if (sortedEntries.size > visibleLimit) {
+                        item(key = "lb_load_more") {
+                            OutlinedButton(
+                                onClick = { visibleLimit += 20 },
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp)
+                            ) {
+                                Text("Load More (${sortedEntries.size - visibleLimit} remaining)")
+                            }
+                        }
                     }
                 }
 

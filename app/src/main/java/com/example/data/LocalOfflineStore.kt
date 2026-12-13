@@ -99,6 +99,30 @@ class LocalOfflineStore(private val context: Context) {
         context.offlineSyncDataStore.edit { it[KEY_LOCAL_ONLY_MODE] = enabled }
     }
 
+    suspend fun getDailyRewardClaimedDate(userId: String): String {
+        val key = stringPreferencesKey("daily_reward_claimed_${userId.take(64)}")
+        return context.offlineSyncDataStore.data.first()[key].orEmpty()
+    }
+
+    suspend fun getDailyRewardDismissedDate(userId: String): String {
+        val key = stringPreferencesKey("daily_reward_dismissed_${userId.take(64)}")
+        return context.offlineSyncDataStore.data.first()[key].orEmpty()
+    }
+
+    suspend fun recordDailyRewardClaimed(userId: String, dateKey: String) {
+        val claimedKey = stringPreferencesKey("daily_reward_claimed_${userId.take(64)}")
+        val dismissedKey = stringPreferencesKey("daily_reward_dismissed_${userId.take(64)}")
+        context.offlineSyncDataStore.edit {
+            it[claimedKey] = dateKey
+            it[dismissedKey] = dateKey
+        }
+    }
+
+    suspend fun recordDailyRewardDismissed(userId: String, dateKey: String) {
+        val dismissedKey = stringPreferencesKey("daily_reward_dismissed_${userId.take(64)}")
+        context.offlineSyncDataStore.edit { it[dismissedKey] = dateKey }
+    }
+
     suspend fun loadBundle(): LocalOfflineProfileBundle = withContext(Dispatchers.IO) {
         val deviceId = getOrCreateDeviceId()
         val file = bundleFile()

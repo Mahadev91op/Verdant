@@ -14,7 +14,10 @@ private val Context.verdantTimerStore by preferencesDataStore(name = "verdant_ti
 data class PersistedTimerSnapshot(
     val userId: String = "",
     val modeName: String = StudyMode.POMODORO.name,
-    val subject: String = "History",
+    val subject: String = "",
+    val subjectId: String = "",
+    val topicId: String = "",
+    val topicTitle: String = "",
     val notes: String = "",
     val focusMinutes: Int = 25,
     val breakMinutes: Int = 5,
@@ -35,6 +38,9 @@ class TimerPersistenceStore(private val context: Context) {
         val USER_ID = stringPreferencesKey("timer_user_id")
         val MODE = stringPreferencesKey("timer_mode")
         val SUBJECT = stringPreferencesKey("timer_subject")
+        val SUBJECT_ID = stringPreferencesKey("timer_subject_id")
+        val TOPIC_ID = stringPreferencesKey("timer_topic_id")
+        val TOPIC_TITLE = stringPreferencesKey("timer_topic_title")
         val NOTES = stringPreferencesKey("timer_notes")
         val FOCUS_MIN = intPreferencesKey("timer_focus_min")
         val BREAK_MIN = intPreferencesKey("timer_break_min")
@@ -52,6 +58,9 @@ class TimerPersistenceStore(private val context: Context) {
                 prefs[Keys.USER_ID] = snapshot.userId
                 prefs[Keys.MODE] = snapshot.modeName
                 prefs[Keys.SUBJECT] = snapshot.subject
+                prefs[Keys.SUBJECT_ID] = snapshot.subjectId
+                prefs[Keys.TOPIC_ID] = snapshot.topicId
+                prefs[Keys.TOPIC_TITLE] = snapshot.topicTitle
                 prefs[Keys.NOTES] = snapshot.notes
                 prefs[Keys.FOCUS_MIN] = snapshot.focusMinutes
                 prefs[Keys.BREAK_MIN] = snapshot.breakMinutes
@@ -76,7 +85,10 @@ class TimerPersistenceStore(private val context: Context) {
             PersistedTimerSnapshot(
                 userId = savedUid,
                 modeName = prefs[Keys.MODE] ?: StudyMode.POMODORO.name,
-                subject = prefs[Keys.SUBJECT] ?: "History",
+                subject = prefs[Keys.SUBJECT] ?: "",
+                subjectId = prefs[Keys.SUBJECT_ID] ?: "",
+                topicId = prefs[Keys.TOPIC_ID] ?: "",
+                topicTitle = prefs[Keys.TOPIC_TITLE] ?: "",
                 notes = prefs[Keys.NOTES] ?: "",
                 focusMinutes = prefs[Keys.FOCUS_MIN] ?: 25,
                 breakMinutes = prefs[Keys.BREAK_MIN] ?: 5,

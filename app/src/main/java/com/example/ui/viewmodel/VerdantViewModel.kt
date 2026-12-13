@@ -20,7 +20,10 @@ sealed interface UiState<out T> {
 
 data class StudyTimerState(
     val mode: StudyMode = StudyMode.POMODORO,
-    val subject: String = "History",
+    val subject: String = "",
+    val subjectId: String = "",
+    val topicId: String = "",
+    val topicTitle: String = "",
     val sessionNotes: String = "",
     val pomodoroFocusMinutes: Int = 25,
     val pomodoroBreakMinutes: Int = 5,
@@ -157,7 +160,21 @@ class VerdantViewModel(
 
     private val _showDailyRewardDialog = MutableStateFlow(false)
     val showDailyRewardDialog: StateFlow<Boolean> = _showDailyRewardDialog.asStateFlow()
+    private val _isClaimingDailyReward = MutableStateFlow(false)
+    val isClaimingDailyReward: StateFlow<Boolean> = _isClaimingDailyReward.asStateFlow()
+    private val _localDailyClaimedDate = MutableStateFlow("")
+    private val _localDailyDismissedDate = MutableStateFlow("")
+    private val _dailyPrefsLoaded = MutableStateFlow(localOfflineStore == null)
     private var dailyRewardDismissedThisSession = false
+
+    val isDailyRewardClaimedToday: StateFlow<Boolean> = combine(
+        profileState,
+        _localDailyClaimedDate
+    ) { state, localClaimed ->
+        val today = DateUtils.todayDateKey()
+        val profile = (state as? UiState.Success)?.data
+        (profile?.lastCheckInDate == today) || (localClaimed == today)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), false)
 
     private val _timerCompletedEvent = MutableSharedFlow<Pair<String, Long>>(extraBufferCapacity = 2)
     val timerCompletedEvent: SharedFlow<Pair<String, Long>> = _timerCompletedEvent.asSharedFlow()
@@ -213,12 +230,35 @@ class VerdantViewModel(
         viewModelScope.launch {
             restorePersistedTimerIfAny()
         }
-        // Automatically trigger Daily Check-In modal once per calendar day
+        // Load persisted local daily-reward state before evaluating auto-prompt
         viewModelScope.launch {
-            profileState.collect { state ->
+            localOfflineStore?.let { store ->
+                _localDailyClaimedDate.value = store.getDailyRewardClaimedDate(currentUserId)
+                _localDailyDismissedDate.value = store.getDailyRewardDismissedDate(currentUserId)
+            }
+            _dailyPrefsLoaded.value = true
+        }
+        // Automatically trigger Daily Check-In modal at most once per calendar day
+        viewModelScope.launch {
+            combine(
+                profileState,
+                _dailyPrefsLoaded,
+                _localDailyClaimedDate,
+                _localDailyDismissedDate
+            ) { state, prefsLoaded, localClaimed, localDismissed ->
+                Triple(state, prefsLoaded, localClaimed to localDismissed)
+            }.collect { (state, prefsLoaded, localDates) ->
+                if (!prefsLoaded) return@collect
                 val profile = (state as? UiState.Success)?.data ?: return@collect
                 val today = DateUtils.todayDateKey()
-                if (!dailyRewardDismissedThisSession && profile.lastCheckInDate != today) {
+                val (localClaimed, localDismissed) = localDates
+                if (profile.lastCheckInDate == today) {
+                    if (localClaimed != today) {
+                        _localDailyClaimedDate.value = today
+                        localOfflineStore?.recordDailyRewardClaimed(currentUserId, today)
+                    }
+                    _showDailyRewardDialog.value = false
+                } else if (!dailyRewardDismissedThisSession && localClaimed != today && localDismissed != today) {
                     _showDailyRewardDialog.value = true
                 }
             }
@@ -240,6 +280,9 @@ class VerdantViewModel(
             val restored = StudyTimerState(
                 mode = mode,
                 subject = snap.subject,
+                subjectId = snap.subjectId,
+                topicId = snap.topicId,
+                topicTitle = snap.topicTitle,
                 sessionNotes = snap.notes,
                 pomodoroFocusMinutes = snap.focusMinutes,
                 pomodoroBreakMinutes = snap.breakMinutes,
@@ -255,6 +298,9 @@ class VerdantViewModel(
             _timerState.value = StudyTimerState(
                 mode = mode,
                 subject = snap.subject,
+                subjectId = snap.subjectId,
+                topicId = snap.topicId,
+                topicTitle = snap.topicTitle,
                 sessionNotes = snap.notes,
                 pomodoroFocusMinutes = snap.focusMinutes,
                 pomodoroBreakMinutes = snap.breakMinutes,
@@ -284,6 +330,9 @@ class VerdantViewModel(
                         userId = currentUserId,
                         modeName = state.mode.name,
                         subject = state.subject,
+                        subjectId = state.subjectId,
+                        topicId = state.topicId,
+                        topicTitle = state.topicTitle,
                         notes = state.sessionNotes,
                         focusMinutes = state.pomodoroFocusMinutes,
                         breakMinutes = state.pomodoroBreakMinutes,
@@ -304,32 +353,66 @@ class VerdantViewModel(
     }
 
     fun openDailyRewardDialog() {
+        val today = DateUtils.todayDateKey()
+        val profile = (profileState.value as? UiState.Success)?.data
+        if (profile?.lastCheckInDate == today || _localDailyClaimedDate.value == today) {
+            _feedbackMessage.value = "Today's daily reward has already been claimed!"
+            return
+        }
         _showDailyRewardDialog.value = true
     }
 
     fun dismissDailyRewardDialog() {
+        val today = DateUtils.todayDateKey()
         dailyRewardDismissedThisSession = true
+        _localDailyDismissedDate.value = today
         _showDailyRewardDialog.value = false
+        viewModelScope.launch {
+            localOfflineStore?.recordDailyRewardDismissed(currentUserId, today)
+        }
     }
 
     fun claimDailyReward(onSuccess: (DailyRewardTier) -> Unit = {}) {
         val profile = (profileState.value as? UiState.Success)?.data ?: return
+        val today = DateUtils.todayDateKey()
+        if (profile.lastCheckInDate == today || _localDailyClaimedDate.value == today) {
+            dailyRewardDismissedThisSession = true
+            _showDailyRewardDialog.value = false
+            _feedbackMessage.value = "Today's daily reward has already been claimed!"
+            return
+        }
+        if (_isClaimingDailyReward.value) return
+        _isClaimingDailyReward.value = true
         viewModelScope.launch {
-            repository.claimDailyCheckIn(currentUserId, profile)
-                .onSuccess { tier ->
-                    dailyRewardDismissedThisSession = true
-                    _showDailyRewardDialog.value = false
-                    val bonus = buildString {
-                        append("Day ${tier.day} claimed! +${tier.xp} XP, +${tier.drops} Drops")
-                        if (tier.coins > 0) append(", +${tier.coins} Coins")
-                        if (tier.freezeTokens > 0) append(", +${tier.freezeTokens} Streak Freeze")
+            try {
+                repository.claimDailyCheckIn(currentUserId, profile)
+                    .onSuccess { tier ->
+                        dailyRewardDismissedThisSession = true
+                        _localDailyClaimedDate.value = today
+                        _localDailyDismissedDate.value = today
+                        localOfflineStore?.recordDailyRewardClaimed(currentUserId, today)
+                        _showDailyRewardDialog.value = false
+                        val bonus = buildString {
+                            append("Day ${tier.day} claimed! +${tier.xp} XP, +${tier.drops} Drops")
+                            if (tier.coins > 0) append(", +${tier.coins} Coins")
+                            if (tier.freezeTokens > 0) append(", +${tier.freezeTokens} Streak Freeze")
+                        }
+                        _feedbackMessage.value = bonus
+                        onSuccess(tier)
                     }
-                    _feedbackMessage.value = bonus
-                    onSuccess(tier)
-                }
-                .onFailure { err ->
-                    _feedbackMessage.value = err.localizedMessage ?: "Could not claim daily reward"
-                }
+                    .onFailure { err ->
+                        val msg = err.localizedMessage ?: "Could not claim daily reward"
+                        if (msg.contains("already claimed", ignoreCase = true)) {
+                            dailyRewardDismissedThisSession = true
+                            _localDailyClaimedDate.value = today
+                            localOfflineStore?.recordDailyRewardClaimed(currentUserId, today)
+                            _showDailyRewardDialog.value = false
+                        }
+                        _feedbackMessage.value = msg
+                    }
+            } finally {
+                _isClaimingDailyReward.value = false
+            }
         }
     }
 
@@ -508,8 +591,19 @@ class VerdantViewModel(
         persistTimerState(updated)
     }
 
-    fun selectStudySubject(subject: String) {
-        _timerState.update { it.copy(subject = subject) }
+    fun selectStudySubject(subject: String, subjectId: String = "") {
+        _timerState.update {
+            it.copy(
+                subject = subject,
+                subjectId = subjectId,
+                topicId = if (it.subjectId == subjectId) it.topicId else "",
+                topicTitle = if (it.subjectId == subjectId) it.topicTitle else ""
+            )
+        }
+    }
+
+    fun selectStudyTopic(topicId: String, topicTitle: String) {
+        _timerState.update { it.copy(topicId = topicId, topicTitle = topicTitle) }
     }
 
     fun updateSessionNotes(notes: String) {
@@ -619,15 +713,51 @@ class VerdantViewModel(
         persistTimerState(updated)
     }
 
+    fun cancelTimerSession() {
+        val s = _timerState.value
+        val elapsedSec = if (s.isRunning && s.startedAtEpochMs != null) {
+            s.accumulatedSecondsBeforeRun + ((System.currentTimeMillis() - s.startedAtEpochMs) / 1000L).coerceAtLeast(0L)
+        } else {
+            s.accumulatedSecondsBeforeRun
+        }
+        if (elapsedSec >= 60L && !s.isBreakPhase) {
+            val token = s.sessionToken.ifBlank { "cancel_${System.currentTimeMillis()}" }
+            logStudySession(
+                subject = s.subject.ifBlank { "General Study" },
+                mode = s.mode,
+                durationMinutes = (elapsedSec / 60L).coerceAtLeast(1L),
+                breakMinutes = 0L,
+                notes = s.sessionNotes,
+                sessionToken = token,
+                subjectId = s.subjectId,
+                topicId = s.topicId,
+                topicTitle = s.topicTitle,
+                status = "CANCELLED"
+            )
+        }
+        resetTimer()
+    }
+
     fun skipOrFinishSession() {
         val s = _timerState.value
+        val subjName = s.subject.ifBlank { "General Study" }
         if (s.mode == StudyMode.STOPWATCH) {
             pauseTimer()
             val updated = _timerState.value
             val mins = (updated.stopwatchElapsedSeconds / 60L).coerceAtLeast(1L)
             if (updated.stopwatchElapsedSeconds >= 10L) {
                 val token = updated.sessionToken.ifBlank { "sw_${System.currentTimeMillis()}" }
-                logStudySession(updated.subject, StudyMode.STOPWATCH, mins, 0L, updated.sessionNotes, token)
+                logStudySession(
+                    subject = subjName,
+                    mode = StudyMode.STOPWATCH,
+                    durationMinutes = mins,
+                    breakMinutes = 0L,
+                    notes = updated.sessionNotes,
+                    sessionToken = token,
+                    subjectId = updated.subjectId,
+                    topicId = updated.topicId,
+                    topicTitle = updated.topicTitle
+                )
                 resetTimer()
             } else {
                 _feedbackMessage.value = "Study for at least 10 seconds to save session"
@@ -641,12 +771,23 @@ class VerdantViewModel(
         timerJob?.cancel()
         timerJob = null
         val wasFocus = !state.isBreakPhase
+        val subjName = state.subject.ifBlank { "General Study" }
         val token = state.sessionToken.ifBlank { "focus_${System.currentTimeMillis()}" }
         if (wasFocus && completedTokens.add(token)) {
             val mins = state.pomodoroFocusMinutes.toLong()
             val breakMins = if (state.mode == StudyMode.POMODORO) state.pomodoroBreakMinutes.toLong() else 0L
-            logStudySession(state.subject, state.mode, mins, breakMins, state.sessionNotes, token)
-            _timerCompletedEvent.tryEmit(Pair(state.subject, mins))
+            logStudySession(
+                subject = subjName,
+                mode = state.mode,
+                durationMinutes = mins,
+                breakMinutes = breakMins,
+                notes = state.sessionNotes,
+                sessionToken = token,
+                subjectId = state.subjectId,
+                topicId = state.topicId,
+                topicTitle = state.topicTitle
+            )
+            _timerCompletedEvent.tryEmit(Pair(subjName, mins))
         }
         val nextIsBreak = wasFocus && state.pomodoroBreakMinutes > 0
         val nextSessionIdx = if (wasFocus) state.sessionIndex else ((state.sessionIndex % 4) + 1)
@@ -671,13 +812,33 @@ class VerdantViewModel(
         durationMinutes: Long,
         breakMinutes: Long = 0L,
         notes: String = "",
-        sessionToken: String = ""
+        sessionToken: String = "",
+        subjectId: String = "",
+        topicId: String = "",
+        topicTitle: String = "",
+        status: String = "COMPLETED"
     ) {
+        val safeSubj = subject.trim().ifBlank { "General Study" }
         viewModelScope.launch {
-            repository.recordStudySession(currentUserId, subject, mode, durationMinutes, breakMinutes, notes, sessionToken)
+            repository.recordStudySession(
+                userId = currentUserId,
+                subject = safeSubj,
+                mode = mode,
+                durationMinutes = durationMinutes,
+                breakMinutes = breakMinutes,
+                notes = notes,
+                sessionToken = sessionToken,
+                subjectId = subjectId,
+                topicId = topicId,
+                topicTitle = topicTitle,
+                status = status,
+                endedAtEpochMs = System.currentTimeMillis()
+            )
                 .onSuccess { (xp, drops) ->
                     if (xp > 0L) {
-                        _feedbackMessage.value = "Logged ${durationMinutes}m $subject • +$xp XP • +$drops Drops"
+                        _feedbackMessage.value = "Logged ${durationMinutes}m $safeSubj • +$xp XP • +$drops Drops"
+                    } else if (status != "COMPLETED") {
+                        _feedbackMessage.value = "Session cancelled (recorded in focus log)"
                     }
                 }
                 .onFailure { _feedbackMessage.value = it.localizedMessage ?: "Failed to save study session" }

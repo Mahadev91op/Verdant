@@ -211,8 +211,8 @@ class VerdantProductionHardeningTest {
     }
 
     @Test
-    fun nativeWidgets_all25ConceptsAnd10StylesRenderAndRespectSignOutPrivacy() {
-        assertEquals(25, WidgetConcept.entries.size)
+    fun nativeWidgets_all30ConceptsAnd10StylesRenderAndRespectSignOutPrivacy() {
+        assertEquals(30, WidgetConcept.entries.size)
         assertEquals(10, WidgetVisualStyle.entries.size)
 
         val signedInSnapshot = WidgetSnapshot(
@@ -301,5 +301,58 @@ class VerdantProductionHardeningTest {
         assertEquals("18.0 MB", res.fileSizeLabel)
         assertEquals("2026-12-20", res.releaseDate)
         assertEquals(digest, res.sha256Checksum)
+    }
+
+    @Test
+    fun personalizedStudy_zeroHardcodedDefaults_analyticsAndOwnerIsolation() {
+        val timerDefault = com.example.ui.viewmodel.StudyTimerState()
+        assertEquals("", timerDefault.subject)
+        assertEquals("", timerDefault.subjectId)
+
+        val emptySnap = StudyAnalyticsEngine.compute(
+            subjects = emptyList(),
+            topics = emptyList(),
+            sessions = emptyList(),
+            goals = emptyList(),
+            startDateKey = "2026-12-01",
+            endDateKey = "2026-12-13",
+            todayKey = "2026-12-13"
+        )
+        assertFalse(emptySnap.hasSufficientData)
+        assertEquals(0L, emptySnap.totalMinutes)
+        assertEquals(0, emptySnap.consistencyPercent)
+
+        val subjA = StudySubject(id = "s_a1", ownerUserId = "userA", title = "Physics")
+        val subjB = StudySubject(id = "s_b1", ownerUserId = "userB", title = "Accounting")
+        assertNotEquals(subjA.ownerUserId, subjB.ownerUserId)
+
+        val topicsA = listOf(
+            StudyTopic(id = "t1", ownerUserId = "userA", subjectId = "s_a1", kind = StudyTopicKind.CHAPTER.name, title = "Mechanics", status = "COMPLETED"),
+            StudyTopic(id = "t2", ownerUserId = "userA", subjectId = "s_a1", kind = StudyTopicKind.TOPIC.name, title = "Kinematics", status = "PENDING")
+        )
+        val sessionsA = listOf(
+            StudySession(id = "ss1", ownerUserId = "userA", subjectId = "s_a1", subject = "Physics", durationMinutes = 45, status = "COMPLETED", dateKey = "2026-12-13"),
+            StudySession(id = "ss2", ownerUserId = "userA", subjectId = "s_a1", subject = "Physics", durationMinutes = 30, status = "CANCELLED", dateKey = "2026-12-13")
+        )
+        val goalsA = listOf(
+            StudyGoal(id = "g1", ownerUserId = "userA", subjectId = "s_a1", title = "Finish Mechanics", target = 1, currentProgress = 1, unit = StudyGoalUnit.CHAPTERS.name, status = "COMPLETED")
+        )
+
+        val snapA = StudyAnalyticsEngine.compute(
+            subjects = listOf(subjA),
+            topics = topicsA,
+            sessions = sessionsA,
+            goals = goalsA,
+            startDateKey = "2026-12-07",
+            endDateKey = "2026-12-13",
+            todayKey = "2026-12-13"
+        )
+        assertTrue(snapA.hasSufficientData)
+        assertEquals(45L, snapA.totalMinutes) // Cancelled 30m session excluded
+        assertEquals(1, snapA.completedSessionCount)
+        assertEquals(1, snapA.interruptedSessionCount)
+        assertEquals(1, snapA.completedChaptersCount)
+        assertEquals(1, snapA.completedGoalsCount)
+        assertEquals(listOf("Physics" to 45L), snapA.subjectMinutes)
     }
 }

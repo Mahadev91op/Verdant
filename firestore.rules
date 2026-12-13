@@ -148,17 +148,82 @@ service cloud.firestore {
     }
 
     function isValidStudySession(data) {
-      return data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 40 &&
+      return (!('ownerUserId' in data) || (data.ownerUserId is string && data.ownerUserId == request.auth.uid)) &&
+             data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 60 &&
+             (!('subjectId' in data) || (data.subjectId is string && data.subjectId.size() <= 128)) &&
+             (!('topicId' in data) || (data.topicId is string && data.topicId.size() <= 128)) &&
+             (!('topicTitle' in data) || (data.topicTitle is string && data.topicTitle.size() <= 120)) &&
              data.mode is string && data.mode in ['POMODORO', 'STOPWATCH', 'MANUAL', 'CUSTOM'] &&
-             data.durationMinutes is int && data.durationMinutes >= 1 && data.durationMinutes <= 720 &&
+             data.durationMinutes is int && data.durationMinutes >= 0 && data.durationMinutes <= 720 &&
              (!('breakMinutes' in data) || (data.breakMinutes is int && data.breakMinutes >= 0 && data.breakMinutes <= 180)) &&
              data.xpEarned is int && data.xpEarned >= 0 && data.xpEarned <= 2000 &&
              data.dateKey is string && data.dateKey.size() == 10 &&
              data.startHour is int && data.startHour >= 0 && data.startHour <= 23 &&
              data.timeRangeLabel is string && data.timeRangeLabel.size() <= 40 &&
              (!('notes' in data) || (data.notes is string && data.notes.size() <= 300)) &&
+             (!('status' in data) || (data.status is string && data.status in ['COMPLETED', 'CANCELLED', 'INTERRUPTED'])) &&
+             (!('startedAtEpochMs' in data) || (data.startedAtEpochMs is int && data.startedAtEpochMs >= 0)) &&
+             (!('endedAtEpochMs' in data) || (data.endedAtEpochMs is int && data.endedAtEpochMs >= 0)) &&
              (!('sessionToken' in data) || (data.sessionToken is string && data.sessionToken.size() <= 64)) &&
              isValidTimestamp(data.createdAt);
+    }
+
+    function isValidStudySubject(data, userId) {
+      return data.ownerUserId is string && data.ownerUserId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 60 &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 300)) &&
+             data.icon is string && data.icon.size() <= 30 &&
+             data.colorHex is int &&
+             (!('learningGoal' in data) || (data.learningGoal is string && data.learningGoal.size() <= 200)) &&
+             (!('targetDate' in data) || (data.targetDate is string && data.targetDate.size() <= 20)) &&
+             data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 100000 &&
+             data.pinned is bool &&
+             data.status is string && data.status in ['ACTIVE', 'ARCHIVED'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStudyTopic(data, userId) {
+      return data.ownerUserId is string && data.ownerUserId == userId &&
+             data.subjectId is string && data.subjectId.size() >= 1 && data.subjectId.size() <= 128 &&
+             (!('parentTopicId' in data) || data.parentTopicId == null || (data.parentTopicId is string && data.parentTopicId.size() <= 128)) &&
+             data.kind is string && data.kind in ['CHAPTER', 'TOPIC', 'SUBTOPIC', 'LESSON', 'NOTE', 'RESOURCE', 'ASSIGNMENT', 'PRACTICE'] &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 1000)) &&
+             (!('resourceUrl' in data) || (data.resourceUrl is string && data.resourceUrl.size() <= 500)) &&
+             data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 100000 &&
+             data.status is string && data.status in ['PENDING', 'COMPLETED'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStudyGoal(data, userId) {
+      return data.ownerUserId is string && data.ownerUserId == userId &&
+             (!('subjectId' in data) || data.subjectId == null || (data.subjectId is string && data.subjectId.size() <= 128)) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.goalType is string && data.goalType in ['DAILY', 'WEEKLY', 'MONTHLY', 'SUBJECT', 'TOPIC', 'EXAM', 'SKILL'] &&
+             data.target is int && data.target >= 1 && data.target <= 1000000 &&
+             data.currentProgress is int && data.currentProgress >= 0 && data.currentProgress <= 1000000 &&
+             data.unit is string && data.unit in ['MINUTES', 'HOURS', 'SESSIONS', 'TOPICS', 'CHAPTERS', 'CUSTOM'] &&
+             (!('customUnitLabel' in data) || (data.customUnitLabel is string && data.customUnitLabel.size() <= 30)) &&
+             (!('startDate' in data) || (data.startDate is string && data.startDate.size() <= 20)) &&
+             (!('targetDate' in data) || (data.targetDate is string && data.targetDate.size() <= 20)) &&
+             data.status is string && data.status in ['ACTIVE', 'COMPLETED'] &&
+             data.rewarded is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStudyReminder(data, userId) {
+      return data.ownerUserId is string && data.ownerUserId == userId &&
+             (!('subjectId' in data) || data.subjectId == null || (data.subjectId is string && data.subjectId.size() <= 128)) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.reminderType is string && data.reminderType in ['SESSION', 'SUBJECT', 'REVISION', 'EXAM', 'WEEKLY', 'GOAL_DEADLINE'] &&
+             data.scheduleTime is string && data.scheduleTime.size() <= 10 &&
+             data.daysOfWeek is list && data.daysOfWeek.size() <= 7 &&
+             data.enabled is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
     }
 
     function isValidGardenPlot(data) {
@@ -490,13 +555,63 @@ service cloud.firestore {
                            'dateKey', 'startHour', 'timeRangeLabel', 'createdAt'
                          ]) &&
                          incoming().keys().hasOnly([
-                           'subject', 'mode', 'durationMinutes', 'breakMinutes', 'xpEarned',
-                           'dateKey', 'startHour', 'timeRangeLabel', 'notes', 'sessionToken', 'createdAt'
+                           'ownerUserId', 'subject', 'subjectId', 'topicId', 'topicTitle',
+                           'mode', 'durationMinutes', 'breakMinutes', 'xpEarned',
+                           'dateKey', 'startHour', 'timeRangeLabel', 'notes', 'status',
+                           'startedAtEpochMs', 'endedAtEpochMs', 'sessionToken', 'createdAt'
                          ]) &&
                          isValidStudySession(incoming());
 
         allow update: if false;
         allow delete: if isOwner(userId) && isValidId(sessionId);
+      }
+
+      // 6B. Personalized Study Subjects (strictly owner-only)
+      match /studySubjects/{subjectId} {
+        allow get: if isOwner(userId) && isValidId(subjectId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(subjectId) && isValidStudySubject(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(subjectId) &&
+                         incoming().ownerUserId == existing().ownerUserId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidStudySubject(incoming(), userId);
+        allow delete: if isOwner(userId) && isValidId(subjectId);
+      }
+
+      // 6C. Personalized Study Topics & Chapters (strictly owner-only)
+      match /studyTopics/{topicId} {
+        allow get: if isOwner(userId) && isValidId(topicId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(topicId) && isValidStudyTopic(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(topicId) &&
+                         incoming().ownerUserId == existing().ownerUserId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidStudyTopic(incoming(), userId);
+        allow delete: if isOwner(userId) && isValidId(topicId);
+      }
+
+      // 6D. Personalized Study Goals (strictly owner-only)
+      match /studyGoals/{goalId} {
+        allow get: if isOwner(userId) && isValidId(goalId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(goalId) && isValidStudyGoal(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(goalId) &&
+                         incoming().ownerUserId == existing().ownerUserId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidStudyGoal(incoming(), userId);
+        allow delete: if isOwner(userId) && isValidId(goalId);
+      }
+
+      // 6E. Personalized Study Reminders (strictly owner-only)
+      match /studyReminders/{reminderId} {
+        allow get: if isOwner(userId) && isValidId(reminderId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(reminderId) && isValidStudyReminder(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(reminderId) &&
+                         incoming().ownerUserId == existing().ownerUserId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidStudyReminder(incoming(), userId);
+        allow delete: if isOwner(userId) && isValidId(reminderId);
       }
 
       // 7. Virtual Garden Plots Subcollection

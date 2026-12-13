@@ -103,8 +103,9 @@ fun ActiveDayJourneyScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
+                            @OptIn(ExperimentalLayoutApi::class)
+                            FlowRow(
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Text(
@@ -121,6 +122,8 @@ fun ActiveDayJourneyScreen(
                                         text = if (isOnline) "Cloud Synced" else "Provisional Offline",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = if (isOnline) c.primaryText else c.tertiaryText,
+                                        maxLines = 1,
+                                        softWrap = false,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                                     )
                                 }

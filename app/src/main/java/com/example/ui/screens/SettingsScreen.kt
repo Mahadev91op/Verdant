@@ -105,21 +105,13 @@ fun SettingsScreen(
         NotificationSound.fromRaw(profile?.selectedSound ?: NotificationSound.MARIMBA.name)
     }
     val soundEnabled = profile?.soundEnabled ?: true
-    val habitReminders = profile?.habitRemindersEnabled ?: true
-    val taskReminders = profile?.taskRemindersEnabled ?: true
-    val calendarAlerts = profile?.calendarAlertsEnabled ?: true
+    val remindersEnabled = (profile?.habitRemindersEnabled ?: true) ||
+        (profile?.taskRemindersEnabled ?: true) ||
+        (profile?.calendarAlertsEnabled ?: true)
     val pomodoroChime = profile?.pomodoroChimeEnabled ?: true
-    val reflectionReminders = profile?.reflectionRemindersEnabled ?: true
-    val goalDeadlines = profile?.goalDeadlinesEnabled ?: true
-    val weeklyReports = profile?.weeklyReportsEnabled ?: true
     val quietHoursEnabled = profile?.quietHoursEnabled ?: false
     val darkMode = profile?.darkModeEnabled ?: false
-    val accentTheme = AccentThemeOption.fromRaw(profile?.accentTheme ?: AccentThemeOption.EMERALD.name)
-    val fontScale = FontScaleOption.fromRaw(profile?.fontScaleMode ?: FontScaleOption.DEFAULT.name)
-    val compactLayout = profile?.compactLayout ?: false
     val languageCode = profile?.languageCode ?: "en"
-    val reducedMotion = profile?.reducedMotion ?: false
-    val hapticsEnabled = profile?.hapticsEnabled ?: true
     val leaderboardPublic = profile?.leaderboardPublic ?: true
     val dailyGoalMins = profile?.dailyStudyGoalMinutes ?: 180L
 
@@ -503,66 +495,35 @@ fun SettingsScreen(
 
                 SettingsSwitchRow(
                     title = "Sound Effects",
-                    subtitle = "Enable gentle chimes on timers and rewards",
+                    subtitle = "Gentle botanical chimes on timers and rewards",
                     checked = soundEnabled,
                     testTag = "toggle_sound_enabled",
                     onCheckedChange = { viewModel.updateSettings(soundEnabled = it) }
                 )
                 HorizontalDivider(color = c.outlineSubtle)
                 SettingsSwitchRow(
-                    title = "Habit Reminders",
-                    subtitle = "Gentle daily nudges for unlogged habits",
-                    checked = habitReminders,
+                    title = "Daily & Study Reminders",
+                    subtitle = "Smart nudges for tasks, habits, calendar & study goals",
+                    checked = remindersEnabled,
                     testTag = "toggle_habit_reminders",
-                    onCheckedChange = { viewModel.updateSettings(habitRemindersEnabled = it) }
-                )
-                HorizontalDivider(color = c.outlineSubtle)
-                SettingsSwitchRow(
-                    title = "Task Reminders",
-                    subtitle = "Time-block task completion alerts",
-                    checked = taskReminders,
-                    testTag = "toggle_task_reminders",
-                    onCheckedChange = { viewModel.updateSettings(taskRemindersEnabled = it) }
-                )
-                HorizontalDivider(color = c.outlineSubtle)
-                SettingsSwitchRow(
-                    title = "Calendar Alerts",
-                    subtitle = "Advance alerts before scheduled blocks",
-                    checked = calendarAlerts,
-                    testTag = "toggle_calendar_alerts",
-                    onCheckedChange = { viewModel.updateSettings(calendarAlertsEnabled = it) }
+                    onCheckedChange = { enabled ->
+                        viewModel.updateSettings(
+                            habitRemindersEnabled = enabled,
+                            taskRemindersEnabled = enabled,
+                            calendarAlertsEnabled = enabled,
+                            reflectionRemindersEnabled = enabled,
+                            goalDeadlinesEnabled = enabled,
+                            weeklyReportsEnabled = enabled
+                        )
+                    }
                 )
                 HorizontalDivider(color = c.outlineSubtle)
                 SettingsSwitchRow(
                     title = "Pomodoro Chime",
-                    subtitle = "Play botanical chime when focus blocks end",
+                    subtitle = "Play chime when focus sessions finish",
                     checked = pomodoroChime,
                     testTag = "toggle_pomodoro_chime",
                     onCheckedChange = { viewModel.updateSettings(pomodoroChimeEnabled = it) }
-                )
-                HorizontalDivider(color = c.outlineSubtle)
-                SettingsSwitchRow(
-                    title = "Daily Reflection Prompts",
-                    subtitle = "Evening reminder for your private journal",
-                    checked = reflectionReminders,
-                    testTag = "toggle_reflection_reminders",
-                    onCheckedChange = { viewModel.updateSettings(reflectionRemindersEnabled = it) }
-                )
-                HorizontalDivider(color = c.outlineSubtle)
-                SettingsSwitchRow(
-                    title = "Goal Deadlines",
-                    subtitle = "Alerts for upcoming & overdue milestones",
-                    checked = goalDeadlines,
-                    testTag = "toggle_goal_deadlines",
-                    onCheckedChange = { viewModel.updateSettings(goalDeadlinesEnabled = it) }
-                )
-                HorizontalDivider(color = c.outlineSubtle)
-                SettingsSwitchRow(
-                    title = "Weekly Progress Reports",
-                    subtitle = "Summary of weekly growth & study consistency",
-                    checked = weeklyReports,
-                    testTag = "toggle_weekly_reports",
-                    onCheckedChange = { viewModel.updateSettings(weeklyReportsEnabled = it) }
                 )
                 HorizontalDivider(color = c.outlineSubtle)
                 SettingsSwitchRow(
@@ -748,21 +709,6 @@ fun SettingsScreen(
                 HorizontalDivider(color = c.outlineSubtle)
                 Spacer(Modifier.height(10.dp))
 
-                // Accent Color Picker
-                Text("Accent Palette", style = MaterialTheme.typography.labelMedium, color = c.onSurfaceMuted)
-                Spacer(Modifier.height(6.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                    AccentThemeOption.entries.forEach { opt ->
-                        FilterChip(
-                            selected = accentTheme == opt,
-                            onClick = { viewModel.updateSettings(accentTheme = opt) },
-                            label = { Text(opt.label) },
-                            modifier = Modifier.weight(1f).testTag("accent_${opt.name.lowercase()}")
-                        )
-                    }
-                }
-                Spacer(Modifier.height(10.dp))
-
                 // Language Selector (English / Hindi)
                 Text("Language / भाषा", style = MaterialTheme.typography.labelMedium, color = c.onSurfaceMuted)
                 Spacer(Modifier.height(6.dp))
@@ -770,57 +716,16 @@ fun SettingsScreen(
                     FilterChip(
                         selected = languageCode != "hi",
                         onClick = { viewModel.updateSettings(languageCode = "en") },
-                        label = { Text("English") },
+                        label = { Text("English", maxLines = 1, softWrap = false) },
                         modifier = Modifier.testTag("lang_en")
                     )
                     FilterChip(
                         selected = languageCode == "hi",
                         onClick = { viewModel.updateSettings(languageCode = "hi") },
-                        label = { Text("हिन्दी (Hindi)") },
+                        label = { Text("हिन्दी (Hindi)", maxLines = 1, softWrap = false) },
                         modifier = Modifier.testTag("lang_hi")
                     )
                 }
-                Spacer(Modifier.height(10.dp))
-
-                // Font Size Selector
-                Text("Font Size", style = MaterialTheme.typography.labelMedium, color = c.onSurfaceMuted)
-                Spacer(Modifier.height(6.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FontScaleOption.entries.forEach { opt ->
-                        FilterChip(
-                            selected = fontScale == opt,
-                            onClick = { viewModel.updateSettings(fontScaleMode = opt) },
-                            label = { Text(opt.label) },
-                            modifier = Modifier.testTag("font_${opt.name.lowercase()}")
-                        )
-                    }
-                }
-
-                Spacer(Modifier.height(6.dp))
-                HorizontalDivider(color = c.outlineSubtle)
-                SettingsSwitchRow(
-                    title = "Compact Layout Density",
-                    subtitle = "Fit more items per screen with tighter card spacing",
-                    checked = compactLayout,
-                    testTag = "toggle_compact_layout",
-                    onCheckedChange = { viewModel.updateSettings(compactLayout = it) }
-                )
-                HorizontalDivider(color = c.outlineSubtle)
-                SettingsSwitchRow(
-                    title = "Reduced Motion",
-                    subtitle = "Minimize animations in the garden and transitions",
-                    checked = reducedMotion,
-                    testTag = "toggle_reduced_motion",
-                    onCheckedChange = { viewModel.updateSettings(reducedMotion = it) }
-                )
-                HorizontalDivider(color = c.outlineSubtle)
-                SettingsSwitchRow(
-                    title = "Haptic Feedback",
-                    subtitle = "Subtle tactile vibrations when completing tasks",
-                    checked = hapticsEnabled,
-                    testTag = "toggle_haptics",
-                    onCheckedChange = { viewModel.updateSettings(hapticsEnabled = it) }
-                )
 
                 Spacer(Modifier.height(12.dp))
                 FilledTonalButton(
@@ -831,7 +736,7 @@ fun SettingsScreen(
                 ) {
                     Icon(Icons.Outlined.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Data Export, Backup & Deletion", fontWeight = FontWeight.SemiBold)
+                    Text("Data Export, Backup & Deletion", fontWeight = FontWeight.SemiBold, maxLines = 1)
                 }
 
                 Spacer(Modifier.height(8.dp))
@@ -842,29 +747,32 @@ fun SettingsScreen(
                     OutlinedButton(
                         onClick = { onOpenLegalSupport(LegalAboutTab.SUPPORT) },
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("settings_open_support")
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+                        modifier = Modifier.weight(1f).defaultMinSize(minHeight = 48.dp).testTag("settings_open_support")
                     ) {
                         Icon(Icons.Outlined.SupportAgent, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Support", style = MaterialTheme.typography.labelMedium)
+                        Spacer(Modifier.width(4.dp))
+                        Text("Support", style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false)
                     }
                     OutlinedButton(
                         onClick = { onOpenLegalSupport(LegalAboutTab.PRIVACY_LEGAL) },
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("settings_open_privacy")
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+                        modifier = Modifier.weight(1f).defaultMinSize(minHeight = 48.dp).testTag("settings_open_privacy")
                     ) {
                         Icon(Icons.Outlined.PrivacyTip, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Privacy", style = MaterialTheme.typography.labelMedium)
+                        Spacer(Modifier.width(4.dp))
+                        Text("Privacy", style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false)
                     }
                     OutlinedButton(
                         onClick = { onOpenLegalSupport(LegalAboutTab.ABOUT_UPDATES) },
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("settings_open_updates")
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+                        modifier = Modifier.weight(1f).defaultMinSize(minHeight = 48.dp).testTag("settings_open_updates")
                     ) {
                         Icon(Icons.Outlined.SystemUpdate, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Updates", style = MaterialTheme.typography.labelMedium)
+                        Spacer(Modifier.width(4.dp))
+                        Text("Updates", style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false)
                     }
                 }
 

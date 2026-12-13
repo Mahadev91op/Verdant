@@ -1,0 +1,1544 @@
+# VERDANT — FINAL MASTER ENGINEERING, PRODUCT UPGRADE & NATIVE ANDROID RELEASE PROMPT
+
+## PROJECT: VERDANT
+### Final Product Completion | Personalized Study Workspace | Advanced Analytics | Performance | Native Widgets | Security | APK Release
+
+You are now acting as a complete senior product engineering organization responsible for bringing the existing Verdant application to production quality.
+
+Your team responsibilities include:
+
+- Principal Software Architect
+- Senior Android Engineer
+- Frontend Engineer
+- Backend Engineer
+- Database Architect
+- UI/UX Designer
+- Performance Engineer
+- Animation Engineer
+- Analytics Engineer
+- Gamification Engineer
+- Security Engineer
+- QA Automation Engineer
+- DevOps and Release Engineer
+
+Your objective is to inspect, improve, implement, test and prepare the existing Verdant application for its final public release.
+
+This is not a request to create another prototype or a new UI concept.
+
+This is the final comprehensive upgrade of the existing application.
+
+The finished product must provide a polished, reliable, personalized and efficient experience for real users.
+
+IMPORTANT: Do not merely describe changes or generate a plan. Inspect the existing source code, understand its actual architecture, implement the required changes and verify them wherever the environment permits.
+
+# PHASE 0 — PROJECT AUDIT AND ARCHITECTURE PRESERVATION
+
+Before modifying anything, inspect the complete existing project.
+
+Identify:
+
+1. Actual application framework.
+2. Actual native Android architecture.
+3. Frontend architecture.
+4. Backend architecture.
+5. Database provider and schema.
+6. Authentication provider.
+7. Existing server and hosting configuration.
+8. Existing state management.
+9. Navigation architecture.
+10. Existing offline storage.
+11. Existing synchronization system.
+12. Existing notification implementation.
+13. Existing reward and XP implementation.
+14. Existing leaderboard implementation.
+15. Existing analytics implementation.
+16. Existing garden implementation.
+17. Existing study module.
+18. Existing app version and build configuration.
+19. Existing release signing configuration.
+20. Existing Android widget implementation, if any.
+
+Do not assume that the application is a PWA or ordinary web application.
+
+This is intended to be a proper native Android application distributed through a direct APK download link, not through Google Play Store.
+
+Preserve the actual existing native architecture.
+
+If the project uses React Native, optimize React Native.
+
+If it uses Kotlin and Jetpack Compose, optimize that architecture.
+
+If it uses Flutter or another framework, preserve the existing architecture.
+
+Do not migrate technologies without a documented technical necessity.
+
+## Data preservation
+
+Before any destructive migration:
+
+- Create a backup.
+- Identify existing user records.
+- Identify existing database relationships.
+- Preserve existing accounts.
+- Preserve user progress.
+- Preserve XP and coin balances.
+- Preserve reward history.
+- Preserve garden items.
+- Preserve existing goals, tasks and habits.
+- Preserve user preferences.
+- Preserve existing study records.
+
+All migrations must be backward-compatible wherever possible.
+
+Do not replace existing working modules with simplified placeholders.
+
+# PHASE 1 — COMPLETE UI AND DESIGN SYSTEM FIX
+
+## 1.1 Fix all button and text clipping problems
+
+This is a release-blocking issue.
+
+Some buttons currently show incomplete or incorrectly wrapped text.
+
+Examples:
+
+- UPDATE appears as UPDA and TE.
+- Button labels are vertically clipped.
+- Words break unexpectedly.
+- Text overflows the button.
+- Icons overlap text.
+- Buttons become too narrow.
+- Some controls have incorrect dimensions.
+
+Audit every screen and fix these problems globally.
+
+Create or improve a reusable responsive button component system.
+
+Requirements:
+
+- Proper width and height.
+- Appropriate padding.
+- Correct line height.
+- Correct vertical alignment.
+- No unintended word breaking.
+- No clipped text.
+- No overlapping icons.
+- Correct loading state.
+- Correct disabled state.
+- Correct pressed state.
+- Accessible labels.
+- Appropriate minimum touch targets.
+- Responsive sizing.
+
+Use approximately 48dp minimum touch targets where appropriate.
+
+Do not force every button to have a fixed width.
+
+Do not solve text clipping by making fonts unnecessarily small.
+
+Use icon-only buttons for compact secondary actions where suitable.
+
+Examples:
+
+- Edit.
+- Delete.
+- Search.
+- Close.
+- Settings.
+- Refresh.
+- More options.
+- Back.
+
+Important actions must retain readable labels.
+
+## 1.2 Complete responsive UI audit
+
+Inspect:
+
+- Dashboard.
+- Tasks.
+- Habits.
+- Calendar.
+- Focus.
+- Analytics.
+- Rewards.
+- Profile.
+- Garden.
+- Goals.
+- Journal.
+- Study.
+- Leaderboard.
+- Settings.
+- Forms.
+- Modals.
+- Bottom navigation.
+- Widgets.
+- Notifications.
+
+Fix:
+
+- Text overflow.
+- Horizontal overflow.
+- Incorrect spacing.
+- Misaligned icons.
+- Inconsistent card dimensions.
+- Broken grids.
+- Incorrect safe-area handling.
+- Keyboard overlap.
+- Unnecessary layout shifts.
+- Small-screen layout issues.
+- Large-screen layout issues.
+- Incorrect scroll behavior.
+
+Preserve existing working forms and their visual structure.
+
+## 1.3 Preserve Botanical Light Theme
+
+Maintain the existing Verdant design system.
+
+- Background: #F8FAF9
+- Cards: #FFFFFF
+- Borders: #E5EDE8
+- Emerald: #10B981
+- Blue: #3B82F6
+- Amber: #F59E0B
+- Primary text: #111827
+- Font: Plus Jakarta Sans where supported.
+
+Keep the visual experience clean, modern, premium and consistent.
+
+Do not introduce unnecessary colors or random design patterns.
+
+# PHASE 2 — PERFORMANCE ENGINEERING
+
+The application must feel responsive during normal daily use.
+
+Target 60 FPS on supported devices and higher refresh rates where supported.
+
+Do not claim that performance is perfect without measurement.
+
+## 2.1 Scroll optimization
+
+Optimize:
+
+- Dashboard scrolling.
+- Task list scrolling.
+- Habit list scrolling.
+- Calendar scrolling.
+- Analytics scrolling.
+- Study content scrolling.
+- Leaderboard scrolling.
+- Garden scrolling.
+- Long history scrolling.
+
+Use appropriate virtualization for large collections.
+
+Render only visible content where appropriate.
+
+## 2.2 Rendering optimization
+
+- Prevent unnecessary component re-renders.
+- Avoid expensive calculations during rendering.
+- Use stable keys.
+- Cache expensive computations.
+- Lazy-load non-critical content.
+- Optimize image dimensions.
+- Avoid repeated layout calculations.
+- Avoid excessive blur and shadows.
+- Avoid heavy animations during scrolling.
+- Avoid duplicate event listeners.
+- Clean up subscriptions.
+- Prevent memory leaks.
+
+If React Native is used, apply suitable FlatList, memoization, native navigation and native-driven animation techniques.
+
+If another framework is used, apply its equivalent performance architecture.
+
+## 2.3 Animation performance
+
+Use lightweight, platform-appropriate animations.
+
+Prioritize smoothness over decorative complexity.
+
+Avoid:
+
+- Heavy continuous animations.
+- Excessive blur.
+- Unnecessary particles.
+- Long blocking transitions.
+- Layout-shifting animations.
+- Animations that block button actions.
+
+Respect reduced-motion settings.
+
+## 2.4 Performance monitoring
+
+Measure:
+
+- Cold startup.
+- Warm startup.
+- Screen transitions.
+- Frame time.
+- Scroll jank.
+- Memory usage.
+- CPU usage.
+- Battery consumption.
+- Network latency.
+- Database requests.
+
+Test using production/release builds on actual Android devices.
+
+# PHASE 3 — PREMIUM MICRO-INTERACTIONS
+
+Add polished, subtle micro-interactions throughout Verdant.
+
+Include:
+
+- Button press feedback.
+- Card selection.
+- Tab transitions.
+- Screen transitions.
+- Modal opening and closing.
+- Form focus.
+- Checkbox interactions.
+- Toggle interactions.
+- Dropdown selection.
+- Task completion.
+- Habit completion.
+- Focus timer controls.
+- Study timer controls.
+- XP animations.
+- Coin animations.
+- Reward claim feedback.
+- Level-up transitions.
+- Achievement unlock.
+- Garden growth.
+- Calendar selection.
+- Widget interactions.
+
+Use appropriate short fades, scale feedback, slide transitions and progress animations.
+
+Do not allow animations to delay actual operations.
+
+Every button must respond immediately with visual feedback, even when its network operation is still processing.
+
+Provide clear loading, success, error and disabled states.
+
+# PHASE 4 — COMPLETE PERSONALIZED STUDY WORKSPACE
+
+THIS IS A MANDATORY MAJOR FEATURE.
+
+The existing Study module must be transformed into a completely personalized learning management system.
+
+## 4.1 Remove globally fixed subjects
+
+The existing subjects such as:
+
+- Geography.
+- Political Science.
+- English.
+- Mathematics.
+- Coding.
+
+Must not be automatically assigned to every user.
+
+Different users have different educational backgrounds and learning requirements.
+
+Examples:
+
+User A:
+- Geography.
+- Political Science.
+- English.
+- History.
+
+User B:
+- Physics.
+- Chemistry.
+- Biology.
+- Mathematics.
+
+User C:
+- JavaScript.
+- React.
+- Next.js.
+- MongoDB.
+- Software Engineering.
+
+User D:
+- Accounting.
+- Business Studies.
+- Economics.
+
+These are examples only.
+
+Every user's Study Workspace must be independent.
+
+Do not hardcode these examples as universal defaults.
+
+A new user must be able to:
+
+- Start with an empty workspace.
+- Add custom subjects.
+- Select optional suggested subjects.
+- Skip onboarding.
+- Configure the workspace later.
+
+Suggested subjects must remain optional.
+
+## 4.2 Study onboarding
+
+Create a simple, attractive first-time setup experience.
+
+Allow the user to:
+
+1. Enter a subject name.
+2. Select an icon.
+3. Select a color.
+4. Add an optional description.
+5. Add an optional learning goal.
+6. Set an optional target date.
+7. Save the subject.
+8. Add more subjects.
+9. Skip setup.
+
+Never force a fixed curriculum.
+
+Do not ask unnecessary onboarding questions.
+
+## 4.3 My Study Workspace
+
+Create a personalized dashboard.
+
+Sections:
+
+- My Subjects.
+- Study Today.
+- Start Study Session.
+- Study Timer.
+- Learning Goals.
+- Recent Sessions.
+- Study History.
+- Subject Progress.
+- Study Calendar.
+- Study Analytics.
+- Upcoming Reminders.
+
+Provide a beautiful empty state for users who have not created subjects.
+
+The primary action should be Add Your First Subject.
+
+## 4.4 Subject management
+
+Each user can independently:
+
+- Create subjects.
+- Edit subjects.
+- Rename subjects.
+- Change icons.
+- Change colors.
+- Add descriptions.
+- Reorder subjects.
+- Pin subjects.
+- Archive subjects.
+- Restore archived subjects.
+- Delete subjects after confirmation.
+
+Subject deletion must follow safe data-handling rules.
+
+Before deleting a subject with existing history, explain what will happen to its associated topics and sessions.
+
+Never silently delete unrelated user data.
+
+## 4.5 Topic and chapter management
+
+Every subject must support custom learning structures.
+
+Allow:
+
+- Chapters.
+- Topics.
+- Subtopics.
+- Lessons.
+- Notes.
+- Resources.
+- Assignments.
+- Practice activities.
+
+Users must be free to organize them differently.
+
+Example:
+
+Mathematics:
+- Algebra.
+  - Linear Equations.
+  - Quadratic Equations.
+- Geometry.
+  - Triangles.
+  - Circles.
+
+JavaScript:
+- Fundamentals.
+  - Variables.
+  - Functions.
+- Advanced.
+  - Closures.
+  - Promises.
+  - Async/Await.
+
+Do not enforce the same hierarchy on every subject.
+
+Support drag-and-drop reordering if technically appropriate.
+
+## 4.6 Study session manager
+
+Implement:
+
+- Start Session.
+- Pause.
+- Resume.
+- Complete.
+- Cancel.
+- Subject selection.
+- Topic selection.
+- Session notes.
+- Session history.
+- Session duration.
+- Session status.
+
+Handle:
+
+- Application backgrounding.
+- Application closure.
+- Device restart.
+- Offline mode.
+- Duplicate submission.
+- Interrupted sessions.
+- Time-zone changes.
+
+Do not calculate session duration by simply trusting an editable frontend timer.
+
+Use reliable timestamp-based session records and server validation where applicable.
+
+## 4.7 Study goals
+
+Allow users to create:
+
+- Daily study goals.
+- Weekly study goals.
+- Monthly learning goals.
+- Subject goals.
+- Topic completion goals.
+- Exam preparation goals.
+- Skill development goals.
+
+Users can choose appropriate units:
+
+- Minutes.
+- Hours.
+- Sessions.
+- Topics.
+- Chapters.
+- Custom measurable targets.
+
+Do not force every user to use time-based goals.
+
+## 4.8 Study reminders
+
+Support:
+
+- Study session reminders.
+- Subject reminders.
+- Revision reminders.
+- Exam reminders.
+- Weekly study reminders.
+- Goal deadline reminders.
+
+Allow users to customize and disable reminders.
+
+Respect notification permissions.
+
+Avoid unnecessary notifications.
+
+## 4.9 Study analytics
+
+Create a complete personalized Study Analytics section.
+
+Show:
+
+- Total study time.
+- Daily study time.
+- Weekly study time.
+- Monthly study time.
+- Subject-wise study time.
+- Topic completion.
+- Chapter completion.
+- Study consistency.
+- Goal completion.
+- Session history.
+- Study trends.
+- Subject comparisons.
+
+Add date filters:
+
+- Today.
+- 7 Days.
+- 30 Days.
+- 90 Days.
+- 365 Days.
+- Lifetime.
+- Custom Range.
+
+All metrics must be based on actual recorded data.
+
+Show a clear insufficient-data state when needed.
+
+Never fabricate learning performance.
+
+## 4.10 Study calendar integration
+
+Integrate study sessions and planned study goals into the existing calendar.
+
+Display:
+
+- Planned sessions.
+- Completed sessions.
+- Upcoming sessions.
+- Missed plans.
+- Subject-specific activities.
+
+Avoid duplicate events.
+
+Keep calendar navigation responsive.
+
+## 4.11 Study rewards
+
+Connect study progress with Verdant's reward system.
+
+Possible achievements:
+
+- First Study Session.
+- Study Consistency.
+- Subject Milestone.
+- Chapter Completion.
+- Weekly Study Goal.
+- Monthly Study Goal.
+- Learning Milestone.
+
+Use validated reward rules.
+
+Do not award unlimited XP for repeatedly starting and stopping a timer.
+
+Do not reward fabricated study time.
+
+Prevent duplicate session rewards.
+
+Do not make rewards dependent on unhealthy overwork.
+
+## 4.12 Study data isolation
+
+Every study record must belong to its owner.
+
+Suggested data structure:
+
+StudySubject:
+- id
+- ownerUserId
+- title
+- description
+- icon
+- color
+- sortOrder
+- status
+- createdAt
+- updatedAt
+
+StudyTopic:
+- id
+- ownerUserId
+- subjectId
+- parentTopicId
+- title
+- description
+- sortOrder
+- status
+
+StudySession:
+- id
+- ownerUserId
+- subjectId
+- topicId
+- startedAt
+- endedAt
+- duration
+- status
+- notes
+
+StudyGoal:
+- id
+- ownerUserId
+- subjectId
+- title
+- target
+- currentProgress
+- unit
+- startDate
+- targetDate
+- status
+
+StudyReminder:
+- id
+- ownerUserId
+- subjectId
+- schedule
+- enabled
+
+Adapt this to the existing database architecture.
+
+Do not create unnecessary duplicate collections or tables.
+
+## 4.13 Study security tests
+
+Create at least two independent test accounts.
+
+Account A:
+- Create subjects.
+- Create topics.
+- Add sessions.
+- Add goals.
+
+Account B:
+- Create completely different subjects.
+
+Verify:
+
+- Account A cannot see Account B's subjects.
+- Account B cannot see Account A's subjects.
+- Cross-user editing is blocked.
+- Cross-user deletion is blocked.
+- Unauthorized API access is blocked.
+- Offline synchronization preserves ownership.
+- Account switching never leaks cached data.
+
+Enforce ownership on the backend and database security layer, not only in the frontend.
+
+# PHASE 5 — ADVANCED ANALYTICS 2.0
+
+Create a comprehensive productivity and personal growth dashboard.
+
+## Main metrics
+
+- Overall Productivity Score.
+- Total Active Days.
+- Completed Tasks.
+- Habit Completion Rate.
+- Total Focus Time.
+- Total Study Time.
+- Goal Completion.
+- Current Level.
+- Verified XP.
+- Next Level Progress.
+
+## Time filters
+
+- Today.
+- 7 Days.
+- 30 Days.
+- 90 Days.
+- 365 Days.
+- Lifetime.
+- Custom Date Range.
+
+## Productivity Heatmap
+
+Display real recorded activity.
+
+Show:
+
+- Daily activity.
+- Weekly activity.
+- Monthly activity.
+- Yearly patterns.
+- Active days.
+- Inactive days.
+
+Do not treat missing records as proof of zero productivity.
+
+## Habit Analytics
+
+- Completion rate.
+- Consistency.
+- Habit-wise comparison.
+- Weekly trends.
+- Monthly trends.
+- Missed patterns.
+
+## Focus Analytics
+
+- Total focus time.
+- Average focus session.
+- Daily focus.
+- Weekly focus.
+- Completed sessions.
+- Interrupted sessions.
+
+## Growth Insights
+
+Provide understandable insights using actual user data.
+
+Examples:
+
+- Weekly task completion improved.
+- A particular habit has the highest consistency.
+- Study time changed compared with the previous period.
+- Focus sessions increased.
+
+Do not generate unsupported insights.
+
+Use cached and incremental calculations.
+
+Do not fetch and recalculate the entire lifetime history on every analytics screen opening.
+
+# PHASE 6 — GLOBAL LEADERBOARD AND PERSONAL RANKING
+
+Create a professional ranking experience.
+
+## My Growth Profile
+
+Show:
+
+- Current Level.
+- Verified XP.
+- Global Rank.
+- Total Ranked Users.
+- Percentile.
+- Active Days.
+- Public Achievements.
+- Growth Progress.
+- Next Level.
+
+## Leaderboard categories
+
+- Global All-Time.
+- Global Weekly.
+- Global Monthly.
+- Country.
+- Friends or Following, if supported.
+
+## Ranking requirements
+
+- Show the current user's actual rank.
+- Show total eligible ranked users.
+- Show previous rank when a valid previous snapshot exists.
+- Show rank movement.
+- Handle tied scores consistently.
+- Use pagination.
+- Cache leaderboard results.
+- Never load all users at once.
+
+Use server-authoritative ranking.
+
+Do not expose private habits, journal, study subjects, notes or schedules.
+
+Allow users to control public profile visibility.
+
+# PHASE 7 — DAILY REWARDS 2.0 AND 365 ACTIVE DAYS
+
+Preserve the existing 365 Active Days progression.
+
+Add:
+
+- Daily Check-in.
+- Daily Missions.
+- Weekly Challenges.
+- Monthly Challenges.
+- Milestone Rewards.
+- Level-up Rewards.
+- Achievement Badges.
+- Reward History.
+- Reward Preview.
+- Reward Claim Animation.
+- Streak Calendar.
+
+## Reward integrity
+
+- No duplicate rewards.
+- No future claims.
+- No manipulated XP.
+- No duplicate offline rewards.
+- No negative balances.
+- No duplicate transaction IDs.
+- No invalid balance updates.
+- No progression reset after reinstall.
+
+Use a server-authoritative immutable reward transaction ledger.
+
+Multiple app openings on the same local date must not create multiple reward days.
+
+Offline reward events must remain provisional until safely reconciled.
+
+# PHASE 8 — LEVEL, XP, COINS AND GROWTH
+
+Improve the progression experience.
+
+Add:
+
+- Level Progression Map.
+- XP History.
+- Coin History.
+- Milestone Roadmap.
+- Weekly Growth Goals.
+- Monthly Challenges.
+- Achievement Collection.
+- Consistency Milestones.
+- Garden Unlock Progress.
+- Personal Best Records.
+
+Personal Best examples:
+
+- Best Focus Day.
+- Highest Weekly Completion.
+- Best Habit Consistency.
+- Longest Active Period.
+- Highest Monthly XP.
+
+Define all calculations transparently.
+
+Do not encourage excessive activity or unhealthy competition.
+
+# PHASE 9 — VIRTUAL GARDEN 2.0
+
+Preserve all existing unlocked plants and garden progress.
+
+Improve:
+
+- Plant Categories.
+- Garden Customization.
+- Seasonal Themes.
+- Achievement Decorations.
+- Milestone Unlocks.
+- Garden History.
+- Plant Collection.
+- Additional Garden Sections.
+- Progress-Based Growth.
+
+Garden growth must be tied to genuine user activity.
+
+## Large garden performance
+
+- Virtualized rendering.
+- Lazy loading.
+- Section-based rendering.
+- Cached metadata.
+- Optimized image assets.
+- Limited simultaneous animation workload.
+- Efficient layout calculations.
+
+Test with thousands of items.
+
+Do not discard old items when the garden becomes large.
+
+# PHASE 10 — ADDITIONAL PRODUCT FEATURES
+
+Implement or improve where appropriate:
+
+1. Weekly Review.
+2. Goal Milestone Tracker.
+3. Smart Daily Planning.
+4. Monthly Growth Report.
+5. Achievement Collection.
+6. Personal Records.
+7. CSV/PDF Data Export.
+8. Focus Insights.
+9. Personalized Study.
+10. Subject-wise Learning Goals.
+11. Study Session History.
+12. Learning Progress Reports.
+
+Do not overcrowd the main navigation.
+
+Keep optional features discoverable and modular.
+
+# PHASE 11 — NATIVE ANDROID HOME SCREEN WIDGETS
+
+Implement actual native Android Home Screen Widgets.
+
+Do not create only in-app widget preview cards.
+
+Inspect the current native Android architecture and use the appropriate widget technology.
+
+Potential widgets:
+
+1. Today's Progress.
+2. Daily Tasks.
+3. Habit Tracker.
+4. Focus Timer.
+5. Focus Summary.
+6. Daily Streak.
+7. 365-Day Reward Progress.
+8. XP and Level.
+9. Coins.
+10. Daily Goal.
+11. Weekly Progress.
+12. Monthly Progress.
+13. Calendar Agenda.
+14. Next Task.
+15. Daily Quote.
+16. Virtual Garden.
+17. Garden Growth.
+18. Daily Activity.
+19. Productivity Score.
+20. Completion Ring.
+21. Upcoming Reminder.
+22. Routine Progress.
+23. Journal Shortcut.
+24. Quick Add Task.
+25. Quick Habit Check-in.
+26. Study Timer.
+27. Study Today.
+28. Study Subject Progress.
+29. Upcoming Study Session.
+30. Study Goal Progress.
+
+## Widget visual variants
+
+- Minimal.
+- Botanical Light.
+- Emerald Focus.
+- Premium Dashboard.
+- Compact.
+- Clean Typography.
+- Ring Progress.
+- Calendar Card.
+- Garden Illustration.
+- Study Dashboard.
+
+Support multiple widget sizes where the Android widget framework allows.
+
+Allow users to configure each widget independently.
+
+Each widget must show data belonging to the authenticated user.
+
+Support:
+
+- Local data caching.
+- Offline display.
+- Appropriate refresh.
+- Authentication expiry handling.
+- Device restart recovery.
+- Safe widget interactions.
+- Efficient battery usage.
+
+Avoid unnecessary background requests.
+
+Do not claim that native widgets are complete unless they are actually implemented and tested on Android.
+
+Respect Android widget framework limitations. Prioritize readability, battery efficiency and reliable updates over unsupported animation effects.
+
+# PHASE 12 — DATABASE AND BACKEND COST OPTIMIZATION
+
+The database and backend must not receive unnecessary requests.
+
+Reduce operational cost without compromising correctness.
+
+Implement:
+
+- Efficient caching.
+- Proper indexes.
+- Pagination.
+- Batched writes.
+- Incremental analytics.
+- Request deduplication.
+- Debounced search.
+- Offline persistence.
+- Sync queues.
+- Efficient subscriptions.
+- Cache invalidation.
+- Date-range queries.
+- Appropriate connection management.
+
+Avoid:
+
+- Fetching entire user histories.
+- Repeated identical requests.
+- Unnecessary real-time listeners.
+- Duplicate database records.
+- Recalculating lifetime statistics on every screen visit.
+- Excessive writes for simple UI changes.
+
+Measure database operations for common user actions.
+
+Report actual read/write usage and opportunities for further optimization.
+
+# PHASE 13 — OFFLINE-FIRST DATA SYNCHRONIZATION
+
+Preserve and improve offline functionality.
+
+Support offline:
+
+- Tasks.
+- Habits.
+- Calendar.
+- Journal.
+- Focus.
+- Study subjects.
+- Study topics.
+- Study sessions.
+- Study goals.
+- Garden viewing.
+- Activity recording.
+
+Implement:
+
+- Local storage.
+- Pending sync queue.
+- Retry logic.
+- Conflict resolution.
+- Idempotency.
+- Duplicate detection.
+- Safe server reconciliation.
+- Reconnection handling.
+
+Do not allow stale local data to overwrite newer server data.
+
+Do not silently discard unsaved records.
+
+Keep offline rewards provisional until validated.
+
+# PHASE 14 — LOGIN, ACCOUNT AND PUBLIC UID
+
+Improve:
+
+- Signup.
+- Login.
+- Session persistence.
+- Token refresh.
+- Account recovery.
+- Multi-device sessions.
+- Profile management.
+- Public UID.
+- Logout.
+- Account deletion.
+
+Keep users logged in when the session remains valid.
+
+Avoid unnecessary repeated login.
+
+## Public UID
+
+Use a unique, stable, collision-checked 10-digit numeric identifier.
+
+The UID is an identifier, not an authentication secret.
+
+Allow UID search to open the appropriate public profile.
+
+Public profile fields may include:
+
+- Display Name.
+- Avatar.
+- Level.
+- Public XP.
+- Rank.
+- Approved achievements.
+- Public badges.
+
+Never expose:
+
+- Email.
+- Phone.
+- Private study records.
+- Private subjects.
+- Journal.
+- Notes.
+- Habits.
+- Personal schedules.
+- Private goals.
+
+Display name must be user-selected and editable.
+
+Do not automatically expose the user's email address as their display name.
+
+# PHASE 15 — SECURITY AND PRIVACY
+
+Audit:
+
+- Privacy Policy.
+- Terms.
+- Community Guidelines.
+- Consent.
+- Data collection.
+- Data export.
+- Account deletion.
+- Third-party integrations.
+- Public profile settings.
+- Notification permissions.
+
+Follow applicable Indian data-protection requirements.
+
+Implement:
+
+- Data minimization.
+- Least privilege.
+- Secure transport.
+- Backend authorization.
+- Input validation.
+- Rate limiting.
+- Secure database rules.
+- Error sanitization.
+- Safe logging.
+- User data isolation.
+
+Never expose API secrets in the frontend.
+
+Do not claim legal compliance without appropriate review.
+
+# PHASE 16 — ERROR HANDLING AND RECOVERY
+
+Handle:
+
+- Network errors.
+- Server errors.
+- Database errors.
+- Authentication expiry.
+- Invalid input.
+- Duplicate requests.
+- Sync failures.
+- Storage failures.
+- Widget errors.
+- Notification errors.
+- Runtime exceptions.
+
+Provide:
+
+- User-friendly error messages.
+- Safe retry options.
+- Loading states.
+- Recovery paths.
+- Error boundaries.
+- Technical diagnostics without private data exposure.
+
+Never use empty catch blocks for critical operations.
+
+Never silently discard user data.
+
+# PHASE 17 — DIRECT APK DEPLOYMENT AND UPDATE SYSTEM
+
+The application will be distributed through a direct APK download link.
+
+Do not publish it to Google Play Store.
+
+Prepare a production Android release.
+
+Requirements:
+
+- Stable application ID.
+- Stable signing identity.
+- Release signing configuration.
+- Version name.
+- Increasing version code.
+- App icon.
+- Splash screen.
+- Permission audit.
+- Production build.
+- APK validation.
+- Secure download hosting.
+
+## Update Center
+
+Create an update system that supports:
+
+- Current version.
+- Latest version.
+- Version code.
+- Release notes.
+- Release date.
+- Download URL.
+- APK file size.
+- SHA-256 checksum.
+- Minimum supported version.
+
+Allow the app to check for new versions at appropriate intervals.
+
+Show a clear update notification.
+
+Let the user choose when to download and install updates.
+
+Never silently install APK updates.
+
+Never bypass Android installation security.
+
+Preserve user data during upgrades.
+
+If signing credentials are missing, stop and request secure configuration.
+
+Use the already confirmed server and hosting configuration. Do not switch providers unnecessarily.
+
+Verify the actual download URL before reporting that deployment is complete.
+
+# PHASE 18 — LOAD TESTING AND LARGE DATA VALIDATION
+
+Test realistic workloads.
+
+Registered user datasets:
+
+- 100.
+- 500.
+- 1,000.
+- Higher numbers where supported.
+
+Concurrent sessions:
+
+- 50.
+- 100.
+- Higher concurrency where the environment supports safe testing.
+
+Measure:
+
+- P50 latency.
+- P95 latency.
+- P99 latency.
+- Error rate.
+- Throughput.
+- CPU usage.
+- Memory usage.
+- Database reads/writes.
+- Cache hit ratio.
+- Sync delay.
+
+Test historical data:
+
+- 365 days.
+- 730 days.
+- 1,095 days.
+- 1,825 days or more.
+
+Test:
+
+- Large task histories.
+- Large journal histories.
+- Large study histories.
+- Large calendars.
+- Large gardens.
+- Large leaderboards.
+- Large analytics histories.
+
+Use realistic test data.
+
+Do not delete older user data to improve performance.
+
+Do not claim that 1,000 concurrent users have been tested if only 1,000 registered test accounts were created.
+
+# PHASE 19 — COMPLETE QA AND REGRESSION TESTING
+
+Test every module:
+
+- Authentication.
+- Profile.
+- Public UID.
+- Dashboard.
+- Tasks.
+- Habits.
+- Calendar.
+- Focus.
+- Analytics.
+- Rewards.
+- XP.
+- Coins.
+- Levels.
+- 365-Day Progression.
+- Garden.
+- Goals.
+- Journal.
+- Routine Builder.
+- Knowledge Vault.
+- Personalized Study.
+- Study Subjects.
+- Study Topics.
+- Study Sessions.
+- Study Goals.
+- Study Analytics.
+- Study Reminders.
+- Leaderboard.
+- Notifications.
+- Offline Mode.
+- Online Synchronization.
+- Native Widgets.
+- Privacy.
+- Data Export.
+- Account Deletion.
+- APK Installation.
+- APK Updates.
+
+Test the following scenarios:
+
+1. Fresh installation.
+2. New account creation.
+3. Existing account login.
+4. Session persistence.
+5. App restart.
+6. Device restart.
+7. Offline operation.
+8. Network reconnection.
+9. Account switching.
+10. Multiple-device synchronization.
+11. Large historical data.
+12. Large garden.
+13. Large leaderboard.
+14. Duplicate reward attempts.
+15. Duplicate session submissions.
+16. Invalid input.
+17. Expired authentication.
+18. Database unavailability.
+19. APK upgrade.
+20. Data preservation after upgrade.
+
+Test on actual Android devices and production builds wherever possible.
+
+# PHASE 20 — FINAL RELEASE QUALITY AND REPORT
+
+After implementation, generate a detailed engineering report.
+
+## A. Architecture
+- Actual framework.
+- Native Android architecture.
+- Backend.
+- Database.
+- Authentication.
+- Hosting.
+- App version.
+
+## B. UI
+- Text clipping fixes.
+- Button fixes.
+- Layout fixes.
+- Responsive improvements.
+- Animation improvements.
+
+## C. Performance
+- Startup measurements.
+- Scroll performance.
+- Navigation performance.
+- Frame metrics.
+- Memory usage.
+- Database usage.
+- Remaining bottlenecks.
+
+## D. Personalized Study Workspace
+- Custom subject management.
+- Independent user workspaces.
+- Topic hierarchy.
+- Study sessions.
+- Study goals.
+- Study reminders.
+- Study analytics.
+- Study calendar.
+- Reward integration.
+- Data isolation tests.
+
+## E. Analytics and Growth
+- Advanced Analytics.
+- Global ranking.
+- User rank.
+- Total ranked users.
+- Reward integrity.
+- Level progression.
+- Garden scalability.
+
+## F. Widgets
+- Actual native implementation.
+- Supported widget types.
+- Variants.
+- Configuration.
+- Interactions.
+- Offline behavior.
+- Android device test results.
+
+## G. Security
+- Authentication.
+- UID.
+- Data isolation.
+- Privacy.
+- Authorization.
+- Error handling.
+
+## H. Testing
+- Automated test results.
+- Manual test results.
+- Load test results.
+- Long-history test results.
+- Device test results.
+- Known issues.
+
+## I. Deployment
+- Backend status.
+- APK build status.
+- Signing status.
+- APK hosting.
+- Update Center.
+- Verified download link.
+- Rollback plan.
+
+## J. Release decision
+
+Choose exactly one:
+
+READY FOR RELEASE:
+All required release-blocking tests passed.
+
+READY WITH LIMITATIONS:
+Only documented non-critical issues remain.
+
+NOT READY:
+Release-blocking problems remain.
+
+Never fabricate test results.
+
+Never claim successful deployment without actual verification.
+
+Never mark a feature complete merely because its UI exists.
+
+# FINAL EXECUTION INSTRUCTIONS
+
+This is the final comprehensive Verdant upgrade.
+
+Preserve the existing application, architecture, data and working functionality.
+
+Implement every applicable requirement in this specification.
+
+The Personalized Study Workspace is mandatory and must be independently configurable for every user.
+
+No universal hardcoded subjects.
+
+No shared private study data.
+
+No fake analytics.
+
+No manipulated rewards.
+
+No unnecessary database requests.
+
+No unverified deployment claims.
+
+Do not rebuild the entire application unnecessarily.
+
+Work in safe, testable phases:
+
+1. Inspect and back up.
+2. Fix existing defects.
+3. Optimize performance.
+4. Implement personalized Study.
+5. Improve Analytics and Growth.
+6. Improve Rewards and Leaderboard.
+7. Improve Garden.
+8. Implement native Widgets.
+9. Verify Security and Privacy.
+10. Run complete regression tests.
+11. Prepare signed production APK.
+12. Verify direct distribution and update flow.
+13. Generate final release report.
+
+Do not stop after producing a plan.
+
+Implement the changes, run the available tests, fix failures, and clearly identify anything that still requires external credentials, physical-device testing or manual deployment.
+
+The final goal is a production-ready, personalized, efficient, premium native Android application that users can install and use through a direct APK link, with a reliable foundation for future updates. और बार बार ये करने पर बार-बार हमको ओके और बार-बार हम इसको जब ओपन कर रहे हैं तो रिवॉर्ड क्लेम करने का ऑप्शन आ रहा है,   वैसे बार-बार आ जा रहा है। तो इसको फिक्स करो यार कि एक दिन में एक बार ही हम लोग रिवॉर्ड ले सके। इसको फिक्स करो, ठीक करो। और ऐसा ही जो जो बग हो वो सब फिक्स करो

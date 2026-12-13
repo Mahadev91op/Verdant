@@ -124,7 +124,7 @@ fun WidgetStudioScreen(
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "25 Native Concepts • 10 Styles • $activeWidgetCount placed",
+                        text = "${WidgetConcept.entries.size} Native Concepts • ${WidgetVisualStyle.entries.size} Styles • $activeWidgetCount placed",
                         style = MaterialTheme.typography.bodySmall,
                         color = c.onSurfaceMuted
                     )

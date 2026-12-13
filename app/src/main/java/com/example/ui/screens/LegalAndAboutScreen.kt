@@ -6,6 +6,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -79,19 +81,19 @@ fun LegalAndAboutScreen(
             Text("Support, Legal & About", style = MaterialTheme.typography.headlineMedium, color = c.onSurface)
         }
 
-        // Section Tabs
-        Row(
+        // Section Tabs (scrollable so labels never clip or wrap on narrow screens)
+        LazyRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            LegalAboutTab.entries.forEach { tab ->
+            items(LegalAboutTab.entries) { tab ->
                 FilterChip(
                     selected = selectedTab == tab,
                     onClick = { selectedTab = tab },
-                    label = { Text(tab.label) },
-                    modifier = Modifier.weight(1f).testTag("legal_tab_${tab.name.lowercase()}")
+                    label = { Text(tab.label, maxLines = 1, softWrap = false) },
+                    modifier = Modifier.testTag("legal_tab_${tab.name.lowercase()}")
                 )
             }
         }

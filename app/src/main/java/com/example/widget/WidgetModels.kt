@@ -46,7 +46,12 @@ enum class WidgetConcept(
     ROUTINE_PROGRESS("Routine Progress", "Daily", WidgetSizeClass.MEDIUM, "OVERLAY_ROUTINES"),
     JOURNAL_SHORTCUT("Journal Shortcut", "Reflection", WidgetSizeClass.SMALL, "OVERLAY_JOURNAL"),
     QUICK_ADD_TASK("Quick Add Task", "Actions", WidgetSizeClass.SMALL, "QUICK_ADD_TASK", "OPEN_QUICK_ADD"),
-    QUICK_HABIT_CHECKIN("Quick Habit Check-in", "Actions", WidgetSizeClass.SMALL, "TAB_TODAY_HABITS", "CHECKIN_NEXT_HABIT");
+    QUICK_HABIT_CHECKIN("Quick Habit Check-in", "Actions", WidgetSizeClass.SMALL, "TAB_TODAY_HABITS", "CHECKIN_NEXT_HABIT"),
+    STUDY_TIMER("Study Timer", "Study", WidgetSizeClass.MEDIUM, "TAB_STUDY", "OPEN_START_FOCUS"),
+    STUDY_TODAY("Study Today", "Study", WidgetSizeClass.SMALL, "TAB_STUDY"),
+    STUDY_SUBJECT_PROGRESS("Study Subject Progress", "Study", WidgetSizeClass.MEDIUM, "TAB_STUDY"),
+    UPCOMING_STUDY_SESSION("Upcoming Study Session", "Study", WidgetSizeClass.MEDIUM, "TAB_STUDY"),
+    STUDY_GOAL_PROGRESS("Study Goal Progress", "Study", WidgetSizeClass.MEDIUM, "TAB_STUDY");
 
     companion object {
         fun fromRaw(raw: String?): WidgetConcept =
@@ -472,6 +477,61 @@ object WidgetContentRenderer {
                 detailLine2 = "+15 XP per habit",
                 progressPercent = if (snapshot.scheduledHabitsToday > 0) (snapshot.completedHabitsToday * 100 / snapshot.scheduledHabitsToday) else 100,
                 actionButtonLabel = if (snapshot.nextHabitId.isNotBlank()) "Check In" else "Open",
+                statusFooter = footer
+            )
+            WidgetConcept.STUDY_TIMER -> RenderedWidgetContent(
+                badgeLabel = "STUDY TIMER",
+                title = "Focus Session",
+                headlineValue = DateUtils.formatDurationHoursMinutes(snapshot.focusMinutesToday),
+                subtitle = "${snapshot.focusSessionsToday} sessions completed today",
+                detailLine1 = "Goal: ${DateUtils.formatDurationHoursMinutes(snapshot.focusGoalMinutes)}",
+                detailLine2 = "Tap to launch Pomodoro or Stopwatch",
+                progressPercent = ((snapshot.focusMinutesToday * 100) / snapshot.focusGoalMinutes.coerceAtLeast(15)).coerceIn(0, 100),
+                actionButtonLabel = "Start",
+                statusFooter = footer
+            )
+            WidgetConcept.STUDY_TODAY -> RenderedWidgetContent(
+                badgeLabel = "STUDY TODAY",
+                title = "Today's Study",
+                headlineValue = "${snapshot.focusMinutesToday}m",
+                subtitle = "${snapshot.focusSessionsToday} blocks • Goal ${snapshot.focusGoalMinutes}m",
+                detailLine1 = "Active Day ${snapshot.activeDayCount}/365",
+                detailLine2 = "Tap to open Study Workspace",
+                progressPercent = ((snapshot.focusMinutesToday * 100) / snapshot.focusGoalMinutes.coerceAtLeast(15)).coerceIn(0, 100),
+                actionButtonLabel = null,
+                statusFooter = footer
+            )
+            WidgetConcept.STUDY_SUBJECT_PROGRESS -> RenderedWidgetContent(
+                badgeLabel = "SUBJECTS",
+                title = "Study Progress",
+                headlineValue = DateUtils.formatDurationHoursMinutes(snapshot.focusMinutesToday),
+                subtitle = "Personalized subjects & chapters",
+                detailLine1 = "${snapshot.focusSessionsToday} sessions today",
+                detailLine2 = "Tap to view My Subjects",
+                progressPercent = ((snapshot.focusMinutesToday * 100) / snapshot.focusGoalMinutes.coerceAtLeast(15)).coerceIn(0, 100),
+                actionButtonLabel = "Subjects",
+                statusFooter = footer
+            )
+            WidgetConcept.UPCOMING_STUDY_SESSION -> RenderedWidgetContent(
+                badgeLabel = "STUDY PLAN",
+                title = "Upcoming Study",
+                headlineValue = if (snapshot.nextEventTime.isNotBlank()) snapshot.nextEventTime else "Ready",
+                subtitle = snapshot.nextEventTitle.ifBlank { "Schedule a study block in Verdant" },
+                detailLine1 = "Logged today: ${snapshot.focusMinutesToday}m",
+                detailLine2 = "Tap to open Study Workspace",
+                progressPercent = ((snapshot.focusMinutesToday * 100) / snapshot.focusGoalMinutes.coerceAtLeast(15)).coerceIn(0, 100),
+                actionButtonLabel = "Open Study",
+                statusFooter = footer
+            )
+            WidgetConcept.STUDY_GOAL_PROGRESS -> RenderedWidgetContent(
+                badgeLabel = "STUDY GOAL",
+                title = "Daily Study Target",
+                headlineValue = "${((snapshot.focusMinutesToday * 100) / snapshot.focusGoalMinutes.coerceAtLeast(15)).coerceIn(0, 100)}%",
+                subtitle = "${snapshot.focusMinutesToday}m / ${snapshot.focusGoalMinutes}m today",
+                detailLine1 = "${snapshot.activeGoalsCount} active learning goals",
+                detailLine2 = "Tap to track study goals",
+                progressPercent = ((snapshot.focusMinutesToday * 100) / snapshot.focusGoalMinutes.coerceAtLeast(15)).coerceIn(0, 100),
+                actionButtonLabel = "Goals",
                 statusFooter = footer
             )
         }

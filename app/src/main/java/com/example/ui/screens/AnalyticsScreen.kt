@@ -509,6 +509,38 @@ fun AnalyticsScreen(
                 }
             }
 
+            // Focus & Habit Analytics 2.0 Card
+            item {
+                val completedSessions = filteredSessions.filter { it.status != "CANCELLED" && it.status != "INTERRUPTED" }
+                val interruptedSessions = filteredSessions.count { it.status == "CANCELLED" || it.status == "INTERRUPTED" }
+                val avgSessionMins = if (completedSessions.isEmpty()) 0 else (completedSessions.sumOf { it.durationMinutes } / completedSessions.size).toInt()
+                val activeHabits = habits.filter { !it.archived }
+                val todayHabitLog = habitLogs.firstOrNull { it.dateKey == todayKey }
+                val habitsDoneToday = activeHabits.count { h -> (todayHabitLog?.entries?.get(h.id) ?: 0L) >= h.targetCount }
+                val habitRatePct = if (activeHabits.isEmpty()) 0 else (habitsDoneToday * 100) / activeHabits.size
+
+                VerdantCard(modifier = Modifier.fillMaxWidth()) {
+                    Text("Focus & Habit Analytics", style = MaterialTheme.typography.titleMedium, color = c.onSurface)
+                    Spacer(Modifier.height(10.dp))
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Surface(shape = RoundedCornerShape(12.dp), color = c.secondarySoft, modifier = Modifier.weight(1f)) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text("Focus Sessions", style = MaterialTheme.typography.labelSmall, color = c.secondaryText)
+                                Text("${completedSessions.size} done", style = MaterialTheme.typography.titleMedium.copy(fontFamily = RedHatMono), color = c.secondaryText)
+                                Text("Avg ${avgSessionMins}m • $interruptedSessions interrupted", style = MaterialTheme.typography.labelSmall, color = c.secondaryText.copy(alpha = 0.85f))
+                            }
+                        }
+                        Surface(shape = RoundedCornerShape(12.dp), color = c.primarySoft, modifier = Modifier.weight(1f)) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text("Habit Rate Today", style = MaterialTheme.typography.labelSmall, color = c.primaryText)
+                                Text("$habitRatePct%", style = MaterialTheme.typography.titleMedium.copy(fontFamily = RedHatMono), color = c.primaryText)
+                                Text("$habitsDoneToday/${activeHabits.size} completed", style = MaterialTheme.typography.labelSmall, color = c.primaryText.copy(alpha = 0.85f))
+                            }
+                        }
+                    }
+                }
+            }
+
             // Habit & Goal Summary Card
             if (habits.isNotEmpty() || goals.isNotEmpty()) {
                 item {

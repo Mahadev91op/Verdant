@@ -211,27 +211,35 @@ private fun SkillCard(
             }
         }
 
-        // Quick practice buttons
+        // Quick practice buttons (FlowRow prevents overflow/clipping on narrow phones)
         Spacer(Modifier.height(10.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        @OptIn(ExperimentalLayoutApi::class)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
             FilledTonalButton(
                 onClick = { onLogPractice(15L) },
                 shape = CircleShape,
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                modifier = Modifier.defaultMinSize(minHeight = 42.dp),
                 colors = ButtonDefaults.filledTonalButtonColors(containerColor = c.primarySoft, contentColor = c.primaryText)
-            ) { Text("+15m Practice") }
+            ) { Text("+15m Practice", maxLines = 1, softWrap = false) }
             FilledTonalButton(
                 onClick = { onLogPractice(30L) },
                 shape = CircleShape,
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                modifier = Modifier.defaultMinSize(minHeight = 42.dp),
                 colors = ButtonDefaults.filledTonalButtonColors(containerColor = c.secondarySoft, contentColor = c.secondaryText)
-            ) { Text("+30m Practice") }
+            ) { Text("+30m Practice", maxLines = 1, softWrap = false) }
             FilledTonalButton(
                 onClick = { onLogPractice(60L) },
                 shape = CircleShape,
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                modifier = Modifier.defaultMinSize(minHeight = 42.dp),
                 colors = ButtonDefaults.filledTonalButtonColors(containerColor = c.tertiarySoft, contentColor = c.tertiaryText)
-            ) { Text("+1h") }
+            ) { Text("+1h", maxLines = 1, softWrap = false) }
         }
 
         if (skill.milestones.isNotEmpty()) {
@@ -331,24 +339,32 @@ private fun SkillEditorDialog(
                     modifier = Modifier.fillMaxWidth()
                 )
                 Text("Current Level", style = MaterialTheme.typography.labelMedium, color = c.onSurfaceMuted)
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
+                @OptIn(ExperimentalLayoutApi::class)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     SkillLevel.entries.forEach { lvl ->
                         FilterChip(
                             selected = curLevel == lvl,
                             onClick = { curLevel = lvl },
-                            label = { Text(lvl.label.take(4)) },
-                            modifier = Modifier.weight(1f)
+                            label = { Text(lvl.label, maxLines = 1, softWrap = false) }
                         )
                     }
                 }
                 Text("Target Level", style = MaterialTheme.typography.labelMedium, color = c.onSurfaceMuted)
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
+                @OptIn(ExperimentalLayoutApi::class)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     SkillLevel.entries.forEach { lvl ->
                         FilterChip(
                             selected = tgtLevel == lvl,
                             onClick = { tgtLevel = lvl },
-                            label = { Text(lvl.label.take(4)) },
-                            modifier = Modifier.weight(1f)
+                            label = { Text(lvl.label, maxLines = 1, softWrap = false) }
                         )
                     }
                 }
