@@ -1,0 +1,6 @@
+{
+  "name": "Verdant",
+  "description": "Botanical personal productivity, habit tracker, study focus timer, analytics, and living virtual garden app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

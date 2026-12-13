@@ -1,0 +1,375 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account, botanical garden currency, streak state, daily check-in cycle, personalization, and notification settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "publicUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "displayNameChosen": { "type": "boolean" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "avatarIcon": { "type": "string" },
+        "sunlightXp": { "type": "integer" },
+        "weeklyXp": { "type": "integer" },
+        "monthlyXp": { "type": "integer" },
+        "waterDrops": { "type": "integer" },
+        "gardenCoins": { "type": "integer" },
+        "streakFreezes": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "dailyStudyGoalMinutes": { "type": "integer" },
+        "totalStudyMinutes": { "type": "integer" },
+        "lastCheckInDate": { "type": "string" },
+        "checkInCycleDay": { "type": "integer" },
+        "lastActiveDate": { "type": "string" },
+        "activeDayCount": { "type": "integer" },
+        "lastActiveDayDate": { "type": "string" },
+        "claimedActiveDays": { "type": "array" },
+        "totalCompletedActivities": { "type": "integer" },
+        "selectedSound": { "type": "string", "enum": ["MARIMBA", "WIND_CHIME", "WATER_DROP", "ACOUSTIC_PLUCK"] },
+        "soundEnabled": { "type": "boolean" },
+        "habitRemindersEnabled": { "type": "boolean" },
+        "taskRemindersEnabled": { "type": "boolean" },
+        "calendarAlertsEnabled": { "type": "boolean" },
+        "pomodoroChimeEnabled": { "type": "boolean" },
+        "reflectionRemindersEnabled": { "type": "boolean" },
+        "goalDeadlinesEnabled": { "type": "boolean" },
+        "weeklyReportsEnabled": { "type": "boolean" },
+        "quietHoursEnabled": { "type": "boolean" },
+        "quietHoursStart": { "type": "string" },
+        "quietHoursEnd": { "type": "string" },
+        "darkModeEnabled": { "type": "boolean" },
+        "accentTheme": { "type": "string", "enum": ["EMERALD", "SKY", "AMBER", "SAGE"] },
+        "fontScaleMode": { "type": "string", "enum": ["SMALL", "DEFAULT", "LARGE"] },
+        "compactLayout": { "type": "boolean" },
+        "languageCode": { "type": "string", "enum": ["en", "hi"] },
+        "reducedMotion": { "type": "boolean" },
+        "hapticsEnabled": { "type": "boolean" },
+        "leaderboardPublic": { "type": "boolean" },
+        "unlockedSpecies": { "type": "array" },
+        "unlockedDecorations": { "type": "array" },
+        "placedDecorations": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "sunlightXp", "weeklyXp", "waterDrops", "gardenCoins", "streakFreezes", "currentStreak", "longestStreak", "dailyStudyGoalMinutes", "totalStudyMinutes", "lastCheckInDate", "checkInCycleDay", "lastActiveDate", "selectedSound", "habitRemindersEnabled", "calendarAlertsEnabled", "pomodoroChimeEnabled", "darkModeEnabled", "unlockedSpecies", "createdAt", "updatedAt"]
+    },
+    "DailyTask": {
+      "title": "DailyTask",
+      "description": "Time-blocked daily to-do item optionally linked to a Goal.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "timeBlock": { "type": "string", "enum": ["MORNING", "AFTERNOON", "EVENING", "ANYTIME"] },
+        "dueTime": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "completed": { "type": "boolean" },
+        "reminderEnabled": { "type": "boolean" },
+        "xpAwarded": { "type": "boolean" },
+        "goalId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "timeBlock", "dueTime", "dateKey", "priority", "completed", "reminderEnabled", "xpAwarded", "createdAt", "updatedAt"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Binary or quantitative recurring daily habit.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "habitType": { "type": "string", "enum": ["BINARY", "QUANTITATIVE"] },
+        "targetCount": { "type": "integer" },
+        "unit": { "type": "string" },
+        "scheduleType": { "type": "string", "enum": ["DAILY", "WEEKDAYS"] },
+        "scheduledDays": { "type": "array" },
+        "reminderTime": { "type": "string" },
+        "currentStreak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "habitType", "targetCount", "unit", "scheduleType", "scheduledDays", "reminderTime", "currentStreak", "longestStreak", "createdAt", "updatedAt"]
+    },
+    "HabitLog": {
+      "title": "HabitLog",
+      "description": "Single document per local calendar day storing all habit completions.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "entries": { "type": "object" },
+        "rewardedHabitIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "entries", "rewardedHabitIds", "createdAt", "updatedAt"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Scheduled calendar event block.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "startMinutes": { "type": "integer" },
+        "endMinutes": { "type": "integer" },
+        "colorCategory": { "type": "string", "enum": ["SKY", "EMERALD", "AMBER", "ROSE"] },
+        "recurrence": { "type": "string", "enum": ["NONE", "DAILY", "WEEKLY"] },
+        "reminderOffsetMinutes": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "dateKey", "startMinutes", "endMinutes", "colorCategory", "recurrence", "reminderOffsetMinutes", "notes", "createdAt", "updatedAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Completed Pomodoro, Stopwatch, Custom Focus, or Manual study session.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string" },
+        "mode": { "type": "string", "enum": ["POMODORO", "STOPWATCH", "MANUAL", "CUSTOM"] },
+        "durationMinutes": { "type": "integer" },
+        "breakMinutes": { "type": "integer" },
+        "xpEarned": { "type": "integer" },
+        "dateKey": { "type": "string" },
+        "startHour": { "type": "integer" },
+        "timeRangeLabel": { "type": "string" },
+        "notes": { "type": "string" },
+        "sessionToken": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subject", "mode", "durationMinutes", "xpEarned", "dateKey", "startHour", "timeRangeLabel", "createdAt"]
+    },
+    "GardenPlot": {
+      "title": "GardenPlot",
+      "description": "Single plot on the 3x3 isometric virtual garden (6 stages).",
+      "type": "object",
+      "properties": {
+        "plotIndex": { "type": "integer" },
+        "unlocked": { "type": "boolean" },
+        "species": { "type": "string", "enum": ["EMPTY", "MANGO", "CHERRY_BLOSSOM", "PINE", "BANYAN"] },
+        "treeXp": { "type": "integer" },
+        "lastWateredDate": { "type": "string" },
+        "lastHarvestDate": { "type": "string" },
+        "harvestCount": { "type": "integer" },
+        "history": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["plotIndex", "unlocked", "species", "treeXp", "lastWateredDate", "lastHarvestDate", "harvestCount", "createdAt", "updatedAt"]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "Long-term personal goal with milestones, priority, dates, and archive state.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["EDUCATION", "PROGRAMMING", "COMMUNICATION", "PERSONAL_DEV", "HEALTH_ROUTINE", "CAREER", "CUSTOM"] },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "startDate": { "type": "string" },
+        "targetDate": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "completed": { "type": "boolean" },
+        "rewarded": { "type": "boolean" },
+        "milestones": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "priority", "startDate", "targetDate", "archived", "completed", "rewarded", "milestones", "createdAt", "updatedAt"]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "Tracked skill with levels, user-defined milestones, projects, resources, and practice hours.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "currentLevel": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED", "EXPERT"] },
+        "targetLevel": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED", "EXPERT"] },
+        "learningMinutes": { "type": "integer" },
+        "practiceCount": { "type": "integer" },
+        "resources": { "type": "array" },
+        "milestones": { "type": "array" },
+        "projects": { "type": "array" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "currentLevel", "targetLevel", "learningMinutes", "practiceCount", "resources", "milestones", "projects", "notes", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Strictly private daily reflection journal entry keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "reflection": { "type": "string" },
+        "learnedToday": { "type": "string" },
+        "wentWell": { "type": "string" },
+        "couldImprove": { "type": "string" },
+        "tomorrowPriority": { "type": "string" },
+        "mood": { "type": "string" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "reflection", "learnedToday", "wentWell", "couldImprove", "tomorrowPriority", "mood", "tags", "createdAt", "updatedAt"]
+    },
+    "KnowledgeNote": {
+      "title": "KnowledgeNote",
+      "description": "Private knowledge vault note with category, tags, pin, and favorite flags.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string", "enum": ["QUICK", "LEARNING", "PROGRAMMING", "BOOK", "IDEA"] },
+        "tags": { "type": "array" },
+        "pinned": { "type": "boolean" },
+        "favorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "category", "tags", "pinned", "favorite", "createdAt", "updatedAt"]
+    },
+    "Routine": {
+      "title": "Routine",
+      "description": "Reusable daily routine schedule integrated with Today and Calendar.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "slot": { "type": "string", "enum": ["MORNING", "AFTERNOON", "EVENING", "CUSTOM"] },
+        "startMinutes": { "type": "integer" },
+        "endMinutes": { "type": "integer" },
+        "repeatDays": { "type": "array" },
+        "steps": { "type": "array" },
+        "reminderEnabled": { "type": "boolean" },
+        "paused": { "type": "boolean" },
+        "completedDates": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slot", "startMinutes", "endMinutes", "repeatDays", "steps", "reminderEnabled", "paused", "completedDates", "createdAt", "updatedAt"]
+    },
+    "AchievementRecord": {
+      "title": "AchievementRecord",
+      "description": "Immutable idempotent achievement claim record preventing duplicate claims.",
+      "type": "object",
+      "properties": {
+        "achievementId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "xpAwarded": { "type": "integer" },
+        "coinsAwarded": { "type": "integer" },
+        "claimed": { "type": "boolean" },
+        "unlockedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["achievementId", "title", "category", "xpAwarded", "coinsAwarded", "claimed", "unlockedAt"]
+    },
+    "LedgerTransaction": {
+      "title": "LedgerTransaction",
+      "description": "Immutable idempotent XP, Coins, or Water Drops transaction ledger entry.",
+      "type": "object",
+      "properties": {
+        "txId": { "type": "string" },
+        "currency": { "type": "string", "enum": ["XP", "COINS", "DROPS"] },
+        "delta": { "type": "integer" },
+        "source": { "type": "string" },
+        "description": { "type": "string" },
+        "provisional": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["txId", "currency", "delta", "source", "description", "provisional", "createdAt"]
+    },
+    "DailyMissionRecord": {
+      "title": "DailyMissionRecord",
+      "description": "Idempotent record of real condition-verified daily missions claimed on a local calendar date.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "claimedMissionIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "claimedMissionIds", "createdAt", "updatedAt"]
+    },
+    "PublicUidProfile": {
+      "title": "PublicUidProfile",
+      "description": "Strictly non-PII public profile indexed by exact 10-digit random numeric Public UID (no enumeration allowed).",
+      "type": "object",
+      "properties": {
+        "publicUid": { "type": "string" },
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "avatarIcon": { "type": "string" },
+        "gardenLevel": { "type": "integer" },
+        "badge": { "type": "string" },
+        "allTimeXp": { "type": "integer" },
+        "weeklyXp": { "type": "integer" },
+        "studyMinutes": { "type": "integer" },
+        "habitConsistency": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "activeDayCount": { "type": "integer" },
+        "totalCompletedActivities": { "type": "integer" },
+        "achievementsCount": { "type": "integer" },
+        "publicVisible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["publicUid", "userId", "displayName", "gardenLevel", "badge", "allTimeXp", "weeklyXp", "studyMinutes", "longestStreak", "publicVisible", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Optional public non-PII community leaderboard record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "publicUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "avatarIcon": { "type": "string" },
+        "gardenLevel": { "type": "integer" },
+        "badge": { "type": "string" },
+        "weeklyXp": { "type": "integer" },
+        "monthlyXp": { "type": "integer" },
+        "allTimeXp": { "type": "integer" },
+        "studyMinutes": { "type": "integer" },
+        "habitConsistency": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "activeDayCount": { "type": "integer" },
+        "totalCompletedActivities": { "type": "integer" },
+        "publicVisible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "gardenLevel", "badge", "weeklyXp", "studyMinutes", "longestStreak", "publicVisible", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" } },
+    "/users/{userId}/tasks/{taskId}": { "schema": { "$ref": "#/entities/DailyTask" } },
+    "/users/{userId}/habits/{habitId}": { "schema": { "$ref": "#/entities/Habit" } },
+    "/users/{userId}/habitLogs/{dateKey}": { "schema": { "$ref": "#/entities/HabitLog" } },
+    "/users/{userId}/events/{eventId}": { "schema": { "$ref": "#/entities/CalendarEvent" } },
+    "/users/{userId}/studySessions/{sessionId}": { "schema": { "$ref": "#/entities/StudySession" } },
+    "/users/{userId}/gardenPlots/{plotId}": { "schema": { "$ref": "#/entities/GardenPlot" } },
+    "/users/{userId}/goals/{goalId}": { "schema": { "$ref": "#/entities/Goal" } },
+    "/users/{userId}/skills/{skillId}": { "schema": { "$ref": "#/entities/Skill" } },
+    "/users/{userId}/journalEntries/{dateKey}": { "schema": { "$ref": "#/entities/JournalEntry" } },
+    "/users/{userId}/notes/{noteId}": { "schema": { "$ref": "#/entities/KnowledgeNote" } },
+    "/users/{userId}/routines/{routineId}": { "schema": { "$ref": "#/entities/Routine" } },
+    "/users/{userId}/achievements/{achievementId}": { "schema": { "$ref": "#/entities/AchievementRecord" } },
+    "/users/{userId}/ledger/{txId}": { "schema": { "$ref": "#/entities/LedgerTransaction" } },
+    "/users/{userId}/missions/{dateKey}": { "schema": { "$ref": "#/entities/DailyMissionRecord" } },
+    "/leaderboard/{userId}": { "schema": { "$ref": "#/entities/LeaderboardEntry" } },
+    "/uidDirectory/{publicUid}": { "schema": { "$ref": "#/entities/PublicUidProfile" } }
+  }
+}

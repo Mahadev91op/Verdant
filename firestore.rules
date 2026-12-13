@@ -1,0 +1,826 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core helper primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDateKey(dateKey) {
+      return dateKey is string && dateKey.size() == 10 && dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isValidPublicUid(uid10) {
+      return uid10 is string && uid10.size() == 10 && uid10.matches('^[0-9]{10}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    // Entity validation helpers
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             (!('publicUid' in data) || data.publicUid == null || data.publicUid == '' || isValidPublicUid(data.publicUid)) &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60 &&
+             (!('displayNameChosen' in data) || data.displayNameChosen is bool) &&
+             (!('email' in data) || data.email == null || (data.email is string && data.email.size() <= 120)) &&
+             (!('phone' in data) || data.phone == null || (data.phone is string && data.phone.size() <= 30)) &&
+             (!('photoUrl' in data) || data.photoUrl == null || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
+             (!('avatarIcon' in data) || data.avatarIcon == null || (data.avatarIcon is string && data.avatarIcon.size() <= 30)) &&
+             data.sunlightXp is int && data.sunlightXp >= 0 && data.sunlightXp <= 10000000 &&
+             data.weeklyXp is int && data.weeklyXp >= 0 && data.weeklyXp <= 10000000 &&
+             (!('monthlyXp' in data) || (data.monthlyXp is int && data.monthlyXp >= 0 && data.monthlyXp <= 10000000)) &&
+             data.waterDrops is int && data.waterDrops >= 0 && data.waterDrops <= 100000 &&
+             data.gardenCoins is int && data.gardenCoins >= 0 && data.gardenCoins <= 1000000 &&
+             data.streakFreezes is int && data.streakFreezes >= 0 && data.streakFreezes <= 100 &&
+             data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 10000 &&
+             data.longestStreak is int && data.longestStreak >= 0 && data.longestStreak <= 10000 &&
+             data.dailyStudyGoalMinutes is int && data.dailyStudyGoalMinutes >= 15 && data.dailyStudyGoalMinutes <= 720 &&
+             data.totalStudyMinutes is int && data.totalStudyMinutes >= 0 && data.totalStudyMinutes <= 10000000 &&
+             data.lastCheckInDate is string && data.lastCheckInDate.size() <= 20 &&
+             data.checkInCycleDay is int && data.checkInCycleDay >= 0 && data.checkInCycleDay <= 7 &&
+             data.lastActiveDate is string && data.lastActiveDate.size() <= 20 &&
+             (!('activeDayCount' in data) || (data.activeDayCount is int && data.activeDayCount >= 0 && data.activeDayCount <= 365)) &&
+             (!('lastActiveDayDate' in data) || (data.lastActiveDayDate is string && data.lastActiveDayDate.size() <= 20)) &&
+             (!('claimedActiveDays' in data) || (data.claimedActiveDays is list && data.claimedActiveDays.size() <= 365)) &&
+             (!('totalCompletedActivities' in data) || (data.totalCompletedActivities is int && data.totalCompletedActivities >= 0 && data.totalCompletedActivities <= 10000000)) &&
+             data.selectedSound is string && data.selectedSound in ['MARIMBA', 'WIND_CHIME', 'WATER_DROP', 'ACOUSTIC_PLUCK'] &&
+             (!('soundEnabled' in data) || data.soundEnabled is bool) &&
+             data.habitRemindersEnabled is bool &&
+             (!('taskRemindersEnabled' in data) || data.taskRemindersEnabled is bool) &&
+             data.calendarAlertsEnabled is bool &&
+             data.pomodoroChimeEnabled is bool &&
+             (!('reflectionRemindersEnabled' in data) || data.reflectionRemindersEnabled is bool) &&
+             (!('goalDeadlinesEnabled' in data) || data.goalDeadlinesEnabled is bool) &&
+             (!('weeklyReportsEnabled' in data) || data.weeklyReportsEnabled is bool) &&
+             (!('quietHoursEnabled' in data) || data.quietHoursEnabled is bool) &&
+             (!('quietHoursStart' in data) || (data.quietHoursStart is string && data.quietHoursStart.size() <= 10)) &&
+             (!('quietHoursEnd' in data) || (data.quietHoursEnd is string && data.quietHoursEnd.size() <= 10)) &&
+             data.darkModeEnabled is bool &&
+             (!('accentTheme' in data) || (data.accentTheme is string && data.accentTheme in ['EMERALD', 'SKY', 'AMBER', 'SAGE'])) &&
+             (!('fontScaleMode' in data) || (data.fontScaleMode is string && data.fontScaleMode in ['SMALL', 'DEFAULT', 'LARGE'])) &&
+             (!('compactLayout' in data) || data.compactLayout is bool) &&
+             (!('languageCode' in data) || (data.languageCode is string && data.languageCode in ['en', 'hi'])) &&
+             (!('reducedMotion' in data) || data.reducedMotion is bool) &&
+             (!('hapticsEnabled' in data) || data.hapticsEnabled is bool) &&
+             (!('leaderboardPublic' in data) || data.leaderboardPublic is bool) &&
+             data.unlockedSpecies is list && data.unlockedSpecies.size() <= 10 &&
+             (data.unlockedSpecies.size() == 0 || data.unlockedSpecies[0] is string) &&
+             (!('unlockedDecorations' in data) || (data.unlockedDecorations is list && data.unlockedDecorations.size() <= 15)) &&
+             (!('placedDecorations' in data) || (data.placedDecorations is list && data.placedDecorations.size() <= 15)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDailyTask(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.timeBlock is string && data.timeBlock in ['MORNING', 'AFTERNOON', 'EVENING', 'ANYTIME'] &&
+             data.dueTime is string && data.dueTime.size() <= 20 &&
+             data.dateKey is string && data.dateKey.size() == 10 &&
+             data.priority is string && data.priority in ['HIGH', 'MEDIUM', 'LOW'] &&
+             data.completed is bool &&
+             data.reminderEnabled is bool &&
+             data.xpAwarded is bool &&
+             (!('goalId' in data) || data.goalId == null || (data.goalId is string && data.goalId.size() <= 128)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidHabit(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+             data.habitType is string && data.habitType in ['BINARY', 'QUANTITATIVE'] &&
+             data.targetCount is int && data.targetCount >= 1 && data.targetCount <= 500 &&
+             data.unit is string && data.unit.size() <= 30 &&
+             data.scheduleType is string && data.scheduleType in ['DAILY', 'WEEKDAYS'] &&
+             data.scheduledDays is list && data.scheduledDays.size() <= 7 &&
+             (data.scheduledDays.size() == 0 || data.scheduledDays[0] is int) &&
+             data.reminderTime is string && data.reminderTime.size() <= 20 &&
+             data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 10000 &&
+             data.longestStreak is int && data.longestStreak >= 0 && data.longestStreak <= 10000 &&
+             (!('archived' in data) || data.archived is bool) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidHabitLog(data, dateKey) {
+      return data.dateKey is string && data.dateKey == dateKey && isValidDateKey(data.dateKey) &&
+             data.entries is map && data.entries.size() <= 100 &&
+             data.rewardedHabitIds is list && data.rewardedHabitIds.size() <= 100 &&
+             (data.rewardedHabitIds.size() == 0 || data.rewardedHabitIds[0] is string) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCalendarEvent(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.dateKey is string && data.dateKey.size() == 10 &&
+             data.startMinutes is int && data.startMinutes >= 0 && data.startMinutes <= 1439 &&
+             data.endMinutes is int && data.endMinutes > data.startMinutes && data.endMinutes <= 1440 &&
+             data.colorCategory is string && data.colorCategory in ['SKY', 'EMERALD', 'AMBER', 'ROSE'] &&
+             data.recurrence is string && data.recurrence in ['NONE', 'DAILY', 'WEEKLY'] &&
+             data.reminderOffsetMinutes is int && data.reminderOffsetMinutes >= 0 && data.reminderOffsetMinutes <= 1440 &&
+             data.notes is string && data.notes.size() <= 300 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStudySession(data) {
+      return data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 40 &&
+             data.mode is string && data.mode in ['POMODORO', 'STOPWATCH', 'MANUAL', 'CUSTOM'] &&
+             data.durationMinutes is int && data.durationMinutes >= 1 && data.durationMinutes <= 720 &&
+             (!('breakMinutes' in data) || (data.breakMinutes is int && data.breakMinutes >= 0 && data.breakMinutes <= 180)) &&
+             data.xpEarned is int && data.xpEarned >= 0 && data.xpEarned <= 2000 &&
+             data.dateKey is string && data.dateKey.size() == 10 &&
+             data.startHour is int && data.startHour >= 0 && data.startHour <= 23 &&
+             data.timeRangeLabel is string && data.timeRangeLabel.size() <= 40 &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 300)) &&
+             (!('sessionToken' in data) || (data.sessionToken is string && data.sessionToken.size() <= 64)) &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidGardenPlot(data) {
+      return data.plotIndex is int && data.plotIndex >= 0 && data.plotIndex <= 8 &&
+             data.unlocked is bool &&
+             data.species is string && data.species in ['EMPTY', 'MANGO', 'CHERRY_BLOSSOM', 'PINE', 'BANYAN'] &&
+             data.treeXp is int && data.treeXp >= 0 && data.treeXp <= 1000000 &&
+             data.lastWateredDate is string && data.lastWateredDate.size() <= 20 &&
+             data.lastHarvestDate is string && data.lastHarvestDate.size() <= 20 &&
+             data.harvestCount is int && data.harvestCount >= 0 && data.harvestCount <= 100000 &&
+             (!('history' in data) || (data.history is list && data.history.size() <= 30)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidGoal(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.description is string && data.description.size() <= 300 &&
+             data.category is string && data.category in ['EDUCATION', 'PROGRAMMING', 'COMMUNICATION', 'PERSONAL_DEV', 'HEALTH_ROUTINE', 'CAREER', 'CUSTOM'] &&
+             data.priority is string && data.priority in ['HIGH', 'MEDIUM', 'LOW'] &&
+             isValidDateKey(data.startDate) &&
+             isValidDateKey(data.targetDate) &&
+             data.archived is bool &&
+             data.completed is bool &&
+             data.rewarded is bool &&
+             data.milestones is list && data.milestones.size() <= 25 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSkill(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+             data.category is string && data.category.size() <= 40 &&
+             data.currentLevel is string && data.currentLevel in ['BEGINNER', 'INTERMEDIATE', 'ADVANCED', 'EXPERT'] &&
+             data.targetLevel is string && data.targetLevel in ['BEGINNER', 'INTERMEDIATE', 'ADVANCED', 'EXPERT'] &&
+             data.learningMinutes is int && data.learningMinutes >= 0 && data.learningMinutes <= 1000000 &&
+             data.practiceCount is int && data.practiceCount >= 0 && data.practiceCount <= 100000 &&
+             data.resources is list && data.resources.size() <= 30 &&
+             data.milestones is list && data.milestones.size() <= 25 &&
+             data.projects is list && data.projects.size() <= 30 &&
+             data.notes is string && data.notes.size() <= 1000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidJournalEntry(data, dateKey) {
+      return data.dateKey is string && data.dateKey == dateKey && isValidDateKey(data.dateKey) &&
+             data.reflection is string && data.reflection.size() <= 2000 &&
+             data.learnedToday is string && data.learnedToday.size() <= 1000 &&
+             data.wentWell is string && data.wentWell.size() <= 1000 &&
+             data.couldImprove is string && data.couldImprove.size() <= 1000 &&
+             data.tomorrowPriority is string && data.tomorrowPriority.size() <= 300 &&
+             data.mood is string && data.mood.size() <= 30 &&
+             data.tags is list && data.tags.size() <= 12 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidKnowledgeNote(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.content is string && data.content.size() <= 5000 &&
+             data.category is string && data.category in ['QUICK', 'LEARNING', 'PROGRAMMING', 'BOOK', 'IDEA'] &&
+             data.tags is list && data.tags.size() <= 12 &&
+             data.pinned is bool &&
+             data.favorite is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidRoutine(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+             data.slot is string && data.slot in ['MORNING', 'AFTERNOON', 'EVENING', 'CUSTOM'] &&
+             data.startMinutes is int && data.startMinutes >= 0 && data.startMinutes <= 1439 &&
+             data.endMinutes is int && data.endMinutes > data.startMinutes && data.endMinutes <= 1440 &&
+             data.repeatDays is list && data.repeatDays.size() <= 7 &&
+             data.steps is list && data.steps.size() <= 20 &&
+             data.reminderEnabled is bool &&
+             data.paused is bool &&
+             data.completedDates is list && data.completedDates.size() <= 400 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAchievementRecord(data, achievementId) {
+      return data.achievementId is string && data.achievementId == achievementId && data.achievementId.size() <= 64 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 30 &&
+             data.xpAwarded is int && data.xpAwarded >= 0 && data.xpAwarded <= 1000 &&
+             data.coinsAwarded is int && data.coinsAwarded >= 0 && data.coinsAwarded <= 500 &&
+             data.claimed is bool && data.claimed == true &&
+             isValidTimestamp(data.unlockedAt);
+    }
+
+    function isValidLedgerTransaction(data, txId) {
+      return data.txId is string && data.txId == txId && data.txId.size() >= 1 && data.txId.size() <= 128 &&
+             data.currency is string && data.currency in ['XP', 'COINS', 'DROPS'] &&
+             data.delta is int && data.delta >= -100000 && data.delta <= 100000 &&
+             data.source is string && data.source.size() >= 1 && data.source.size() <= 60 &&
+             data.description is string && data.description.size() <= 160 &&
+             data.provisional is bool &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidDailyMissionRecord(data, dateKey) {
+      return data.dateKey is string && data.dateKey == dateKey && isValidDateKey(data.dateKey) &&
+             data.claimedMissionIds is list && data.claimedMissionIds.size() <= 10 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidPublicUidProfile(data, publicUid) {
+      return data.publicUid is string && data.publicUid == publicUid && isValidPublicUid(data.publicUid) &&
+             data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60 &&
+             (!('photoUrl' in data) || data.photoUrl == null || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
+             (!('avatarIcon' in data) || data.avatarIcon == null || (data.avatarIcon is string && data.avatarIcon.size() <= 30)) &&
+             data.gardenLevel is int && data.gardenLevel >= 1 && data.gardenLevel <= 500 &&
+             data.badge is string && data.badge.size() >= 1 && data.badge.size() <= 40 &&
+             data.allTimeXp is int && data.allTimeXp >= 0 && data.allTimeXp <= 10000000 &&
+             data.weeklyXp is int && data.weeklyXp >= 0 && data.weeklyXp <= 10000000 &&
+             data.studyMinutes is int && data.studyMinutes >= 0 && data.studyMinutes <= 10000000 &&
+             (!('habitConsistency' in data) || (data.habitConsistency is int && data.habitConsistency >= 0 && data.habitConsistency <= 100)) &&
+             data.longestStreak is int && data.longestStreak >= 0 && data.longestStreak <= 10000 &&
+             (!('activeDayCount' in data) || (data.activeDayCount is int && data.activeDayCount >= 0 && data.activeDayCount <= 365)) &&
+             (!('totalCompletedActivities' in data) || (data.totalCompletedActivities is int && data.totalCompletedActivities >= 0 && data.totalCompletedActivities <= 10000000)) &&
+             (!('achievementsCount' in data) || (data.achievementsCount is int && data.achievementsCount >= 0 && data.achievementsCount <= 1000)) &&
+             data.publicVisible is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidLeaderboardEntry(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             (!('publicUid' in data) || data.publicUid == null || data.publicUid == '' || isValidPublicUid(data.publicUid)) &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60 &&
+             (!('photoUrl' in data) || data.photoUrl == null || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
+             (!('avatarIcon' in data) || data.avatarIcon == null || (data.avatarIcon is string && data.avatarIcon.size() <= 30)) &&
+             data.gardenLevel is int && data.gardenLevel >= 1 && data.gardenLevel <= 500 &&
+             data.badge is string && data.badge.size() >= 1 && data.badge.size() <= 40 &&
+             data.weeklyXp is int && data.weeklyXp >= 0 && data.weeklyXp <= 10000000 &&
+             (!('monthlyXp' in data) || (data.monthlyXp is int && data.monthlyXp >= 0 && data.monthlyXp <= 10000000)) &&
+             (!('allTimeXp' in data) || (data.allTimeXp is int && data.allTimeXp >= 0 && data.allTimeXp <= 10000000)) &&
+             data.studyMinutes is int && data.studyMinutes >= 0 && data.studyMinutes <= 10000000 &&
+             (!('habitConsistency' in data) || (data.habitConsistency is int && data.habitConsistency >= 0 && data.habitConsistency <= 100)) &&
+             data.longestStreak is int && data.longestStreak >= 0 && data.longestStreak <= 10000 &&
+             (!('activeDayCount' in data) || (data.activeDayCount is int && data.activeDayCount >= 0 && data.activeDayCount <= 365)) &&
+             (!('totalCompletedActivities' in data) || (data.totalCompletedActivities is int && data.totalCompletedActivities >= 0 && data.totalCompletedActivities <= 10000000)) &&
+             data.publicVisible is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // 1. User Profile (PII-isolated, strictly owner-only)
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'sunlightXp', 'weeklyXp', 'waterDrops',
+                         'gardenCoins', 'streakFreezes', 'currentStreak', 'longestStreak',
+                         'dailyStudyGoalMinutes', 'totalStudyMinutes', 'lastCheckInDate',
+                         'checkInCycleDay', 'lastActiveDate', 'selectedSound',
+                         'habitRemindersEnabled', 'calendarAlertsEnabled',
+                         'pomodoroChimeEnabled', 'darkModeEnabled', 'unlockedSpecies',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'publicUid', 'displayName', 'displayNameChosen', 'email', 'phone', 'photoUrl', 'avatarIcon',
+                         'sunlightXp', 'weeklyXp', 'monthlyXp', 'waterDrops', 'gardenCoins',
+                         'streakFreezes', 'currentStreak', 'longestStreak',
+                         'dailyStudyGoalMinutes', 'totalStudyMinutes', 'lastCheckInDate',
+                         'checkInCycleDay', 'lastActiveDate', 'activeDayCount', 'lastActiveDayDate',
+                         'claimedActiveDays', 'totalCompletedActivities', 'selectedSound', 'soundEnabled',
+                         'habitRemindersEnabled', 'taskRemindersEnabled', 'calendarAlertsEnabled',
+                         'pomodoroChimeEnabled', 'reflectionRemindersEnabled', 'goalDeadlinesEnabled',
+                         'weeklyReportsEnabled', 'quietHoursEnabled', 'quietHoursStart', 'quietHoursEnd',
+                         'darkModeEnabled', 'accentTheme', 'fontScaleMode', 'compactLayout',
+                         'languageCode', 'reducedMotion', 'hapticsEnabled', 'leaderboardPublic',
+                         'unlockedSpecies', 'unlockedDecorations', 'placedDecorations',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'publicUid', 'displayName', 'displayNameChosen', 'email', 'phone', 'photoUrl', 'avatarIcon',
+                         'sunlightXp', 'weeklyXp', 'monthlyXp', 'waterDrops', 'gardenCoins',
+                         'streakFreezes', 'currentStreak', 'longestStreak',
+                         'dailyStudyGoalMinutes', 'totalStudyMinutes', 'lastCheckInDate',
+                         'checkInCycleDay', 'lastActiveDate', 'activeDayCount', 'lastActiveDayDate',
+                         'claimedActiveDays', 'totalCompletedActivities', 'selectedSound', 'soundEnabled',
+                         'habitRemindersEnabled', 'taskRemindersEnabled', 'calendarAlertsEnabled',
+                         'pomodoroChimeEnabled', 'reflectionRemindersEnabled', 'goalDeadlinesEnabled',
+                         'weeklyReportsEnabled', 'quietHoursEnabled', 'quietHoursStart', 'quietHoursEnd',
+                         'darkModeEnabled', 'accentTheme', 'fontScaleMode', 'compactLayout',
+                         'languageCode', 'reducedMotion', 'hapticsEnabled', 'leaderboardPublic',
+                         'unlockedSpecies', 'unlockedDecorations', 'placedDecorations',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // 2. Daily Tasks Subcollection
+      match /tasks/{taskId} {
+        allow get: if isOwner(userId) && isValidId(taskId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(taskId) &&
+                         incoming().keys().hasAll([
+                           'title', 'timeBlock', 'dueTime', 'dateKey', 'priority',
+                           'completed', 'reminderEnabled', 'xpAwarded', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'title', 'timeBlock', 'dueTime', 'dateKey', 'priority',
+                           'completed', 'reminderEnabled', 'xpAwarded', 'goalId', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidDailyTask(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(taskId) &&
+                         isValidDailyTask(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'timeBlock', 'dueTime', 'dateKey', 'priority',
+                           'completed', 'reminderEnabled', 'xpAwarded', 'goalId', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(taskId);
+      }
+
+      // 3. Habits Subcollection
+      match /habits/{habitId} {
+        allow get: if isOwner(userId) && isValidId(habitId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(habitId) &&
+                         incoming().keys().hasAll([
+                           'title', 'habitType', 'targetCount', 'unit', 'scheduleType',
+                           'scheduledDays', 'reminderTime', 'currentStreak', 'longestStreak',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'title', 'habitType', 'targetCount', 'unit', 'scheduleType',
+                           'scheduledDays', 'reminderTime', 'currentStreak', 'longestStreak',
+                           'archived', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidHabit(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(habitId) &&
+                         isValidHabit(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'habitType', 'targetCount', 'unit', 'scheduleType',
+                           'scheduledDays', 'reminderTime', 'currentStreak', 'longestStreak',
+                           'archived', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(habitId);
+      }
+
+      // 4. Daily Habit Logs Subcollection
+      match /habitLogs/{dateKey} {
+        allow get: if isOwner(userId) && isValidDateKey(dateKey);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidDateKey(dateKey) &&
+                         incoming().keys().hasAll(['dateKey', 'entries', 'rewardedHabitIds', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['dateKey', 'entries', 'rewardedHabitIds', 'createdAt', 'updatedAt']) &&
+                         isValidHabitLog(incoming(), dateKey);
+
+        allow update: if isOwner(userId) &&
+                         isValidDateKey(dateKey) &&
+                         isValidHabitLog(incoming(), dateKey) &&
+                         incoming().dateKey == existing().dateKey &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['entries', 'rewardedHabitIds', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidDateKey(dateKey);
+      }
+
+      // 5. Calendar Events Subcollection
+      match /events/{eventId} {
+        allow get: if isOwner(userId) && isValidId(eventId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(eventId) &&
+                         incoming().keys().hasAll([
+                           'title', 'dateKey', 'startMinutes', 'endMinutes', 'colorCategory',
+                           'recurrence', 'reminderOffsetMinutes', 'notes', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'title', 'dateKey', 'startMinutes', 'endMinutes', 'colorCategory',
+                           'recurrence', 'reminderOffsetMinutes', 'notes', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidCalendarEvent(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(eventId) &&
+                         isValidCalendarEvent(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'dateKey', 'startMinutes', 'endMinutes', 'colorCategory',
+                           'recurrence', 'reminderOffsetMinutes', 'notes', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(eventId);
+      }
+
+      // 6. Study Sessions Subcollection (append-only)
+      match /studySessions/{sessionId} {
+        allow get: if isOwner(userId) && isValidId(sessionId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(sessionId) &&
+                         incoming().keys().hasAll([
+                           'subject', 'mode', 'durationMinutes', 'xpEarned',
+                           'dateKey', 'startHour', 'timeRangeLabel', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'subject', 'mode', 'durationMinutes', 'breakMinutes', 'xpEarned',
+                           'dateKey', 'startHour', 'timeRangeLabel', 'notes', 'sessionToken', 'createdAt'
+                         ]) &&
+                         isValidStudySession(incoming());
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(sessionId);
+      }
+
+      // 7. Virtual Garden Plots Subcollection
+      match /gardenPlots/{plotId} {
+        allow get: if isOwner(userId) && isValidId(plotId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(plotId) &&
+                         incoming().keys().hasAll([
+                           'plotIndex', 'unlocked', 'species', 'treeXp',
+                           'lastWateredDate', 'lastHarvestDate', 'harvestCount',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'plotIndex', 'unlocked', 'species', 'treeXp',
+                           'lastWateredDate', 'lastHarvestDate', 'harvestCount', 'history',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidGardenPlot(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(plotId) &&
+                         isValidGardenPlot(incoming()) &&
+                         incoming().plotIndex == existing().plotIndex &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'unlocked', 'species', 'treeXp', 'lastWateredDate',
+                           'lastHarvestDate', 'harvestCount', 'history', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(plotId);
+      }
+
+      // 8. Goals & Milestones Subcollection (owner-only)
+      match /goals/{goalId} {
+        allow get: if isOwner(userId) && isValidId(goalId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(goalId) &&
+                         incoming().keys().hasAll([
+                           'title', 'description', 'category', 'priority',
+                           'startDate', 'targetDate', 'archived', 'completed',
+                           'rewarded', 'milestones', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'title', 'description', 'category', 'priority',
+                           'startDate', 'targetDate', 'archived', 'completed',
+                           'rewarded', 'milestones', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidGoal(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(goalId) &&
+                         isValidGoal(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'description', 'category', 'priority',
+                           'startDate', 'targetDate', 'archived', 'completed',
+                           'rewarded', 'milestones', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(goalId);
+      }
+
+      // 9. Skills Development Subcollection (owner-only)
+      match /skills/{skillId} {
+        allow get: if isOwner(userId) && isValidId(skillId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(skillId) &&
+                         incoming().keys().hasAll([
+                           'name', 'category', 'currentLevel', 'targetLevel',
+                           'learningMinutes', 'practiceCount', 'resources',
+                           'milestones', 'projects', 'notes', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'name', 'category', 'currentLevel', 'targetLevel',
+                           'learningMinutes', 'practiceCount', 'resources',
+                           'milestones', 'projects', 'notes', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidSkill(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(skillId) &&
+                         isValidSkill(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'name', 'category', 'currentLevel', 'targetLevel',
+                           'learningMinutes', 'practiceCount', 'resources',
+                           'milestones', 'projects', 'notes', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(skillId);
+      }
+
+      // 10. Private Daily Journal Subcollection (strictly owner-only)
+      match /journalEntries/{dateKey} {
+        allow get: if isOwner(userId) && isValidDateKey(dateKey);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidDateKey(dateKey) &&
+                         incoming().keys().hasAll([
+                           'dateKey', 'reflection', 'learnedToday', 'wentWell',
+                           'couldImprove', 'tomorrowPriority', 'mood', 'tags',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'dateKey', 'reflection', 'learnedToday', 'wentWell',
+                           'couldImprove', 'tomorrowPriority', 'mood', 'tags',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidJournalEntry(incoming(), dateKey);
+
+        allow update: if isOwner(userId) &&
+                         isValidDateKey(dateKey) &&
+                         isValidJournalEntry(incoming(), dateKey) &&
+                         incoming().dateKey == existing().dateKey &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'reflection', 'learnedToday', 'wentWell',
+                           'couldImprove', 'tomorrowPriority', 'mood', 'tags', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidDateKey(dateKey);
+      }
+
+      // 11. Private Knowledge Vault Notes Subcollection (strictly owner-only)
+      match /notes/{noteId} {
+        allow get: if isOwner(userId) && isValidId(noteId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(noteId) &&
+                         incoming().keys().hasAll([
+                           'title', 'content', 'category', 'tags',
+                           'pinned', 'favorite', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'title', 'content', 'category', 'tags',
+                           'pinned', 'favorite', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidKnowledgeNote(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(noteId) &&
+                         isValidKnowledgeNote(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'content', 'category', 'tags',
+                           'pinned', 'favorite', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(noteId);
+      }
+
+      // 12. Smart Routine Builder Subcollection (owner-only)
+      match /routines/{routineId} {
+        allow get: if isOwner(userId) && isValidId(routineId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(routineId) &&
+                         incoming().keys().hasAll([
+                           'name', 'slot', 'startMinutes', 'endMinutes', 'repeatDays',
+                           'steps', 'reminderEnabled', 'paused', 'completedDates',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'name', 'slot', 'startMinutes', 'endMinutes', 'repeatDays',
+                           'steps', 'reminderEnabled', 'paused', 'completedDates',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidRoutine(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(routineId) &&
+                         isValidRoutine(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'name', 'slot', 'startMinutes', 'endMinutes', 'repeatDays',
+                           'steps', 'reminderEnabled', 'paused', 'completedDates', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(routineId);
+      }
+
+      // 13. Achievements Claim Records (immutable once claimed)
+      match /achievements/{achievementId} {
+        allow get: if isOwner(userId) && isValidId(achievementId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(achievementId) &&
+                         incoming().keys().hasAll([
+                           'achievementId', 'title', 'category',
+                           'xpAwarded', 'coinsAwarded', 'claimed', 'unlockedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'achievementId', 'title', 'category',
+                           'xpAwarded', 'coinsAwarded', 'claimed', 'unlockedAt'
+                         ]) &&
+                         isValidAchievementRecord(incoming(), achievementId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(achievementId);
+      }
+
+      // 14. Immutable XP/Coins/Drops Transaction Ledger (idempotent by txId, never updatable)
+      match /ledger/{txId} {
+        allow get: if isOwner(userId) && isValidId(txId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(txId) &&
+                         incoming().keys().hasAll([
+                           'txId', 'currency', 'delta', 'source', 'description', 'provisional', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'txId', 'currency', 'delta', 'source', 'description', 'provisional', 'createdAt'
+                         ]) &&
+                         isValidLedgerTransaction(incoming(), txId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(txId);
+      }
+
+      // 15. Daily Missions Claim Record (idempotent per local calendar date)
+      match /missions/{dateKey} {
+        allow get: if isOwner(userId) && isValidDateKey(dateKey);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidDateKey(dateKey) &&
+                         incoming().keys().hasAll(['dateKey', 'claimedMissionIds', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['dateKey', 'claimedMissionIds', 'createdAt', 'updatedAt']) &&
+                         isValidDailyMissionRecord(incoming(), dateKey);
+
+        allow update: if isOwner(userId) &&
+                         isValidDateKey(dateKey) &&
+                         isValidDailyMissionRecord(incoming(), dateKey) &&
+                         incoming().dateKey == existing().dateKey &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['claimedMissionIds', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidDateKey(dateKey);
+      }
+    }
+
+    // 16. Public Community Leaderboard (non-PII, authenticated filtered read, owner-only write)
+    match /leaderboard/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (existing().publicVisible == true || isOwner(userId));
+      allow list: if isSignedIn() && resource.data.publicVisible == true;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'gardenLevel', 'badge',
+                         'weeklyXp', 'studyMinutes', 'longestStreak',
+                         'publicVisible', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'publicUid', 'displayName', 'photoUrl', 'avatarIcon', 'gardenLevel', 'badge',
+                         'weeklyXp', 'monthlyXp', 'allTimeXp', 'studyMinutes', 'habitConsistency',
+                         'longestStreak', 'activeDayCount', 'totalCompletedActivities', 'publicVisible',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidLeaderboardEntry(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidLeaderboardEntry(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'publicUid', 'displayName', 'photoUrl', 'avatarIcon', 'gardenLevel', 'badge',
+                         'weeklyXp', 'monthlyXp', 'allTimeXp', 'studyMinutes', 'habitConsistency',
+                         'longestStreak', 'activeDayCount', 'totalCompletedActivities', 'publicVisible', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+    }
+
+    // 17. Exact 10-Digit Public UID Directory (unique creation, exact-match get only, ZERO list/enumeration, non-PII)
+    match /uidDirectory/{publicUid} {
+      allow get: if isSignedIn() && isValidPublicUid(publicUid) && (existing().publicVisible == true || isOwner(existing().userId));
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidPublicUid(publicUid) &&
+                       incoming().userId == request.auth.uid &&
+                       !exists(/databases/$(database)/documents/uidDirectory/$(publicUid)) &&
+                       incoming().keys().hasAll([
+                         'publicUid', 'userId', 'displayName', 'gardenLevel', 'badge',
+                         'allTimeXp', 'weeklyXp', 'studyMinutes', 'longestStreak',
+                         'publicVisible', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'publicUid', 'userId', 'displayName', 'photoUrl', 'avatarIcon',
+                         'gardenLevel', 'badge', 'allTimeXp', 'weeklyXp', 'studyMinutes',
+                         'habitConsistency', 'longestStreak', 'activeDayCount',
+                         'totalCompletedActivities', 'achievementsCount', 'publicVisible',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidPublicUidProfile(incoming(), publicUid);
+
+      allow update: if isSignedIn() &&
+                       isValidPublicUid(publicUid) &&
+                       existing().userId == request.auth.uid &&
+                       incoming().userId == existing().userId &&
+                       incoming().publicUid == existing().publicUid &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidPublicUidProfile(incoming(), publicUid) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'photoUrl', 'avatarIcon', 'gardenLevel', 'badge',
+                         'allTimeXp', 'weeklyXp', 'studyMinutes', 'habitConsistency',
+                         'longestStreak', 'activeDayCount', 'totalCompletedActivities',
+                         'achievementsCount', 'publicVisible', 'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() && isValidPublicUid(publicUid) && existing().userId == request.auth.uid;
+    }
+  }
+}

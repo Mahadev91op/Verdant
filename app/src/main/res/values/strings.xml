@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Verdant</string>
+    <string name="tagline">Grow your habits, grow your garden.</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="nav_today">Today</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_garden">Garden</string>
+    <string name="nav_study">Study</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="daily_goals">Daily Goals</string>
+    <string name="daily_habits">Daily Habits</string>
+    <string name="study_focus">Study Focus</string>
+    <string name="analytics">Analytics</string>
+    <string name="settings">Settings</string>
+    <string name="leaderboard">Leaderboard</string>
+    <string name="daily_reward">Daily Check-In Reward</string>
+    <string name="claim_reward">Claim Reward</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="add_task">Add new task</string>
+    <string name="add_habit">New Habit</string>
+    <string name="add_event">Add calendar event</string>
+    <string name="open_settings">Open settings</string>
+    <string name="open_leaderboard">Open leaderboard</string>
+    <string name="go_back">Go back</string>
+</resources>

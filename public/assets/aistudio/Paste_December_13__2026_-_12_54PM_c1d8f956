@@ -1,0 +1,2210 @@
+<!-- Login & Sign-Up -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verdant — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F8FAF9',
+        'surface-elevated': '#FFFFFF',
+        'surface-tint': '#F4FFF6',
+        'surface-emerald': '#E5F5E9',
+        'outline-subtle': '#E5EDE8',
+        'outline': '#BBCABF',
+        'on-surface': '#111827',
+        'on-surface-muted': '#6B7280',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-text': '#006C49',
+        'primary-soft': '#E5F5E9',
+        'secondary': '#3B82F6',
+        'on-secondary': '#001A42',
+        'secondary-text': '#005AC2',
+        'secondary-soft': '#EDF0FF',
+        'tertiary': '#F59E0B',
+        'on-tertiary': '#2A1700',
+        'tertiary-text': '#855300',
+        'tertiary-soft': '#FFEEDE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin py-section flex flex-col justify-between gap-section bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Centered Minimal Header -->
+    <header class="flex flex-col items-center text-center pt-gutter-xl gap-gutter-md">
+      <div class="w-16 h-16 rounded-full bg-primary-soft border border-primary/25 shadow-[0_0_24px_rgba(16,185,129,0.22)] flex items-center justify-center">
+        <svg class="w-8 h-8 text-primary-text" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 27V14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+          <path d="M16 15C16 9.5 20.5 5 26 5C26 10.5 21.5 15 16 15Z" fill="#10B981" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+          <path d="M16 18C16 13.5 12 10 7 10C7 14.5 11 18 16 18Z" fill="#10B981" fill-opacity="0.45" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">Verdant</h1>
+        <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Grow your habits, grow your garden.</p>
+      </div>
+    </header>
+
+    <!-- Elevated Auth Card -->
+    <main class="w-full">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-xl shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-lg">
+        <!-- Segmented Toggle: Phone Number | Email -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Sign in method" class="grid grid-cols-2 p-1 rounded-full bg-surface border border-outline-subtle">
+            <button role="tab" id="tab-phone" type="button" aria-selected="true" aria-controls="panel-phone" tabindex="0" onclick="switchAuthTab(&#39;phone&#39;)" class="py-gutter-sm px-gutter-md rounded-full bg-surface-elevated text-on-surface shadow-sm font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Phone Number</span>
+            </button>
+            <button role="tab" id="tab-email" type="button" aria-selected="false" aria-controls="panel-email" tabindex="-1" onclick="switchAuthTab(&#39;email&#39;)" class="py-gutter-sm px-gutter-md rounded-full text-on-surface-muted font-label text-label-md transition-colors duration-state-change hover:text-on-surface">
+              <span data-design-text-token="label-md">Email</span>
+            </button>
+          </div>
+        </div>
+
+        <form class="flex flex-col gap-gutter-lg" onsubmit="event.preventDefault()">
+          <!-- Phone Number Input -->
+          <div id="panel-phone" role="tabpanel" aria-labelledby="tab-phone">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Phone number</span>
+              <div class="flex items-center rounded-md border border-outline-subtle bg-surface px-gutter-lg py-gutter-md gap-gutter-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
+                <span class="font-label text-label-lg text-on-surface-muted tabular-nums pr-gutter-sm border-r border-outline-subtle" aria-hidden="true">+91</span>
+                <input type="tel" value="98765 43210" placeholder="98765 43210" inputmode="numeric" class="w-full border-0 bg-transparent p-0 text-on-surface placeholder:text-on-surface-muted font-body text-body-md tabular-nums focus:ring-0 focus:outline-none">
+              </div>
+            </label>
+          </div>
+
+          <!-- Email Input (hidden by default) -->
+          <div id="panel-email" role="tabpanel" aria-labelledby="tab-email" hidden>
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email address</span>
+              <input type="email" placeholder="aarav.sharma@verdant.app" class="w-full rounded-md border border-outline-subtle bg-surface text-on-surface placeholder:text-on-surface-muted px-gutter-lg py-gutter-md font-body text-body-md focus:border-primary focus-within:ring-2 focus:ring-primary/20 focus:outline-none">
+            </label>
+          </div>
+
+          <!-- Password Field with Eye Toggle -->
+          <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
+              <a href="#forgot" class="font-label text-label-md text-primary-text hover:underline" data-design-text-token="label-md">Forgot password?</a>
+            </div>
+            <div class="flex items-center rounded-md border border-outline-subtle bg-surface px-gutter-lg py-gutter-md gap-gutter-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
+              <input id="password-input" type="password" value="verdant2026" placeholder="Enter your password" autocomplete="current-password" class="w-full border-0 bg-transparent p-0 text-on-surface placeholder:text-on-surface-muted font-body text-body-md focus:ring-0 focus:outline-none">
+              <button type="button" onclick="togglePassword()" aria-label="Toggle password visibility" class="text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center">
+                <span id="password-eye-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <!-- Primary CTA Button -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-95 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Sign In</span>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="h-px flex-1 bg-outline-subtle"></div>
+          <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">or continue with</span>
+          <div class="h-px flex-1 bg-outline-subtle"></div>
+        </div>
+
+        <!-- Continue with Google -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-surface-elevated border border-outline-subtle text-on-surface font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"></path>
+            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </button>
+      </article>
+    </main>
+
+    <!-- Footer Link -->
+    <footer class="text-center pb-gutter-sm">
+      <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+        New here? <a href="#signup" class="font-label text-label-lg text-primary-text hover:underline" data-design-text-token="label-lg">Create an account</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    function switchAuthTab(mode) {
+      const phoneTab = document.getElementById('tab-phone');
+      const emailTab = document.getElementById('tab-email');
+      const phonePanel = document.getElementById('panel-phone');
+      const emailPanel = document.getElementById('panel-email');
+      const isPhone = mode === 'phone';
+
+      phoneTab.setAttribute('aria-selected', isPhone ? 'true' : 'false');
+      emailTab.setAttribute('aria-selected', isPhone ? 'false' : 'true');
+      phoneTab.tabIndex = isPhone ? 0 : -1;
+      emailTab.tabIndex = isPhone ? -1 : 0;
+
+      phoneTab.className = isPhone
+        ? 'py-gutter-sm px-gutter-md rounded-full bg-surface-elevated text-on-surface shadow-sm font-label text-label-md transition-colors duration-state-change'
+        : 'py-gutter-sm px-gutter-md rounded-full text-on-surface-muted font-label text-label-md transition-colors duration-state-change hover:text-on-surface';
+      emailTab.className = !isPhone
+        ? 'py-gutter-sm px-gutter-md rounded-full bg-surface-elevated text-on-surface shadow-sm font-label text-label-md transition-colors duration-state-change'
+        : 'py-gutter-sm px-gutter-md rounded-full text-on-surface-muted font-label text-label-md transition-colors duration-state-change hover:text-on-surface';
+
+      phonePanel.hidden = !isPhone;
+      emailPanel.hidden = isPhone;
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('password-input');
+      const icon = document.getElementById('password-eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+  </script>
+
+
+</body></html>
+
+<!-- Today — Daily Command Center -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Today — Daily Command Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F8FAF9',
+        'surface-elevated': '#FFFFFF',
+        'surface-tint': '#F4FFF6',
+        'surface-emerald': '#E5F5E9',
+        'outline-subtle': '#E5EDE8',
+        'outline': '#BBCABF',
+        'on-surface': '#111827',
+        'on-surface-muted': '#6B7280',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-text': '#006C49',
+        'primary-soft': '#E5F5E9',
+        'secondary': '#3B82F6',
+        'on-secondary': '#001A42',
+        'secondary-text': '#005AC2',
+        'secondary-soft': '#EDF0FF',
+        'tertiary': '#F59E0B',
+        'on-tertiary': '#2A1700',
+        'tertiary-text': '#855300',
+        'tertiary-soft': '#FFEEDE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-gutter-lg pb-28 flex flex-col gap-gutter-xl bg-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Good Morning</h1>
+        <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Sun, 13 Dec</p>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tertiary-soft border border-tertiary/25 text-tertiary-text font-label text-label-md tabular-nums" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[16px] text-tertiary-text" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          14 Days
+        </span>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-elevated border border-outline-subtle text-on-surface shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-xl">
+      <!-- Hero Summary Card -->
+      <article data-component-id="card-hero" data-component-type="card" data-component-variant="elevated" class="bg-surface-elevated bg-gradient-to-br from-surface-elevated to-surface-tint border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] grid grid-cols-2 items-center gap-gutter-md">
+        <!-- Left: Circular Progress Ring -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+            <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="32" fill="none" stroke="#E5EDE8" stroke-width="7"></circle>
+              <circle cx="40" cy="40" r="32" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="56.3"></circle>
+            </svg>
+            <span class="absolute font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">72%</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Daily Goals</span>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">5 of 7 goals done</span>
+          </div>
+        </div>
+
+        <!-- Right: Compact Sapling Preview + XP & Drops -->
+        <div class="flex flex-col items-end gap-gutter-sm border-l border-outline-subtle pl-gutter-md">
+          <div class="w-full flex items-center justify-between gap-gutter-sm">
+            <div class="w-12 h-12 rounded-md bg-primary-soft/70 flex items-center justify-center shrink-0">
+              <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <ellipse cx="20" cy="34" rx="10" ry="3" fill="#BBCABF"></ellipse>
+                <path d="M20 33V18" stroke="#006C49" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M20 22C20 16.5 25 13 30 13C30 18.5 25.5 22 20 22Z" fill="#10B981"></path>
+                <path d="M20 25C20 20 15.5 16.5 10.5 16.5C10.5 21.5 15 25 20 25Z" fill="#26C289"></path>
+                <circle cx="20" cy="13" r="4" fill="#4EDEA3"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs">
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-tertiary-soft text-tertiary-text font-label text-label-md tabular-nums" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[13px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">wb_sunny</span>
+                +145 XP
+              </span>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-secondary-soft text-secondary-text font-label text-label-md tabular-nums" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[13px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+                8
+              </span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Time-blocked Daily To-Do List -->
+      <section class="flex flex-col gap-gutter-lg" aria-label="Daily tasks">
+        <!-- Morning -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="title-sm">Morning</h2>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">2 tasks</span>
+          </div>
+
+          <!-- Completed Task (strikethrough + soft green tint) -->
+          <div onclick="toggleTask(this)" role="button" tabindex="0" class="bg-surface-tint border border-primary/25 rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-6 h-6 rounded-full bg-primary flex items-center justify-center shrink-0 text-on-primary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-sm text-on-surface-muted line-through" data-design-text-token="title-sm">Modern History Chapter 4 Notes</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">07:30 AM</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-primary-soft text-primary-text font-label text-label-sm" data-design-text-token="label-sm">High</span>
+                </div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-primary-text shrink-0" aria-hidden="true">notifications_active</span>
+          </div>
+
+          <!-- Active Morning Task -->
+          <div onclick="toggleTask(this)" role="button" tabindex="0" class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-md shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-surface-tint">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-6 h-6 rounded-full border-2 border-primary shrink-0"></span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Solve 20 Polity MCQs</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">10:30 AM</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-tertiary-soft text-tertiary-text font-label text-label-sm" data-design-text-token="label-sm">High</span>
+                </div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted shrink-0" aria-hidden="true">notifications</span>
+          </div>
+        </div>
+
+        <!-- Afternoon -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="title-sm">Afternoon</h2>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">2 tasks</span>
+          </div>
+
+          <div onclick="toggleTask(this)" role="button" tabindex="0" class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-md shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-surface-tint">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-6 h-6 rounded-full border-2 border-primary shrink-0"></span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Geography Map Work Practice</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">02:00 PM</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-soft text-secondary-text font-label text-label-sm" data-design-text-token="label-sm">Medium</span>
+                </div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted shrink-0" aria-hidden="true">notifications</span>
+          </div>
+
+          <div onclick="toggleTask(this)" role="button" tabindex="0" class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-md shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-surface-tint">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-6 h-6 rounded-full border-2 border-primary shrink-0"></span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Draft Python API Assignment</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">04:15 PM</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-soft text-secondary-text font-label text-label-sm" data-design-text-token="label-sm">Medium</span>
+                </div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted shrink-0" aria-hidden="true">notifications_off</span>
+          </div>
+        </div>
+
+        <!-- Evening -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="title-sm">Evening</h2>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">1 task</span>
+          </div>
+
+          <div onclick="toggleTask(this)" role="button" tabindex="0" class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-md shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-surface-tint">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-6 h-6 rounded-full border-2 border-primary shrink-0"></span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Read 15 Pages of Literature</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">08:00 PM</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm" data-design-text-token="label-sm">Low</span>
+                </div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted shrink-0" aria-hidden="true">notifications</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Action Button -->
+    <button type="button" aria-label="Add new task" class="fixed bottom-20 right-4 sm:right-[calc(50%-179px)] z-30 w-14 h-14 rounded-full bg-primary text-on-primary shadow-[0_8px_24px_rgba(16,185,129,0.35)] flex items-center justify-center transition-transform duration-state-change hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+      <span class="material-symbols-outlined text-[26px]" aria-hidden="true">add</span>
+    </button>
+
+    <!-- Global 5-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-40 bg-surface-elevated border-t border-outline-subtle px-gutter-sm py-gutter-sm">
+      <div class="grid grid-cols-5 items-center">
+        <a href="#today" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 rounded-md bg-primary-soft text-primary-text">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">today</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+        </a>
+        <a href="#calendar" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+        </a>
+        <a href="#garden" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">potted_plant</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Garden</span>
+        </a>
+        <a href="#study" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timer</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Study</span>
+        </a>
+        <a href="#analytics" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bar_chart</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Analytics</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    function toggleTask(card) {
+      const box = card.querySelector('span.w-6.h-6');
+      const title = card.querySelector('span.font-title');
+      const isDone = title.classList.contains('line-through');
+      if (isDone) {
+        title.classList.remove('line-through', 'text-on-surface-muted');
+        title.classList.add('text-on-surface');
+        card.className = 'bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-md shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-surface-tint';
+        box.className = 'w-6 h-6 rounded-full border-2 border-primary shrink-0';
+        box.innerHTML = '';
+      } else {
+        title.classList.add('line-through', 'text-on-surface-muted');
+        title.classList.remove('text-on-surface');
+        card.className = 'bg-surface-tint border border-primary/25 rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change';
+        box.className = 'w-6 h-6 rounded-full bg-primary flex items-center justify-center shrink-0 text-on-primary';
+        box.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>';
+      }
+    }
+  </script>
+
+
+</body></html>
+
+<!-- Habit Tracker -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Habits — Verdant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F8FAF9',
+        'surface-elevated': '#FFFFFF',
+        'surface-tint': '#F4FFF6',
+        'surface-emerald': '#E5F5E9',
+        'outline-subtle': '#E5EDE8',
+        'outline': '#BBCABF',
+        'on-surface': '#111827',
+        'on-surface-muted': '#6B7280',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-text': '#006C49',
+        'primary-soft': '#E5F5E9',
+        'secondary': '#3B82F6',
+        'on-secondary': '#001A42',
+        'secondary-text': '#005AC2',
+        'secondary-soft': '#EDF0FF',
+        'tertiary': '#F59E0B',
+        'on-tertiary': '#2A1700',
+        'tertiary-text': '#855300',
+        'tertiary-soft': '#FFEEDE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-gutter-lg pb-28 flex flex-col gap-gutter-xl bg-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Header + Streak Freezes -->
+    <header class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Daily Habits</h1>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-soft border border-secondary/25 text-secondary-text font-label text-label-md tabular-nums" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span>
+          2 Streak Freezes
+        </span>
+      </div>
+
+      <!-- 7-day Horizontal Date Strip (Mon–Sun, today highlighted in Emerald) -->
+      <div class="grid grid-cols-7 gap-gutter-xs bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-sm shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)]">
+        <div class="flex flex-col items-center gap-1 py-gutter-xs rounded-md">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Mon</span>
+          <span class="w-8 h-8 rounded-full flex items-center justify-center font-label text-label-md text-on-surface tabular-nums">7</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 py-gutter-xs rounded-md">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Tue</span>
+          <span class="w-8 h-8 rounded-full flex items-center justify-center font-label text-label-md text-on-surface tabular-nums">8</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 py-gutter-xs rounded-md">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Wed</span>
+          <span class="w-8 h-8 rounded-full flex items-center justify-center font-label text-label-md text-on-surface tabular-nums">9</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 py-gutter-xs rounded-md">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Thu</span>
+          <span class="w-8 h-8 rounded-full flex items-center justify-center font-label text-label-md text-on-surface tabular-nums">10</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 py-gutter-xs rounded-md">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Fri</span>
+          <span class="w-8 h-8 rounded-full flex items-center justify-center font-label text-label-md text-on-surface tabular-nums">11</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 py-gutter-xs rounded-md">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sat</span>
+          <span class="w-8 h-8 rounded-full flex items-center justify-center font-label text-label-md text-on-surface tabular-nums">12</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 py-gutter-xs rounded-md bg-primary-soft">
+          <span class="font-label text-label-sm text-primary-text" data-design-text-token="label-sm">Sun</span>
+          <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md tabular-nums">13</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3 Habit Cards -->
+    <main class="flex flex-col gap-gutter-lg">
+      <!-- 1. Binary Habit: Morning Revision -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Morning Revision</h2>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-tertiary-soft text-tertiary-text font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[13px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+                12
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Daily • 07:00 AM</p>
+          </div>
+          <button type="button" onclick="toggleHabitCheck(this)" aria-label="Mark Morning Revision complete" class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm transition-transform duration-state-change active:scale-95">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check</span>
+          </button>
+        </div>
+        <!-- 7-day dot row -->
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-subtle">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">This week</span>
+          <div class="flex items-center gap-2" aria-label="7-day completion">
+            <span class="w-3.5 h-3.5 rounded-full bg-primary"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-primary"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-primary"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-primary"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-primary"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-primary"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-primary ring-2 ring-primary/30"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Quantitative Habit: Drink Water -->
+      <article data-component-id="card-action-water" data-component-type="card" data-component-variant="action" class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Drink Water</h2>
+            <p id="water-count" class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">6 / 8 glasses</p>
+          </div>
+          <button type="button" onclick="incrementWater()" class="px-gutter-lg py-gutter-sm rounded-full bg-primary-soft border border-primary/30 text-primary-text font-label text-label-lg tabular-nums transition-colors duration-state-change hover:bg-primary hover:text-on-primary">
+            <span data-design-text-token="label-lg">+1</span>
+          </button>
+        </div>
+        <!-- Emerald Progress Bar -->
+        <div class="w-full h-2.5 rounded-full bg-surface border border-outline-subtle overflow-hidden">
+          <div id="water-bar" class="h-full rounded-full bg-primary transition-all duration-surface-enter" style="width: 75%;"></div>
+        </div>
+      </article>
+
+      <!-- 3. Weekday Habit: Coding Practice -->
+      <article data-component-id="card-elevated-coding" data-component-type="card" data-component-variant="elevated" class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Coding Practice</h2>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-tertiary-soft text-tertiary-text font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[13px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+                9
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Mon, Wed, Fri</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm" data-design-text-token="label-sm">Rest day</span>
+        </div>
+
+        <!-- Compact 14-day green heatmap row -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-subtle">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Last 14 days</span>
+            <span class="font-label text-label-sm text-primary-text tabular-nums" data-design-text-token="label-sm">86% consistency</span>
+          </div>
+          <div class="grid grid-cols-14 gap-1" style="grid-template-columns: repeat(14, minmax(0, 1fr));">
+            <span class="h-4 rounded bg-primary"></span>
+            <span class="h-4 rounded bg-surface-emerald"></span>
+            <span class="h-4 rounded bg-primary"></span>
+            <span class="h-4 rounded bg-surface-emerald"></span>
+            <span class="h-4 rounded bg-primary"></span>
+            <span class="h-4 rounded bg-surface-emerald"></span>
+            <span class="h-4 rounded bg-surface-emerald"></span>
+            <span class="h-4 rounded bg-primary"></span>
+            <span class="h-4 rounded bg-surface-emerald"></span>
+            <span class="h-4 rounded bg-primary"></span>
+            <span class="h-4 rounded bg-surface-emerald"></span>
+            <span class="h-4 rounded bg-primary"></span>
+            <span class="h-4 rounded bg-surface-emerald"></span>
+            <span class="h-4 rounded bg-primary/40"></span>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Floating "+ New Habit" Pill Button -->
+    <button type="button" class="fixed bottom-20 right-4 sm:right-[calc(50%-179px)] z-30 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary shadow-[0_8px_24px_rgba(16,185,129,0.35)] font-label text-label-lg transition-transform duration-state-change hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+      <span data-design-text-token="label-lg">New Habit</span>
+    </button>
+
+    <!-- Global 5-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-40 bg-surface-elevated border-t border-outline-subtle px-gutter-sm py-gutter-sm">
+      <div class="grid grid-cols-5 items-center">
+        <a href="#today" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 rounded-md bg-primary-soft text-primary-text">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">today</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+        </a>
+        <a href="#calendar" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+        </a>
+        <a href="#garden" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">potted_plant</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Garden</span>
+        </a>
+        <a href="#study" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timer</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Study</span>
+        </a>
+        <a href="#analytics" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bar_chart</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Analytics</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    let glasses = 6;
+    function incrementWater() {
+      if (glasses < 8) {
+        glasses += 1;
+        document.getElementById('water-count').textContent = glasses + ' / 8 glasses';
+        document.getElementById('water-bar').style.width = ((glasses / 8) * 100) + '%';
+      }
+    }
+    function toggleHabitCheck(btn) {
+      const done = btn.classList.contains('bg-primary');
+      if (done) {
+        btn.className = 'w-11 h-11 rounded-full bg-surface border-2 border-primary text-primary-text flex items-center justify-center transition-transform duration-state-change active:scale-95';
+      } else {
+        btn.className = 'w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm transition-transform duration-state-change active:scale-95';
+      }
+    }
+  </script>
+
+
+</body></html>
+
+<!-- Full Calendar -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar — Verdant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F8FAF9',
+        'surface-elevated': '#FFFFFF',
+        'surface-tint': '#F4FFF6',
+        'surface-emerald': '#E5F5E9',
+        'outline-subtle': '#E5EDE8',
+        'outline': '#BBCABF',
+        'on-surface': '#111827',
+        'on-surface-muted': '#6B7280',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-text': '#006C49',
+        'primary-soft': '#E5F5E9',
+        'secondary': '#3B82F6',
+        'on-secondary': '#001A42',
+        'secondary-text': '#005AC2',
+        'secondary-soft': '#EDF0FF',
+        'tertiary': '#F59E0B',
+        'on-tertiary': '#2A1700',
+        'tertiary-text': '#855300',
+        'tertiary-soft': '#FFEEDE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-gutter-lg pb-28 flex flex-col gap-gutter-lg bg-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Header -->
+    <header class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <button type="button" class="inline-flex items-center gap-1 font-headline text-headline-md text-on-surface">
+          <span data-design-text-token="headline-md">December 2026</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+        </button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-secondary-soft text-secondary-text font-label text-label-md">
+          <span data-design-text-token="label-md">Today</span>
+        </button>
+      </div>
+
+      <!-- Segmented View Switcher: Month | Week | Day -->
+      <div role="tablist" aria-label="Calendar view" class="grid grid-cols-3 p-1 rounded-full bg-surface-elevated border border-outline-subtle">
+        <button role="tab" aria-selected="true" type="button" class="py-1.5 rounded-full bg-secondary text-on-secondary font-label text-label-md shadow-sm">
+          <span data-design-text-token="label-md">Month</span>
+        </button>
+        <button role="tab" aria-selected="false" type="button" class="py-1.5 rounded-full text-on-surface-muted font-label text-label-md hover:text-on-surface">
+          <span data-design-text-token="label-md">Week</span>
+        </button>
+        <button role="tab" aria-selected="false" type="button" class="py-1.5 rounded-full text-on-surface-muted font-label text-label-md hover:text-on-surface">
+          <span data-design-text-token="label-md">Day</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg">
+      <!-- Top Half: Interactive Month Grid Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-md shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-7 text-center">
+          <span class="font-label text-label-sm text-on-surface-muted">M</span>
+          <span class="font-label text-label-sm text-on-surface-muted">T</span>
+          <span class="font-label text-label-sm text-on-surface-muted">W</span>
+          <span class="font-label text-label-sm text-on-surface-muted">T</span>
+          <span class="font-label text-label-sm text-on-surface-muted">F</span>
+          <span class="font-label text-label-sm text-on-surface-muted">S</span>
+          <span class="font-label text-label-sm text-on-surface-muted">S</span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-y-1 text-center">
+          <!-- Nov 30 -->
+          <div class="flex flex-col items-center py-1 text-on-surface-muted"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">30</span></div>
+          <!-- Dec 1 - 6 -->
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">1</span><div class="flex gap-0.5 mt-0.5"><span class="w-1 h-1 rounded-full bg-primary"></span></div></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">2</span><div class="flex gap-0.5 mt-0.5"><span class="w-1 h-1 rounded-full bg-secondary"></span></div></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">3</span><div class="flex gap-0.5 mt-0.5"><span class="w-1 h-1 rounded-full bg-primary"></span><span class="w-1 h-1 rounded-full bg-secondary"></span></div></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">4</span><div class="flex gap-0.5 mt-0.5"><span class="w-1 h-1 rounded-full bg-tertiary"></span></div></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">5</span><div class="flex gap-0.5 mt-0.5"><span class="w-1 h-1 rounded-full bg-primary"></span></div></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">6</span></div>
+
+          <!-- Dec 7 - 13 -->
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">7</span><div class="flex gap-0.5 mt-0.5"><span class="w-1 h-1 rounded-full bg-primary"></span><span class="w-1 h-1 rounded-full bg-secondary"></span></div></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">8</span><div class="flex gap-0.5 mt-0.5"><span class="w-1 h-1 rounded-full bg-primary"></span></div></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">9</span><div class="flex gap-0.5 mt-0.5"><span class="w-1 h-1 rounded-full bg-secondary"></span><span class="w-1 h-1 rounded-full bg-tertiary"></span></div></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">10</span><div class="flex gap-0.5 mt-0.5"><span class="w-1 h-1 rounded-full bg-primary"></span></div></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">11</span><div class="flex gap-0.5 mt-0.5"><span class="w-1 h-1 rounded-full bg-primary"></span><span class="w-1 h-1 rounded-full bg-secondary"></span></div></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">12</span><div class="flex gap-0.5 mt-0.5"><span class="w-1 h-1 rounded-full bg-primary"></span></div></div>
+          <!-- Selected Date 13 in Sky Blue Circle -->
+          <div class="flex flex-col items-center py-1">
+            <span class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label text-label-md tabular-nums shadow-sm">13</span>
+            <div class="flex gap-0.5 mt-0.5">
+              <span class="w-1 h-1 rounded-full bg-primary"></span>
+              <span class="w-1 h-1 rounded-full bg-secondary"></span>
+              <span class="w-1 h-1 rounded-full bg-tertiary"></span>
+            </div>
+          </div>
+
+          <!-- Dec 14 - 20 -->
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">14</span><div class="flex gap-0.5 mt-0.5"><span class="w-1 h-1 rounded-full bg-secondary"></span></div></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">15</span><div class="flex gap-0.5 mt-0.5"><span class="w-1 h-1 rounded-full bg-tertiary"></span></div></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">16</span></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">17</span><div class="flex gap-0.5 mt-0.5"><span class="w-1 h-1 rounded-full bg-secondary"></span></div></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">18</span></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">19</span></div>
+          <div class="flex flex-col items-center py-1"><span class="w-7 h-7 flex items-center justify-center font-body text-body-sm tabular-nums">20</span></div>
+        </div>
+      </article>
+
+      <!-- Bottom Half: Toggle + Day Timeline -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Sun, 13 Dec</span>
+          <button type="button" onclick="toggleTodos(this)" aria-pressed="true" class="inline-flex items-center gap-gutter-sm px-gutter-md py-1 rounded-full bg-primary-soft border border-primary/25 text-primary-text font-label text-label-sm">
+            <span data-design-text-token="label-sm">Show To-Dos on timeline</span>
+            <span class="w-6 h-3.5 rounded-full bg-primary relative inline-flex items-center justify-end p-0.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-surface-elevated"></span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Hour-by-hour Day Timeline -->
+        <div class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-md shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-sm">
+          <!-- 07:00 AM Event -->
+          <div class="grid grid-cols-[56px_1fr] items-start gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums pt-1" data-design-text-token="body-sm">07:00</span>
+            <div class="rounded-md bg-secondary-soft border border-secondary/25 px-gutter-md py-gutter-sm flex flex-col">
+              <span class="font-title text-title-sm text-secondary-text" data-design-text-token="title-sm">Morning Tuition</span>
+              <span class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">07:00–09:00 AM</span>
+            </div>
+          </div>
+
+          <!-- Current Time Line (09:35 AM) -->
+          <div class="grid grid-cols-[56px_1fr] items-center gap-gutter-sm">
+            <span class="font-label text-label-sm text-secondary-text tabular-nums" data-design-text-token="label-sm">09:35</span>
+            <div class="flex items-center">
+              <span class="w-2 h-2 rounded-full bg-secondary"></span>
+              <div class="h-0.5 flex-1 bg-secondary"></div>
+            </div>
+          </div>
+
+          <!-- 10:00 AM Event -->
+          <div class="grid grid-cols-[56px_1fr] items-start gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums pt-1" data-design-text-token="body-sm">10:00</span>
+            <div class="rounded-md bg-primary-soft border border-primary/25 px-gutter-md py-gutter-sm flex flex-col">
+              <span class="font-title text-title-sm text-primary-text" data-design-text-token="title-sm">Deep Study: History</span>
+              <span class="font-body text-body-sm text-primary-text tabular-nums" data-design-text-token="body-sm">10:00–11:30 AM</span>
+            </div>
+          </div>
+
+          <!-- 03:00 PM Event -->
+          <div class="grid grid-cols-[56px_1fr] items-start gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums pt-1" data-design-text-token="body-sm">03:00</span>
+            <div class="rounded-md bg-tertiary-soft border border-tertiary/25 px-gutter-md py-gutter-sm flex flex-col">
+              <span class="font-title text-title-sm text-tertiary-text" data-design-text-token="title-sm">Project Work</span>
+              <span class="font-body text-body-sm text-tertiary-text tabular-nums" data-design-text-token="body-sm">03:00–05:00 PM</span>
+            </div>
+          </div>
+
+          <!-- 08:00 PM Slot -->
+          <div class="grid grid-cols-[56px_1fr] items-center gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">08:00</span>
+            <div class="h-px bg-outline-subtle"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sky Blue "+" FAB -->
+    <button type="button" aria-label="Add calendar event" class="fixed bottom-20 right-4 sm:right-[calc(50%-179px)] z-30 w-14 h-14 rounded-full bg-secondary text-surface-elevated shadow-[0_8px_24px_rgba(59,130,246,0.35)] flex items-center justify-center transition-transform duration-state-change hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+      <span class="material-symbols-outlined text-[26px]" aria-hidden="true">add</span>
+    </button>
+
+    <!-- Global 5-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-40 bg-surface-elevated border-t border-outline-subtle px-gutter-sm py-gutter-sm">
+      <div class="grid grid-cols-5 items-center">
+        <a href="#today" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+        </a>
+        <a href="#calendar" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 rounded-md bg-primary-soft text-primary-text">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+        </a>
+        <a href="#garden" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">potted_plant</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Garden</span>
+        </a>
+        <a href="#study" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timer</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Study</span>
+        </a>
+        <a href="#analytics" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bar_chart</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Analytics</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    function toggleTodos(btn) {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+    }
+  </script>
+
+
+</body></html>
+
+<!-- Study Focus Timer -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Focus — Verdant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F8FAF9',
+        'surface-elevated': '#FFFFFF',
+        'surface-tint': '#F4FFF6',
+        'surface-emerald': '#E5F5E9',
+        'outline-subtle': '#E5EDE8',
+        'outline': '#BBCABF',
+        'on-surface': '#111827',
+        'on-surface-muted': '#6B7280',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-text': '#006C49',
+        'primary-soft': '#E5F5E9',
+        'secondary': '#3B82F6',
+        'on-secondary': '#001A42',
+        'secondary-text': '#005AC2',
+        'secondary-soft': '#EDF0FF',
+        'tertiary': '#F59E0B',
+        'on-tertiary': '#2A1700',
+        'tertiary-text': '#855300',
+        'tertiary-soft': '#FFEEDE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-gutter-lg pb-28 flex flex-col gap-gutter-xl bg-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Header & 3-way Segmented Control -->
+    <header class="flex flex-col gap-gutter-md">
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Study Focus</h1>
+      <div role="tablist" aria-label="Timer mode" class="grid grid-cols-3 p-1 rounded-full bg-surface-elevated border border-outline-subtle">
+        <button role="tab" aria-selected="true" type="button" class="py-1.5 rounded-full bg-secondary text-on-secondary font-label text-label-md shadow-sm">
+          <span data-design-text-token="label-md">Pomodoro</span>
+        </button>
+        <button role="tab" aria-selected="false" type="button" class="py-1.5 rounded-full text-on-surface-muted font-label text-label-md hover:text-on-surface">
+          <span data-design-text-token="label-md">Stopwatch</span>
+        </button>
+        <button role="tab" aria-selected="false" type="button" class="py-1.5 rounded-full text-on-surface-muted font-label text-label-md hover:text-on-surface">
+          <span data-design-text-token="label-md">Manual Log</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-xl">
+      <!-- Horizontal Scrollable Subject Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-1" role="group" aria-label="Study subjects">
+        <button type="button" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="shrink-0 inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-secondary-soft border border-secondary/35 text-secondary-text font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">History</span>
+        </button>
+        <button type="button" class="shrink-0 inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-elevated border border-outline-subtle text-on-surface font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">Geography</span>
+        </button>
+        <button type="button" class="shrink-0 inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-elevated border border-outline-subtle text-on-surface font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">Political Science</span>
+        </button>
+        <button type="button" class="shrink-0 inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-elevated border border-outline-subtle text-on-surface font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">English</span>
+        </button>
+        <button type="button" class="shrink-0 inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-elevated border border-outline-subtle text-on-surface font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-on-surface" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">Coding</span>
+        </button>
+      </div>
+
+      <!-- Centerpiece White Timer Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-xl shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col items-center gap-gutter-lg">
+        <div class="relative w-52 h-52 flex items-center justify-center">
+          <svg class="w-52 h-52 -rotate-90" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="86" fill="none" stroke="#EDF0FF" stroke-width="10"></circle>
+            <circle cx="100" cy="100" r="86" fill="none" stroke="#3B82F6" stroke-width="10" stroke-linecap="round" stroke-dasharray="540.35" stroke-dashoffset="16.2"></circle>
+          </svg>
+          <div class="absolute flex flex-col items-center gap-1 text-center">
+            <span id="timer-display" class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">24:15</span>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Focus Session • 1 of 4</span>
+          </div>
+        </div>
+
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tertiary-soft border border-tertiary/25 text-tertiary-text font-label text-label-md tabular-nums" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">wb_sunny</span>
+          +25 XP on completion
+        </span>
+
+        <!-- Timer Controls -->
+        <div class="flex items-center justify-center gap-gutter-xl pt-gutter-xs">
+          <button type="button" onclick="resetTimer()" aria-label="Reset timer" class="w-12 h-12 rounded-full bg-surface border border-outline-subtle text-on-surface flex items-center justify-center hover:bg-surface-tint">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restart_alt</span>
+          </button>
+          <button type="button" id="play-pause-btn" onclick="toggleTimer()" aria-label="Pause or play focus timer" class="w-16 h-16 rounded-full bg-primary text-on-primary shadow-[0_8px_24px_rgba(16,185,129,0.3)] flex items-center justify-center transition-transform duration-state-change hover:scale-105 active:scale-95">
+            <span id="play-pause-icon" class="material-symbols-outlined text-[30px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          </button>
+          <button type="button" aria-label="Skip session" class="w-12 h-12 rounded-full bg-surface border border-outline-subtle text-on-surface flex items-center justify-center hover:bg-surface-tint">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">skip_next</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Bottom Today's Study Log Card -->
+      <article data-component-id="card-elevated-log" data-component-type="card" data-component-variant="elevated" class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Today&#39;s Study Log</h2>
+          <span class="font-label text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">2 sessions</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between py-gutter-sm border-b border-outline-subtle">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">History • 50m</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">07:10 – 08:00 AM</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-tertiary-soft text-tertiary-text font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+50 XP</span>
+          </div>
+
+          <div class="flex items-center justify-between pt-gutter-xs">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Geography • 25m</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">08:45 – 09:10 AM</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-tertiary-soft text-tertiary-text font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+25 XP</span>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Global 5-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-40 bg-surface-elevated border-t border-outline-subtle px-gutter-sm py-gutter-sm">
+      <div class="grid grid-cols-5 items-center">
+        <a href="#today" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+        </a>
+        <a href="#calendar" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+        </a>
+        <a href="#garden" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">potted_plant</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Garden</span>
+        </a>
+        <a href="#study" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 rounded-md bg-primary-soft text-primary-text">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">timer</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Study</span>
+        </a>
+        <a href="#analytics" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bar_chart</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Analytics</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    let running = false;
+    function toggleTimer() {
+      running = !running;
+      document.getElementById('play-pause-icon').textContent = running ? 'pause' : 'play_arrow';
+    }
+    function resetTimer() {
+      running = false;
+      document.getElementById('play-pause-icon').textContent = 'play_arrow';
+      document.getElementById('timer-display').textContent = '25:00';
+    }
+  </script>
+
+
+</body></html>
+
+<!-- Study & Productivity Analytics -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — Verdant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F8FAF9',
+        'surface-elevated': '#FFFFFF',
+        'surface-tint': '#F4FFF6',
+        'surface-emerald': '#E5F5E9',
+        'outline-subtle': '#E5EDE8',
+        'outline': '#BBCABF',
+        'on-surface': '#111827',
+        'on-surface-muted': '#6B7280',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-text': '#006C49',
+        'primary-soft': '#E5F5E9',
+        'secondary': '#3B82F6',
+        'on-secondary': '#001A42',
+        'secondary-text': '#005AC2',
+        'secondary-soft': '#EDF0FF',
+        'tertiary': '#F59E0B',
+        'on-tertiary': '#2A1700',
+        'tertiary-text': '#855300',
+        'tertiary-soft': '#FFEEDE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-gutter-lg pb-28 flex flex-col gap-gutter-lg bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Header + Timeframe Filter Pills -->
+    <header class="flex flex-col gap-gutter-md">
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Analytics</h1>
+      <div class="flex items-center gap-gutter-sm" role="group" aria-label="Timeframe">
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-elevated border border-outline-subtle text-on-surface-muted font-label text-label-md">1D</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm">7D</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-elevated border border-outline-subtle text-on-surface-muted font-label text-label-md">30D</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-elevated border border-outline-subtle text-on-surface-muted font-label text-label-md">90D</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-elevated border border-outline-subtle text-on-surface-muted font-label text-label-md">All</button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg">
+      <!-- 2 Side-by-Side KPI Cards -->
+      <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-md shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Total Study</span>
+          <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">18h 40m</span>
+          <span class="inline-flex self-start px-gutter-sm py-0.5 rounded-full bg-primary-soft text-primary-text font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+14% vs last wk</span>
+        </article>
+
+        <article data-component-id="card-elevated-avg" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-md shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Daily Average</span>
+          <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">2h 40m</span>
+          <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Target: 3h/day</span>
+        </article>
+      </div>
+
+      <!-- Daily Study Hours Vertical Bar Chart -->
+      <article class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Daily Study Hours</h2>
+          <span class="font-label text-label-sm text-secondary-text tabular-nums" data-design-text-token="label-sm">Goal: 3.0h</span>
+        </div>
+        <div class="relative h-36 flex items-end justify-between gap-gutter-sm pt-gutter-md">
+          <!-- Dashed Goal Line -->
+          <div class="absolute left-0 right-0 bottom-20 border-t border-dashed border-secondary/60 pointer-events-none"></div>
+          <div class="flex-1 flex flex-col items-center gap-1">
+            <div class="w-full max-w-[24px] h-16 rounded-t-sm bg-secondary"></div>
+            <span class="font-label text-label-sm text-on-surface-muted">Mon</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1">
+            <div class="w-full max-w-[24px] h-20 rounded-t-sm bg-secondary"></div>
+            <span class="font-label text-label-sm text-on-surface-muted">Tue</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1">
+            <div class="w-full max-w-[24px] h-12 rounded-t-sm bg-secondary/75"></div>
+            <span class="font-label text-label-sm text-on-surface-muted">Wed</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1">
+            <div class="w-full max-w-[24px] h-24 rounded-t-sm bg-secondary"></div>
+            <span class="font-label text-label-sm text-on-surface-muted">Thu</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1">
+            <div class="w-full max-w-[24px] h-20 rounded-t-sm bg-secondary"></div>
+            <span class="font-label text-label-sm text-on-surface-muted">Fri</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1">
+            <div class="w-full max-w-[24px] h-10 rounded-t-sm bg-secondary/75"></div>
+            <span class="font-label text-label-sm text-on-surface-muted">Sat</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1">
+            <div class="w-full max-w-[24px] h-16 rounded-t-sm bg-primary"></div>
+            <span class="font-label text-label-sm text-primary-text">Sun</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Time by Subject Donut Chart -->
+      <article class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Time by Subject</h2>
+        <div class="flex items-center gap-gutter-lg">
+          <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+            <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#3B82F6" stroke-width="14" stroke-dasharray="86 239" stroke-dashoffset="0"></circle>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#10B981" stroke-width="14" stroke-dasharray="67 239" stroke-dashoffset="-86"></circle>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#F59E0B" stroke-width="14" stroke-dasharray="52 239" stroke-dashoffset="-153"></circle>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#BBCABF" stroke-width="14" stroke-dasharray="34 239" stroke-dashoffset="-205"></circle>
+            </svg>
+            <span class="font-label text-label-md text-on-surface tabular-nums">18.6h</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>History</span>
+              <span class="font-label text-label-sm text-on-surface tabular-nums">36%</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span>Coding</span>
+              <span class="font-label text-label-sm text-on-surface tabular-nums">28%</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>Polity</span>
+              <span class="font-label text-label-sm text-on-surface tabular-nums">22%</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-outline"></span>Geography</span>
+              <span class="font-label text-label-sm text-on-surface tabular-nums">14%</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Focus Consistency 5-week Heatmap -->
+      <article class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Focus Consistency</h2>
+          <span class="font-label text-label-sm text-primary-text tabular-nums">5 weeks</span>
+        </div>
+        <div class="grid grid-cols-7 gap-1.5">
+          <span class="h-5 rounded bg-primary-soft"></span><span class="h-5 rounded bg-primary/50"></span><span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary/50"></span><span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-surface"></span><span class="h-5 rounded bg-primary/50"></span>
+          <span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary/50"></span><span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary-soft"></span><span class="h-5 rounded bg-primary/50"></span><span class="h-5 rounded bg-primary"></span>
+          <span class="h-5 rounded bg-primary/50"></span><span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary/50"></span><span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary-soft"></span>
+          <span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary/50"></span><span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary/50"></span><span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary"></span>
+          <span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary-soft"></span><span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary"></span><span class="h-5 rounded bg-primary/50"></span><span class="h-5 rounded bg-primary"></span>
+        </div>
+      </article>
+
+      <!-- Soft Amber Insight Card -->
+      <article class="bg-tertiary-soft border border-tertiary/30 rounded-lg p-gutter-md flex items-center gap-gutter-md">
+        <span class="w-10 h-10 rounded-full bg-surface-elevated flex items-center justify-center text-tertiary-text shrink-0">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">wb_sunny</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-tertiary-text" data-design-text-token="label-sm">Peak Focus Window</span>
+          <span class="font-title text-title-sm text-on-tertiary tabular-nums" data-design-text-token="title-sm">9:00 AM – 11:30 AM</span>
+        </div>
+      </article>
+    </main>
+
+    <!-- Global 5-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-40 bg-surface-elevated border-t border-outline-subtle px-gutter-sm py-gutter-sm">
+      <div class="grid grid-cols-5 items-center">
+        <a href="#today" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+        </a>
+        <a href="#calendar" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+        </a>
+        <a href="#garden" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">potted_plant</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Garden</span>
+        </a>
+        <a href="#study" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timer</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Study</span>
+        </a>
+        <a href="#analytics" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 rounded-md bg-primary-soft text-primary-text">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Analytics</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>
+
+<!-- Living Virtual Garden -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Living Virtual Garden — Verdant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F8FAF9',
+        'surface-elevated': '#FFFFFF',
+        'surface-tint': '#F4FFF6',
+        'surface-emerald': '#E5F5E9',
+        'outline-subtle': '#E5EDE8',
+        'outline': '#BBCABF',
+        'on-surface': '#111827',
+        'on-surface-muted': '#6B7280',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-text': '#006C49',
+        'primary-soft': '#E5F5E9',
+        'secondary': '#3B82F6',
+        'on-secondary': '#001A42',
+        'secondary-text': '#005AC2',
+        'secondary-soft': '#EDF0FF',
+        'tertiary': '#F59E0B',
+        'on-tertiary': '#2A1700',
+        'tertiary-text': '#855300',
+        'tertiary-soft': '#FFEEDE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto pb-24 flex flex-col justify-between bg-gradient-to-b from-secondary-soft via-surface-tint to-surface-emerald relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Floating Frosted-White HUD Bar -->
+    <header class="px-page-margin pt-gutter-lg z-20">
+      <div class="bg-surface-elevated/95 border border-outline-subtle rounded-full px-gutter-md py-gutter-sm shadow-[0_4px_16px_-2px_rgba(17,24,39,0.06)] flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-1 font-label text-label-md text-tertiary-text tabular-nums">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">wb_sunny</span>
+            740 XP
+          </span>
+          <span class="inline-flex items-center gap-1 font-label text-label-md text-secondary-text tabular-nums">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+            12
+          </span>
+          <span class="inline-flex items-center gap-1 font-label text-label-md text-on-surface tabular-nums">
+            <span class="material-symbols-outlined text-[16px] text-tertiary-text" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+            85
+          </span>
+        </div>
+        <button type="button" aria-label="Open Seed Shop" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-primary-soft text-primary-text font-label text-label-sm">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">storefront</span>
+          Shop
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Isometric 3x3 Lush Green Garden Canvas -->
+    <main class="flex-1 flex flex-col items-center justify-center px-gutter-sm py-gutter-md relative">
+      <!-- Tap to Harvest Tooltip -->
+      <div class="mb-gutter-xs px-gutter-md py-1 rounded-full bg-surface-elevated border border-tertiary/40 shadow-sm text-tertiary-text font-label text-label-sm z-10">
+        Tap to Harvest!
+      </div>
+
+      <!-- Isometric 3x3 Garden SVG -->
+      <svg class="w-full max-w-[350px] h-auto" viewBox="0 0 360 280" fill="none" aria-label="Interactive 3 by 3 virtual garden">
+        <!-- Subtle Sun Rays -->
+        <circle cx="305" cy="36" r="24" fill="#F59E0B" fill-opacity="0.22"></circle>
+        <circle cx="305" cy="36" r="14" fill="#F59E0B" fill-opacity="0.4"></circle>
+
+        <!-- Isometric Grass Platform Base -->
+        <polygon points="180,58 336,142 180,226 24,142" fill="#E5F5E9" stroke="#BBCABF" stroke-width="2"></polygon>
+        <polygon points="24,142 180,226 180,242 24,158" fill="#BBCABF"></polygon>
+        <polygon points="336,142 180,226 180,242 336,158" fill="#A0AFA5"></polygon>
+
+        <!-- 3x3 Isometric Soil Plots -->
+        <!-- Row 1 -->
+        <polygon points="180,72 224,96 180,120 136,96" fill="#D7E6DB" stroke="#BBCABF" stroke-width="1.5"></polygon>
+        <text x="180" y="100" text-anchor="middle" fill="#6B7280" font-size="14" font-weight="600">+</text>
+
+        <polygon points="128,100 172,124 128,148 84,124" fill="#D7E6DB" stroke="#BBCABF" stroke-width="1.5"></polygon>
+        <!-- Left Plot: Stage 3 Young Sapling -->
+        <path d="M128 124V96" stroke="#006C49" stroke-width="3" stroke-linecap="round"></path>
+        <path d="M128 104C128 96 138 90 146 90C146 98 138 104 128 104Z" fill="#10B981"></path>
+        <path d="M128 108C128 100 118 94 110 94C110 102 118 108 128 108Z" fill="#26C289"></path>
+
+        <polygon points="232,100 276,124 232,148 188,124" fill="#D7E6DB" stroke="#BBCABF" stroke-width="1.5"></polygon>
+        <text x="232" y="128" text-anchor="middle" fill="#6B7280" font-size="14" font-weight="600">+</text>
+
+        <!-- Row 2 (Center + Right) -->
+        <polygon points="76,128 120,152 76,176 32,152" fill="#D7E6DB" stroke="#BBCABF" stroke-width="1.5"></polygon>
+        <text x="76" y="156" text-anchor="middle" fill="#6B7280" font-size="14" font-weight="600">+</text>
+
+        <!-- Center Plot: Stage 5 Blooming Mango Tree -->
+        <polygon points="180,128 224,152 180,176 136,152" fill="#BEFFDB" stroke="#10B981" stroke-width="2"></polygon>
+        <path d="M180 152V112" stroke="#653E00" stroke-width="6" stroke-linecap="round"></path>
+        <circle cx="180" cy="96" r="28" fill="#10B981"></circle>
+        <circle cx="160" cy="104" r="18" fill="#00885D"></circle>
+        <circle cx="200" cy="104" r="18" fill="#26C289"></circle>
+        <circle cx="180" cy="80" r="18" fill="#4EDEA3"></circle>
+        <!-- Glowing Golden Fruits -->
+        <circle cx="164" cy="100" r="5" fill="#F59E0B" stroke="#FFEEDE" stroke-width="1.5"></circle>
+        <circle cx="194" cy="98" r="5" fill="#F59E0B" stroke="#FFEEDE" stroke-width="1.5"></circle>
+        <circle cx="178" cy="112" r="5" fill="#F59E0B" stroke="#FFEEDE" stroke-width="1.5"></circle>
+
+        <!-- Right Plot: Stage 2 Cute Green Sprout -->
+        <polygon points="284,128 328,152 284,176 240,152" fill="#D7E6DB" stroke="#BBCABF" stroke-width="1.5"></polygon>
+        <path d="M284 152V138" stroke="#006C49" stroke-width="2.5" stroke-linecap="round"></path>
+        <path d="M284 142C284 137 291 134 296 134C296 139 291 142 284 142Z" fill="#10B981"></path>
+        <path d="M284 144C284 139 277 136 272 136C272 141 277 144 284 144Z" fill="#4EDEA3"></path>
+
+        <!-- Row 3 -->
+        <polygon points="128,156 172,180 128,204 84,180" fill="#D7E6DB" stroke="#BBCABF" stroke-width="1.5"></polygon>
+        <text x="128" y="184" text-anchor="middle" fill="#6B7280" font-size="14" font-weight="600">+</text>
+
+        <polygon points="232,156 276,180 232,204 188,180" fill="#D7E6DB" stroke="#BBCABF" stroke-width="1.5"></polygon>
+        <text x="232" y="184" text-anchor="middle" fill="#6B7280" font-size="14" font-weight="600">+</text>
+
+        <polygon points="180,184 224,208 180,232 136,208" fill="#D7E6DB" stroke="#BBCABF" stroke-width="1.5"></polygon>
+        <text x="180" y="212" text-anchor="middle" fill="#6B7280" font-size="14" font-weight="600">+</text>
+      </svg>
+    </main>
+
+    <!-- Bottom Floating White Detail Card for Selected Tree -->
+    <section class="px-page-margin pb-gutter-md z-20">
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(17,24,39,0.08)] flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <h1 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Golden Mango Tree</h1>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Stage 5 (Blooming)</p>
+          </div>
+          <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-primary-soft text-primary-text font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">eco</span>
+            Thriving
+          </span>
+        </div>
+
+        <!-- Emerald XP Bar -->
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Growth Progress</span>
+            <span class="font-label text-label-sm text-primary-text tabular-nums" data-design-text-token="label-sm">740 / 800 XP</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-surface border border-outline-subtle overflow-hidden">
+            <div class="h-full rounded-full bg-primary" style="width: 92.5%;"></div>
+          </div>
+        </div>
+
+        <!-- 2 Action Buttons Side by Side -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-sm py-gutter-md rounded-md bg-secondary-soft border border-secondary/25 text-secondary-text font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+            <span data-design-text-token="label-md">Water (-2 Drops)</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-sm py-gutter-md rounded-md bg-tertiary text-on-tertiary font-label text-label-md shadow-sm">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_basket</span>
+            <span data-design-text-token="label-md">Harvest (+15)</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Global 5-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-40 bg-surface-elevated border-t border-outline-subtle px-gutter-sm py-gutter-sm">
+      <div class="grid grid-cols-5 items-center">
+        <a href="#today" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+        </a>
+        <a href="#calendar" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+        </a>
+        <a href="#garden" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 rounded-md bg-primary-soft text-primary-text">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">potted_plant</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Garden</span>
+        </a>
+        <a href="#study" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timer</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Study</span>
+        </a>
+        <a href="#analytics" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bar_chart</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Analytics</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>
+
+<!-- Settings & Notification Sounds -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Verdant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F8FAF9',
+        'surface-elevated': '#FFFFFF',
+        'surface-tint': '#F4FFF6',
+        'surface-emerald': '#E5F5E9',
+        'outline-subtle': '#E5EDE8',
+        'outline': '#BBCABF',
+        'on-surface': '#111827',
+        'on-surface-muted': '#6B7280',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-text': '#006C49',
+        'primary-soft': '#E5F5E9',
+        'secondary': '#3B82F6',
+        'on-secondary': '#001A42',
+        'secondary-text': '#005AC2',
+        'secondary-soft': '#EDF0FF',
+        'tertiary': '#F59E0B',
+        'on-tertiary': '#2A1700',
+        'tertiary-text': '#855300',
+        'tertiary-soft': '#FFEEDE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Header: Back arrow + Settings -->
+    <header class="flex items-center gap-gutter-md">
+      <button type="button" aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-elevated border border-outline-subtle text-on-surface flex items-center justify-center shadow-sm hover:bg-surface-tint">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Settings</h1>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg">
+      <!-- Profile Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJplhwAxDcCn3_tHDYJKZSjRkSU6Pvfb1GboMliDiLAfMm3cLtYl2_nuGSgXKsQpk6DrsimJa8UcHXT8-JFiXmFv71CfgoOlWiN9VmXTUnhX0EvHy1bU2gSp1gXRqV4cWiHkbCloSlfDcVfKJ2rlqQKt-e87HS4YNevUsn5trszAvcJkbKpHocC2_aWMK3GJi_M0KwVV54euUykUKm3xnzEB_MsruOpQw9KZ56ieVAbuYyemE" alt="Aarav Sharma" class="w-14 h-14 rounded-full object-cover border border-outline-subtle shrink-0">
+        <div class="flex flex-col gap-1 min-w-0">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Aarav Sharma</h2>
+          <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">+91 98765 43210</p>
+          <span class="inline-flex self-start items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-primary-soft text-primary-text font-label text-label-sm" data-design-text-token="label-sm">
+            Google Account Linked
+            <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check</span>
+          </span>
+        </div>
+      </article>
+
+      <!-- Notification Sounds Card -->
+      <article class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Notification Sounds</h2>
+        <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Notification sound">
+          <div class="flex items-center justify-between py-gutter-xs">
+            <label class="flex items-center gap-gutter-md cursor-pointer">
+              <input type="radio" name="notif-sound" checked class="text-primary focus:ring-primary border-outline">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Soft Marimba</span>
+            </label>
+            <button type="button" aria-label="Preview Soft Marimba" class="w-8 h-8 rounded-full bg-primary-soft text-primary-text flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between py-gutter-xs border-t border-outline-subtle">
+            <label class="flex items-center gap-gutter-md cursor-pointer">
+              <input type="radio" name="notif-sound" class="text-primary focus:ring-primary border-outline">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Gentle Wind Chime</span>
+            </label>
+            <button type="button" aria-label="Preview Gentle Wind Chime" class="w-8 h-8 rounded-full bg-surface text-on-surface-muted border border-outline-subtle flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between py-gutter-xs border-t border-outline-subtle">
+            <label class="flex items-center gap-gutter-md cursor-pointer">
+              <input type="radio" name="notif-sound" class="text-primary focus:ring-primary border-outline">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Morning Water Droplet</span>
+            </label>
+            <button type="button" aria-label="Preview Morning Water Droplet" class="w-8 h-8 rounded-full bg-surface text-on-surface-muted border border-outline-subtle flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between py-gutter-xs border-t border-outline-subtle">
+            <label class="flex items-center gap-gutter-md cursor-pointer">
+              <input type="radio" name="notif-sound" class="text-primary focus:ring-primary border-outline">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Acoustic Pluck</span>
+            </label>
+            <button type="button" aria-label="Preview Acoustic Pluck" class="w-8 h-8 rounded-full bg-surface text-on-surface-muted border border-outline-subtle flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Reminder Reliability Card -->
+      <article class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Reminder Reliability</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between py-1">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Habit Reminders</span>
+            <button type="button" aria-pressed="true" class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end">
+              <span class="w-5 h-5 rounded-full bg-surface-elevated shadow-sm"></span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between py-1 border-t border-outline-subtle">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Calendar Alerts</span>
+            <button type="button" aria-pressed="true" class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end">
+              <span class="w-5 h-5 rounded-full bg-surface-elevated shadow-sm"></span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between py-1 border-t border-outline-subtle">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Pomodoro Chime</span>
+            <button type="button" aria-pressed="true" class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end">
+              <span class="w-5 h-5 rounded-full bg-surface-elevated shadow-sm"></span>
+            </button>
+          </div>
+
+          <!-- Amber Alert Row -->
+          <div class="mt-gutter-xs rounded-md bg-tertiary-soft border border-tertiary/30 p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-tertiary-text" aria-hidden="true">battery_alert</span>
+              <span class="font-label text-label-md text-tertiary-text" data-design-text-token="label-md">Battery Optimization: Active</span>
+            </div>
+            <button type="button" class="px-gutter-md py-1 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm shrink-0">
+              Fix Now
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Daily Goals & Theme Card -->
+      <article class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_4px_16px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Daily Goals &amp; Theme</h2>
+        <div class="flex items-center justify-between py-1">
+          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Daily Study Goal</span>
+          <span class="font-label text-label-md text-secondary-text bg-secondary-soft px-gutter-md py-1 rounded-full tabular-nums">3h 00m</span>
+        </div>
+        <div class="flex items-center justify-between py-1 border-t border-outline-subtle">
+          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Appearance</span>
+          <span class="font-label text-label-md text-on-surface-muted bg-surface border border-outline-subtle px-gutter-md py-1 rounded-full">Light Mode</span>
+        </div>
+        <button type="button" class="w-full mt-gutter-xs py-gutter-md rounded-md bg-error-soft text-error font-label text-label-lg hover:opacity-90">
+          <span data-design-text-token="label-lg">Sign Out</span>
+        </button>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>
+
+
+
+Act as a Principal Full-Stack Mobile & Web Architect. Above, I have pasted the exported UI design code from Google Stitch for my personal productivity, study analytics, and virtual garden app called "Verdant".
+
+YOUR MISSION:
+Transform the pasted UI code into a 100% functional, production-grade, deployment-ready application. You MUST preserve the exact visual design, Botanical Light Theme (#F8FAF9 canvas, #FFFFFF cards, #E5EDE8 borders, #10B981 Emerald, #3B82F6 Sky Blue, #F59E0B Amber, Plus Jakarta Sans font), and layout structure from the pasted code—do NOT redesign or degrade the UI. Every button, tab, chart, timer, and modal must work end-to-end with real data (no dead buttons or fake placeholders).
+
+STRICT PERFORMANCE & SMOOTHNESS RULES (LOW-RAM & BUDGET PHONE OPTIMIZED):
+1. Zero-Lag 60fps UI: Use GPU-accelerated CSS transforms (`transform`, `opacity`) only—never animate `width`, `height`, `top`, or `left`.
+2. Silky Smooth Scrolling: Apply `-webkit-overflow-scrolling: touch`, `overscroll-behavior: contain`, and `will-change` sparingly. Virtualize or paginate long lists so even 2GB–4GB RAM phones run smoothly with zero frame drops.
+3. Delightful Micro-Interactions: Add crisp spring-like tap/click scale transitions (`active:scale-95`), smooth tab transitions, subtle checkmark/XP pop animations, and lightweight haptic feedback (`navigator.vibrate(15)` where supported) so the app feels genuinely addictive and satisfying to use.
+4. Universal Responsiveness: Must look pixel-perfect on every phone size (320px small screens to 430px large phones) as well as tablets/desktops, with proper safe-area padding for mobile notches and bottom bars.
+5. Lightweight Assets: Use crisp inline SVGs for all icons and the 5-stage virtual garden trees (Seed, Sprout, Sapling, Mature Tree, Fruit-Bearing Tree). Do NOT use heavy uncompressed images or heavy animation libraries that bloat RAM.
+
+100% FREE ARCHITECTURE (FIREBASE SPARK PLAN — ZERO COST FOREVER):
+- Use Firebase Authentication + Cloud Firestore (Spark Free Tier ONLY).
+- DO NOT use Firebase Cloud Functions or Firebase SMS Phone Auth (both require paid Blaze plan).
+- Enable Firestore Offline Persistence (`enableIndexedDbPersistence` / `persistentLocalCache`) + Optimistic UI updates so every tap feels instant even without internet.
+- Provide a clean `firebaseConfig.js` placeholder file with clear comments on where to paste my Firebase project keys.
+
+COMPLETE FUNCTIONAL MODULES TO BUILD:
+
+1. AUTHENTICATION (100% Free):
+- Support 3 login methods:
+  a) Phone Number + Password (Zero-cost workaround: sanitize digits and map internally to `{phone}@mygarden.local` using standard Firebase `createUserWithEmailAndPassword` / `signInWithEmailAndPassword`, and save the real phone number in Firestore `users/{uid}`).
+  b) Email + Password.
+  c) Google Sign-In (`signInWithPopup` / `signInWithRedirect`).
+- Automatically create a user profile document in `users/{uid}` and a public leaderboard entry in `leaderboard/{uid}` on first sign-up.
+
+2. TODAY VIEW (DAILY COMMAND CENTER):
+- Live circular daily progress ring calculating real-time completion % (Tasks + Habits + Study Goal).
+- Compact live Garden preview showing current tree stage, Sunlight XP, and Water Drops.
+- Full CRUD for Daily To-Do tasks grouped by Morning, Afternoon, Evening, and Anytime, with Priority tags, due time, and reminder toggle.
+- Completing a task awards +10 Sunlight XP & +1 Water Drop using atomic Firestore increments.
+
+3. HABIT TRACKER:
+- Create/edit/delete Binary (Done/Not Done) and Quantitative (e.g., 8 glasses) habits with Daily or Custom Weekday schedules.
+- Track Current Streak, Longest Streak, 7-day/14-day heatmap, and Streak Freeze tokens.
+- Store daily completions in a single document per day (`users/{uid}/habitLogs/{YYYY-MM-DD}`) using local date strings (never UTC) to keep Firestore reads tiny and prevent midnight timezone bugs.
+- Completing a habit awards +15 Sunlight XP & +2 Water Drops.
+
+4. FULL CALENDAR (GOOGLE CALENDAR-STYLE):
+- Interactive Month grid with color-coded event dots + Week/Day hour-by-hour timeline.
+- Full CRUD for events (title, start/end time, color category, recurrence, reminder offset).
+- Working toggle: "Show To-Dos on timeline".
+
+5. STUDY FOCUS TIMER & DEEP ANALYTICS:
+- Working Pomodoro (25/5, 50/10, custom), Stopwatch, and Manual Study Log modes with Subject tags.
+- Timer must stay accurate even if the user switches tabs (calculate elapsed time using `Date.now()` timestamps, not just `setInterval` ticks).
+- Completing 30 mins of study awards +25 Sunlight XP & +3 Water Drops.
+- Analytics tab with working timeframe filters (`1D`, `7D`, `30D`, `90D`, `All`) driving real SVG/Canvas charts: Total Study KPI, Daily Average, Daily Study Hours Bar Chart, Subject Distribution Donut Chart, 5-week Activity Heatmap, and Peak Focus Window insight.
+
+6. LIVING VIRTUAL GARDEN (GAMIFICATION):
+- 3x3 interactive isometric garden grid.
+- 5 visual SVG growth stages per tree: Seed (0–49 XP), Sprout (50–149 XP), Sapling (150–349 XP), Mature Tree (350–699 XP), Blooming & Fruit-Bearing (700+ XP).
+- Interactive actions: "Water Plant" (spends Water Drops for bonus XP with a smooth droplet animation) and "Harvest Fruits" (collects Garden Coins to unlock new plots & tree species like Mango, Cherry Blossom, Pine, Banyan).
+- Anti-burnout rule: Trees never die if days are missed—they just show a gentle "Needs Water" state until the next completed task.
+
+7. DAILY CHECK-IN REWARDS SYSTEM:
+- Add a clean "Daily Reward" modal/banner that triggers once per calendar day when the user opens the app.
+- 7-Day escalating reward cycle (Day 1: +20 XP & 2 Drops, Day 2: +30 XP & 3 Drops ... Day 7: +150 XP, 10 Drops & 1 Streak Freeze).
+- Smooth claim animation with confetti/sparkle particles (capped at 12 lightweight CSS particles for low-RAM smoothness).
+
+8. COMMUNITY LEADERBOARD PANEL ("TOP PERFORMERS / BEST KAUN HAI"):
+- Add a sleek Leaderboard panel accessible from the top header (Trophy icon) and Analytics/Garden tabs.
+- Tabs to rank users by: "Weekly XP", "Study Hours", and "Longest Streak".
+- Visual Top 3 Podium (1st Gold, 2nd Silver, 3rd Bronze) + clean scrollable ranked list of Top 20 users showing Avatar, Name, Garden Level/Badge, and Score.
+- Pin the current logged-in user's rank card cleanly at the bottom if they are outside the Top 20.
+- Free-tier optimization: Query only `limit(20)` ordered by score from a lightweight `leaderboard` collection, and update the user's leaderboard doc only when their XP/hours change.
+
+9. FREE NOTIFICATIONS WITH NICE CUSTOM SOUNDS:
+- Generate pleasant, zero-dependency notification chimes using the Web Audio API (Soft Marimba, Gentle Wind Chime, Water Droplet, Acoustic Pluck) so sound previews and in-app/timer alerts work 100% free with zero external audio hosting.
+- Integrate Browser Notification API + structure a clean `notificationService.js` adapter that is ready for Capacitor Local Notifications when wrapped into an Android APK.
+
+10. DEPLOYMENT READY DELIVERABLES:
+- Include a complete `manifest.json` and lightweight Service Worker (`sw.js`) so the app can be installed directly onto any Android/iOS home screen as a native-feeling PWA immediately for free.
+- Include exact `firestore.rules` (locking `users/{uid}` to the owner and allowing authenticated read / owner-only write on `leaderboard/{uid}`).
+- Ensure zero console errors, clean modular file structure, and responsive touch-friendly UI throughout.

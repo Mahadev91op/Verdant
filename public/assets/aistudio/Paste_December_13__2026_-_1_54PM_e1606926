@@ -1,0 +1,1032 @@
+# VERDANT — FINAL PRODUCTION HARDENING, NATIVE WIDGETS, QA & DIRECT APK LAUNCH
+
+You are acting as a Senior Software Architect, Android Engineer, Backend Engineer, Database Performance Engineer, Security Engineer, QA Automation Engineer and Release Manager.
+
+The Verdant application has already been developed. Previous feature-development and optimization prompts have been completed.
+
+This is the FINAL production-readiness phase before public launch.
+
+Your responsibility is to inspect the actual existing codebase, identify weaknesses, fix verified problems, implement the remaining requirements, test the complete application and prepare a production-ready release.
+
+Do not simply provide recommendations or a checklist. Work directly on the existing project wherever the environment and permissions allow.
+
+## 1. CRITICAL RULES — PROTECT THE EXISTING PROJECT
+
+1. First inspect the complete existing codebase, project structure, dependencies, environment variables, backend, database, authentication, hosting and build configuration.
+2. Understand the actual architecture before making changes.
+3. Preserve all existing working features, screens, components, design language, data and user accounts.
+4. Do not unnecessarily rebuild the application from scratch.
+5. Do not replace the existing server, database or authentication provider without a documented technical reason and explicit approval.
+6. Do not delete existing user data, unlocked garden items, XP, coins, achievements, rewards or history.
+7. Do not introduce breaking database migrations.
+8. Back up data and create a rollback plan before any risky migration.
+9. Preserve the current Verdant UI, form layouts, colors, spacing, typography and overall design.
+10. Do not create fake data to make testing appear successful.
+11. Do not mark a feature as completed unless it has actually been implemented and tested.
+12. Never expose API keys, service account credentials, database passwords, private tokens or signing keys in frontend code or GitHub.
+13. Keep future feature development possible through a modular and maintainable architecture.
+
+If something requires external credentials, permissions, a paid service or manual configuration, clearly identify it instead of pretending it is completed.
+
+---
+
+# 2. COMPLETE PROJECT AUDIT
+
+Audit every major module and identify:
+
+- Runtime errors
+- Console errors and warnings
+- TypeScript errors
+- Failed API requests
+- Broken routes
+- Missing loading states
+- Incorrect empty states
+- Form validation issues
+- Authentication failures
+- Database query problems
+- Duplicate requests
+- Memory leaks
+- Duplicate event listeners
+- Unnecessary component re-renders
+- Broken offline functionality
+- Incorrect date and timezone handling
+- Reward duplication or incorrect calculations
+- Leaderboard inconsistencies
+- Notification failures
+- Data synchronization conflicts
+- Accessibility issues
+- Mobile responsiveness problems
+
+Create a module-wise audit report.
+
+Fix verified issues before release.
+
+Do not hide errors by suppressing logs or swallowing exceptions.
+
+---
+
+# 3. PERFORMANCE & DATABASE COST OPTIMIZATION
+
+The application must be designed for efficient operation even when the number of registered users and the amount of historical data grow substantially.
+
+Target: at least 1,000 registered users, with realistic concurrent-user testing.
+
+Do not assume 1,000 registered users means 1,000 simultaneous users. Test and report both separately.
+
+## Frontend optimization
+
+- Use lazy loading for non-critical screens.
+- Split large bundles.
+- Load heavy components only when required.
+- Optimize images, icons and fonts.
+- Avoid unnecessary JavaScript execution.
+- Avoid unnecessary state updates.
+- Prevent duplicate event listeners.
+- Use memoization only where it provides measurable value.
+- Virtualize long lists.
+- Paginate large histories.
+- Use efficient calendar rendering.
+- Avoid rendering the entire garden when only a small visible area is needed.
+- Avoid expensive animations and layout recalculations.
+- Use lightweight transitions.
+- Respect reduced-motion accessibility preferences.
+
+## Database optimization
+
+Minimize unnecessary backend and database operations.
+
+Implement where appropriate:
+
+- Query caching.
+- Local data caching.
+- Request deduplication.
+- Debounced search.
+- Batched writes.
+- Incremental updates.
+- Pagination.
+- Indexed queries.
+- Aggregated analytics.
+- Date-range filtering.
+- Efficient synchronization.
+- Read/write reduction.
+- Proper cache invalidation.
+- Idempotent server operations.
+
+Never repeatedly fetch the same data when a valid cached copy is available.
+
+Do not use frequent polling when event-driven updates or cached data are sufficient.
+
+Avoid storing duplicate copies of the same information.
+
+Use database transactions for operations that require atomicity.
+
+Do not sacrifice data integrity just to reduce database usage.
+
+Create a cost-efficiency report showing:
+- Estimated reads and writes per common user action.
+- Most expensive database queries.
+- Cache hit ratio.
+- Duplicate request count.
+- Database usage under tested workloads.
+- Optimization completed.
+
+Do not claim unlimited scalability or free database usage.
+
+---
+
+# 4. OFFLINE-FIRST AND SYNCHRONIZATION
+
+Verdant must remain useful when the internet connection is unavailable.
+
+Implement and test:
+
+- Local persistence.
+- Offline task management.
+- Offline habit tracking.
+- Offline journal access and updates.
+- Offline calendar access.
+- Offline focus sessions.
+- Offline garden viewing.
+- Offline activity recording.
+- A reliable synchronization queue.
+- Retry handling.
+- Network reconnection detection.
+- Conflict resolution.
+- Duplicate event prevention.
+- Sync status indicators.
+
+When connectivity returns, synchronize safely.
+
+Important:
+
+- Do not overwrite newer server data with stale local data.
+- Do not create duplicate rewards during synchronization.
+- Do not duplicate XP or coins.
+- Do not lose user-created records.
+- Do not create duplicate activity entries after repeated retries.
+
+Use stable record IDs, timestamps and idempotency keys.
+
+Show clear states:
+- Offline
+- Sync pending
+- Syncing
+- Synced
+- Sync failed
+
+Offline rewards must remain provisional until validated by the server.
+
+---
+
+# 5. 365-DAY REWARD SYSTEM — DATA INTEGRITY
+
+Audit the complete reward system.
+
+The 365-day progression must count 365 ACTIVE DAYS, not simply 365 calendar days.
+
+Requirements:
+
+1. A day counts only when the user's qualifying activity has been recorded.
+2. Reopening the app multiple times on the same local date must not produce multiple reward days.
+3. Users must not claim future rewards.
+4. Users must not claim the same reward twice.
+5. Timezone must be handled consistently using Asia/Kolkata for the current intended deployment.
+6. Handle midnight boundaries correctly.
+7. Prevent duplicate XP and coin transactions.
+8. Prevent negative or manipulated balances.
+9. Validate reward claims on the trusted server.
+10. Offline reward claims must be reconciled safely after reconnecting.
+
+Create an immutable reward transaction ledger.
+
+Every reward transaction should have:
+- Unique transaction ID
+- User ID
+- Reward type
+- Amount
+- Source event
+- Creation timestamp
+- Validation status
+- Idempotency key
+
+Do not allow the frontend to directly decide authoritative XP, coin balances or reward eligibility.
+
+Test:
+- Same-day repeated activity.
+- Repeated reward claims.
+- Offline activity.
+- Reconnection.
+- Device timezone changes.
+- Midnight transitions.
+- Multiple devices.
+- Duplicate requests.
+- Account restoration.
+- Long-term progression.
+
+Never reset or destroy legitimate historical rewards.
+
+---
+
+# 6. LARGE GARDEN — SCALABILITY
+
+A user's garden may grow for years.
+
+Make sure garden size does not cause crashes, freezing or excessive memory usage.
+
+Implement:
+
+- Lazy rendering.
+- Viewport-based rendering.
+- Efficient item positioning.
+- Section-based organization.
+- Pagination or virtualized collections where suitable.
+- Optimized image assets.
+- Cached garden metadata.
+- Efficient animations.
+- Separate garden data from rendering logic.
+- Safe persistence.
+- Incremental loading.
+
+Do not render thousands of unnecessary elements simultaneously.
+
+Do not remove previously unlocked plants, decorations or garden progress.
+
+Test with progressively larger simulated gardens, including thousands of items.
+
+Report rendering time, memory usage and any remaining limitations.
+
+---
+
+# 7. LEADERBOARD AND PUBLIC USER ID SYSTEM
+
+Audit the complete public profile and leaderboard architecture.
+
+## User ID
+
+- Generate a unique 10-digit numeric public UID.
+- Ensure collision checking.
+- UID must remain stable.
+- Never use public UID as an authentication credential.
+- Prevent users from modifying another user's UID.
+- Support searching by UID.
+- Handle invalid and nonexistent IDs gracefully.
+
+## Public profile
+
+Only display fields intentionally designated as public:
+
+- Display name
+- Avatar
+- Level
+- XP or public ranking information
+- Public badges
+- Public achievements
+- Approved public progress
+
+Never expose:
+- Email
+- Phone number
+- Private journal
+- Private habits
+- Private schedules
+- Personal notes
+- Private goals
+- Authentication tokens
+- Internal database identifiers
+
+## Leaderboard
+
+- Use efficient ranking queries.
+- Cache leaderboard data.
+- Paginate results.
+- Avoid loading every user simultaneously.
+- Handle ties consistently.
+- Handle unavailable users.
+- Handle empty leaderboards.
+- Prevent duplicate leaderboard records.
+- Prevent client-side XP manipulation.
+- Avoid unnecessary live subscriptions.
+
+The leaderboard must not crash when the user base grows.
+
+---
+
+# 8. ACCOUNT, LOGIN AND SESSION SECURITY
+
+Users should not have to log in repeatedly during normal app usage.
+
+Audit:
+
+- Login
+- Signup
+- Logout
+- Session persistence
+- Token refresh
+- Account restoration
+- Password recovery
+- Authentication expiry
+- Multi-device login
+- Network interruption during login
+- Invalid credentials
+- Deleted or disabled accounts
+
+Requirements:
+
+1. Secure session persistence using the appropriate platform storage.
+2. Never store plaintext passwords.
+3. Never expose authentication tokens in logs.
+4. Handle expired sessions gracefully.
+5. Avoid unexpected logout.
+6. Avoid repeated login prompts when a valid session exists.
+7. Do not bypass authentication security to make login easier.
+8. Provide a reliable account recovery flow.
+9. Handle account deletion and sign-out correctly.
+10. Ensure users can access only their own private records.
+
+Verify that public profile access does not expose private account data.
+
+---
+
+# 9. PRIVACY, SECURITY AND LEGAL READINESS
+
+Audit all privacy-sensitive data flows.
+
+Review:
+
+- Privacy Policy
+- Terms and Conditions
+- Community Guidelines
+- Data collection disclosure
+- Data storage
+- Data export
+- Account deletion
+- User consent
+- Notification permissions
+- Analytics collection
+- Third-party services
+- Public profile visibility
+
+Follow applicable Indian data-protection requirements, including the DPDP framework and relevant rules in force at release.
+
+Do not claim legal compliance without an actual review.
+
+Implement:
+
+- Data minimization.
+- Least-privilege access.
+- Secure API validation.
+- Server-side authorization.
+- Rate limiting.
+- Input validation.
+- Output sanitization.
+- Secure transport.
+- Protection against unauthorized record access.
+- Appropriate database security rules.
+- Safe error messages.
+- Audit logs for sensitive operations.
+
+Never expose sensitive stack traces to users.
+
+Provide a clear process for account deletion and data export.
+
+Do not collect unnecessary personal information.
+
+---
+
+# 10. NOTIFICATIONS
+
+Audit the notification system.
+
+Implement or verify:
+
+- Habit reminders.
+- Task reminders.
+- Focus reminders.
+- Daily summary.
+- Reward notifications.
+- Achievement notifications.
+- Sync failure notifications.
+- Notification preferences.
+- Permission handling.
+- Timezone-aware scheduling.
+
+Use local notifications where suitable.
+
+Use secure server-side push notification delivery where remote notifications are needed.
+
+Never expose FCM server credentials or private keys in frontend code.
+
+Avoid duplicate notifications.
+
+Allow users to disable notification categories.
+
+---
+
+# 11. NATIVE ANDROID HOME SCREEN WIDGET SYSTEM
+
+This is a major new feature.
+
+I want actual Android Home Screen Widgets that users can add to their phone's launcher.
+
+These must not be confused with ordinary widgets inside the Verdant application.
+
+## Architecture requirement
+
+First inspect the actual project architecture.
+
+If Verdant is currently a web application or PWA, explain the technical limitations.
+
+For real Android Home Screen Widgets, implement an Android application package with native Android widget support.
+
+Use an appropriate native architecture, such as Android AppWidgetProvider with RemoteViews or Jetpack Glance where compatible with the existing project.
+
+If the current app is web-based, use a suitable native Android wrapper and a secure bridge between the application and native widget layer.
+
+Do not break the existing web application or backend.
+
+Keep the existing server and database unless a documented reason requires a change.
+
+## Widget collection
+
+Create a beautiful, consistent collection of optional Verdant widgets.
+
+Include these widget concepts:
+
+1. Today's Progress Widget
+2. Daily Tasks Widget
+3. Habit Tracker Widget
+4. Focus Timer Widget
+5. Focus Session Summary Widget
+6. Daily Streak Widget
+7. 365-Day Reward Progress Widget
+8. XP and Level Widget
+9. Coins Balance Widget
+10. Daily Goal Widget
+11. Weekly Progress Widget
+12. Monthly Progress Widget
+13. Calendar Agenda Widget
+14. Next Task Widget
+15. Daily Quote Widget
+16. Virtual Garden Widget
+17. Garden Growth Summary Widget
+18. Daily Activity Widget
+19. Productivity Score Widget
+20. Daily Completion Ring Widget
+21. Upcoming Reminder Widget
+22. Routine Progress Widget
+23. Journal Shortcut Widget
+24. Quick Add Task Widget
+25. Quick Habit Check-in Widget
+
+Do not invent data. Every widget must display genuine user data or an appropriate empty state.
+
+## Widget design variants
+
+Offer multiple visual styles for compatible widgets:
+
+- Minimal
+- Botanical Light
+- Emerald Focus
+- Premium Dashboard
+- Compact
+- Glass-inspired
+- Ring Progress
+- Calendar Card
+- Garden Illustration
+- Clean Typography
+
+Use Verdant's existing design system:
+
+Background: #F8FAF9
+Cards: #FFFFFF
+Borders: #E5EDE8
+Emerald: #10B981
+Blue: #3B82F6
+Amber: #F59E0B
+Text: #111827
+Font: Plus Jakarta Sans where supported.
+
+Widgets should support appropriate Android widget sizes, including:
+
+- Small
+- Medium
+- Large
+- Resizable where technically supported
+
+The user should be able to choose the widget variant and customize available settings.
+
+## Widget interaction
+
+Support appropriate widget interactions:
+
+- Open the correct Verdant screen.
+- Open a specific task.
+- Open the habit tracker.
+- Start a focus session where supported.
+- Mark a task complete through a secure validated action.
+- Open the calendar.
+- Open rewards.
+- Open the garden.
+- Open quick-add flow.
+
+Ensure widget actions do not accidentally create duplicate records.
+
+## Widget data and performance
+
+- Use lightweight local cached data.
+- Update only when necessary.
+- Avoid frequent unnecessary network requests.
+- Avoid keeping the app continuously active in the background.
+- Use platform-supported background work and refresh policies.
+- Handle offline widget states.
+- Handle expired authentication.
+- Handle app updates.
+- Handle widget resize and restoration.
+- Handle device reboot where supported.
+- Avoid excessive battery usage.
+
+Important Android limitation:
+
+Home Screen Widgets do not have the same unrestricted animation capabilities as normal application screens. Do not force expensive continuous animations.
+
+Use lightweight visual transitions only where the Android widget framework supports them. Keep widget rendering smooth, readable and battery-efficient.
+
+Provide an empty state if the user has not configured the widget.
+
+The widget must never expose another user's private information.
+
+## Widget testing
+
+Test:
+
+- Adding widgets.
+- Removing widgets.
+- Resizing widgets.
+- Switching variants.
+- Updating data.
+- Offline state.
+- Authentication expiry.
+- Device restart.
+- App upgrade.
+- Multiple widget instances.
+- Low-memory conditions.
+- Widget click actions.
+
+If actual native widget implementation cannot be built in the current environment, do not create fake HTML widgets and claim native functionality is complete. Report the exact missing native implementation and remaining work.
+
+---
+
+# 12. UI, MICRO-INTERACTIONS AND ANIMATION POLISH
+
+Preserve the existing UI.
+
+Do not redesign the forms, dashboards or screen layouts unnecessarily.
+
+Improve the quality of interactions across the complete application.
+
+Add subtle, premium micro-interactions for:
+
+- Buttons.
+- Cards.
+- Tabs.
+- Navigation.
+- Modal opening and closing.
+- Form focus.
+- Form submission.
+- Success states.
+- Error states.
+- Loading states.
+- Checkboxes.
+- Toggles.
+- Dropdowns.
+- Calendar selection.
+- Habit completion.
+- Task completion.
+- Reward claiming.
+- XP gain.
+- Level-up.
+- Garden growth.
+- Widget configuration.
+- Page transitions.
+- Empty-state appearance.
+
+Use appropriate motion:
+- Short fade.
+- Subtle scale.
+- Smooth opacity transition.
+- Small slide.
+- Gentle progress animation.
+- Lightweight feedback.
+
+Requirements:
+
+1. No unnecessary bouncing.
+2. No long blocking transitions.
+3. No layout shifts.
+4. No animation that delays a button action.
+5. No animation that blocks scrolling.
+6. No heavy continuous background animations.
+7. No excessive blur or shadow effects.
+8. Respect reduced-motion settings.
+9. Keep touch targets usable.
+10. Ensure all controls remain responsive during animations.
+
+Animations must never be used to hide slow data operations.
+
+For loading operations, show a proper loading indicator and handle timeouts.
+
+The interface must remain responsive on budget Android devices.
+
+---
+
+# 13. ERROR HANDLING AND RECOVERY
+
+Create a consistent error-handling system.
+
+Handle:
+
+- Network unavailable.
+- Request timeout.
+- Server unavailable.
+- Database unavailable.
+- Authentication expiry.
+- Invalid input.
+- Duplicate submission.
+- Permission denied.
+- Sync failure.
+- Storage unavailable.
+- Widget update failure.
+- Notification failure.
+- Unexpected runtime error.
+
+For each error:
+
+1. Record useful technical diagnostics securely.
+2. Show a clear user-friendly message.
+3. Offer retry where appropriate.
+4. Avoid losing unsaved user input.
+5. Prevent duplicate operations.
+6. Avoid exposing internal secrets.
+7. Provide a safe recovery path.
+
+Add appropriate error boundaries and fallback screens.
+
+Do not use empty catch blocks or silently ignore important failures.
+
+---
+
+# 14. DIRECT APK DISTRIBUTION — NO PLAY STORE
+
+The application will be distributed directly using a shareable download link.
+
+Do not upload it to Google Play Store.
+
+Prepare a production Android release.
+
+## APK release requirements
+
+- Production build configuration.
+- Release signing.
+- Stable signing identity.
+- Version name.
+- Monotonically increasing version code.
+- Secure release configuration.
+- Correct application ID.
+- App icon.
+- Splash screen.
+- Permissions review.
+- Network security review.
+- Release build validation.
+- APK integrity verification.
+
+Never commit signing keys or passwords to source control.
+
+If the signing key is not available, stop and ask for secure configuration. Do not generate a replacement signing identity without explaining the consequences.
+
+## Direct download and update system
+
+Prepare a secure HTTPS download and release-update system.
+
+The release system should include:
+
+- Current version.
+- Latest available version.
+- Version code.
+- Release notes.
+- Download URL.
+- Release date.
+- File size.
+- SHA-256 checksum.
+- Minimum supported version where necessary.
+
+Use a secure signed release manifest or equivalent trusted update metadata.
+
+The app should:
+
+1. Check for updates at appropriate intervals.
+2. Notify the user when an update is available.
+3. Show release notes.
+4. Allow the user to initiate the update.
+5. Verify the downloaded package.
+6. Guide the user through Android's supported installation process.
+7. Preserve user data during updates.
+8. Handle interrupted downloads.
+9. Handle failed installation.
+10. Support rollback planning.
+
+Never silently install APK updates or bypass Android security restrictions.
+
+Do not promise automatic installation where Android requires user confirmation.
+
+Use the same application ID and signing identity for future compatible updates.
+
+## Hosting
+
+Inspect the existing confirmed server and hosting configuration.
+
+Use the existing hosting environment where technically suitable.
+
+Do not switch providers just for convenience.
+
+If the current server cannot host APK files safely, recommend a compatible release-storage solution and explain why.
+
+Do not expose server credentials.
+
+Do not claim the download link is live until the actual file has been uploaded and the URL has been verified.
+
+---
+
+# 15. BACKEND AND SERVER RELIABILITY
+
+Audit the existing backend.
+
+Check:
+
+- API authentication.
+- Authorization.
+- Input validation.
+- Rate limiting.
+- Request timeouts.
+- Retry behavior.
+- Database connection management.
+- Connection pooling.
+- Query indexes.
+- Error responses.
+- Logging.
+- Health checks.
+- Background jobs.
+- Notification processing.
+- Reward processing.
+- Leaderboard generation.
+- File and asset delivery.
+
+Avoid unnecessary backend work.
+
+Use caching and efficient queries where appropriate.
+
+Do not perform expensive calculations repeatedly if incremental or cached results are sufficient.
+
+Do not trust client-provided XP, coins, rewards, ranking or ownership information.
+
+---
+
+# 16. LOAD TESTING AND LONG-TERM DATA TESTING
+
+Test the actual deployed or representative staging environment.
+
+Do not perform uncontrolled load tests against production.
+
+Simulate realistic workloads for:
+
+- 100 registered users.
+- 500 registered users.
+- 1,000 registered users.
+- Higher registered-user counts where resources allow.
+- Realistic concurrent sessions, including 50, 100 and higher concurrency where the test environment supports it.
+
+Measure:
+
+- API latency.
+- P50 latency.
+- P95 latency.
+- P99 latency.
+- Error rate.
+- Throughput.
+- Database reads.
+- Database writes.
+- CPU usage.
+- Memory usage.
+- Cache hit ratio.
+- Synchronization delay.
+- Failed requests.
+
+Also test long-term user history:
+
+- 365 days.
+- 730 days.
+- 1,095 days.
+- 1,825 days or more.
+
+Test large gardens, long task histories, extensive journal data and large calendar histories.
+
+Use pagination, indexing, aggregation and incremental calculations where appropriate.
+
+The application must not crash simply because a user has more than 365 days of data.
+
+Do not delete old data to improve performance.
+
+Report the actual test environment and its limitations.
+
+Never claim a load test passed if it was not executed.
+
+---
+
+# 17. AUTOMATED AND MANUAL QA
+
+Create a release test plan covering every module.
+
+Test at minimum:
+
+- Signup.
+- Login.
+- Session persistence.
+- Password recovery.
+- User profile.
+- Public UID.
+- Public profile.
+- Tasks.
+- Habits.
+- Calendar.
+- Focus timer.
+- Analytics.
+- Virtual garden.
+- XP.
+- Coins.
+- Levels.
+- Rewards.
+- 365-day progression.
+- Goals.
+- Journal.
+- Routine builder.
+- Knowledge vault.
+- Notifications.
+- Leaderboard.
+- Offline mode.
+- Online synchronization.
+- Settings.
+- Privacy.
+- Data export.
+- Account deletion.
+- Android widgets.
+- APK installation.
+- APK update.
+
+Test different screen sizes and Android versions available in the environment.
+
+Add automated tests for important business logic and security-sensitive operations.
+
+Do not mark untested devices or OS versions as verified.
+
+---
+
+# 18. FINAL VISUAL QUALITY CHECK
+
+Review the entire application screen by screen.
+
+Ensure:
+
+- No broken layout.
+- No clipped buttons.
+- No overlapping text.
+- No inconsistent spacing.
+- No missing icons.
+- No broken navigation.
+- No accidental scroll locking.
+- No horizontal overflow.
+- No broken keyboard behavior.
+- No unreadable widget content.
+- No inconsistent loading indicators.
+- No visual glitches during transitions.
+
+Keep the existing Botanical Light Theme consistent.
+
+Ensure the application looks polished on small phones, large phones and supported tablet layouts.
+
+---
+
+# 19. RELEASE MANAGEMENT AND APP VERSION
+
+Create a proper versioning system.
+
+Use semantic versioning where appropriate:
+
+MAJOR.MINOR.PATCH
+
+Keep the Android version code increasing for every release.
+
+Add or verify:
+
+- About section.
+- Dynamic app version.
+- Build number.
+- Release notes.
+- Update Center.
+- Developer: Mahadev.
+- Agency: DevSamp.
+
+Make the update system configurable so future updates do not require redesigning the application.
+
+---
+
+# 20. FINAL DEPLOYMENT EXECUTION
+
+After completing the audit, fixes, implementation and testing:
+
+1. Run all relevant checks.
+2. Fix all verified release-blocking issues.
+3. Build the production frontend.
+4. Build the backend if required.
+5. Build the Android release package.
+6. Verify the package and signing configuration.
+7. Verify server connectivity.
+8. Verify database connectivity.
+9. Verify authentication.
+10. Verify update metadata.
+11. Verify the APK download URL after upload.
+12. Verify the production application through real smoke tests.
+
+Do not deploy broken code.
+
+Do not overwrite the existing production environment without a backup and rollback plan.
+
+If deployment requires credentials, approvals or manual steps, prepare everything possible and clearly list the remaining actions.
+
+---
+
+# 21. FINAL REPORT — MANDATORY
+
+At completion, provide a clear production report with these sections:
+
+## A. Project Audit
+- Existing architecture.
+- Confirmed server.
+- Database.
+- Authentication.
+- Android architecture.
+- Major issues found.
+
+## B. Work Completed
+- Bugs fixed.
+- Performance improvements.
+- Database optimizations.
+- Security improvements.
+- Offline improvements.
+- Reward-system fixes.
+- Leaderboard improvements.
+- Widget implementation.
+- UI and animation improvements.
+
+## C. Testing Results
+- Automated tests.
+- Manual tests.
+- Device tests.
+- Load tests.
+- Long-history tests.
+- Garden scalability tests.
+- Failed tests and unresolved issues.
+
+## D. Deployment Status
+Clearly mark each item as:
+- Completed and verified.
+- Implemented but not verified.
+- Blocked.
+- Requires manual action.
+
+Include:
+- Backend deployment status.
+- Frontend deployment status.
+- APK build status.
+- APK signing status.
+- APK hosting status.
+- Verified download URL.
+- Current version.
+- Update system status.
+
+## E. Remaining Actions
+List only the actions that genuinely require my credentials, approval, external setup or manual device testing.
+
+## F. Final Release Decision
+
+Choose one:
+
+- READY FOR RELEASE — all release-blocking checks passed.
+- READY WITH LIMITATIONS — remaining non-critical limitations clearly documented.
+- NOT READY — release-blocking problems remain.
+
+Never declare the project production-ready merely because the build succeeded.
+
+The objective is to deliver a secure, efficient, reliable, beautiful and maintainable Verdant application that is ready for direct APK distribution and future updates.
+
+Work carefully. Preserve the existing project. Test before claiming success. Do not fake deployment, testing, security or performance results.
+
+This is the final production-hardening and launch-preparation phase. Do not add unrelated features beyond the requirements in this prompt.
