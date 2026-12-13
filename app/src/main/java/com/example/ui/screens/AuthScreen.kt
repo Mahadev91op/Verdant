@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -21,12 +22,20 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
 import com.example.R
 import com.example.auth.attemptAutoSignIn
 import com.example.auth.onGoogleSignInClicked
+import com.example.auth.sendPasswordReset
+import com.example.auth.signInWithEmail
+import com.example.auth.signUpWithEmail
 import com.example.ui.components.VerdantCard
 import com.example.ui.components.VerdantLogoBadge
 import com.example.ui.theme.VerdantTheme
@@ -43,6 +52,13 @@ fun AuthScreen(
 
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var infoMessage by remember { mutableStateOf<String?>(null) }
+    var showEmailForm by remember { mutableStateOf(false) }
+    var isSignUpMode by remember { mutableStateOf(true) }
+    var displayName by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var passwordVisible by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         attemptAutoSignIn(
@@ -139,6 +155,23 @@ fun AuthScreen(
 
                 Spacer(Modifier.height(22.dp))
 
+                if (infoMessage != null) {
+                    Surface(
+                        color = c.primarySoft,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 14.dp)
+                    ) {
+                        Text(
+                            text = infoMessage!!,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = c.primaryText,
+                            modifier = Modifier.padding(12.dp)
+                        )
+                    }
+                }
+
                 if (errorMessage != null) {
                     Surface(
                         color = c.errorSoft,
@@ -206,9 +239,209 @@ fun AuthScreen(
                         Text(
                             text = stringResource(R.string.sign_in_google),
                             style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
+                }
+
+                Spacer(Modifier.height(10.dp))
+
+                OutlinedButton(
+                    onClick = {
+                        showEmailForm = !showEmailForm
+                        errorMessage = null
+                        infoMessage = null
+                    },
+                    enabled = !isLoading,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp),
+                    shape = RoundedCornerShape(14.dp),
+                    border = BorderStroke(1.dp, c.outlineStrong)
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Email,
+                        contentDescription = null,
+                        tint = c.onSurface,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = if (showEmailForm) "Hide Email Sign In" else "Use Email & Password",
+                        color = c.onSurface,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+
+                if (showEmailForm) {
+                    Spacer(Modifier.height(14.dp))
+                    HorizontalDivider(color = c.outlineSubtle)
+                    Spacer(Modifier.height(14.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        FilterChip(
+                            selected = isSignUpMode,
+                            onClick = { isSignUpMode = true; errorMessage = null; infoMessage = null },
+                            label = { Text("Create Account", maxLines = 1, softWrap = false) },
+                            modifier = Modifier.weight(1f)
+                        )
+                        FilterChip(
+                            selected = !isSignUpMode,
+                            onClick = { isSignUpMode = false; errorMessage = null; infoMessage = null },
+                            label = { Text("Sign In", maxLines = 1, softWrap = false) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+
+                    Spacer(Modifier.height(10.dp))
+
+                    if (isSignUpMode) {
+                        OutlinedTextField(
+                            value = displayName,
+                            onValueChange = { displayName = it },
+                            label = { Text("Your Name") },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Spacer(Modifier.height(8.dp))
+                    }
+
+                    OutlinedTextField(
+                        value = email,
+                        onValueChange = { email = it },
+                        label = { Text("Email") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Email,
+                            imeAction = ImeAction.Next
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = password,
+                        onValueChange = { password = it },
+                        label = { Text("Password (min 6 chars)") },
+                        singleLine = true,
+                        visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Password,
+                            imeAction = ImeAction.Done
+                        ),
+                        trailingIcon = {
+                            IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                                Icon(
+                                    imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                                    contentDescription = if (passwordVisible) "Hide password" else "Show password"
+                                )
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    if (!isSignUpMode) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End
+                        ) {
+                            TextButton(
+                                onClick = {
+                                    errorMessage = null
+                                    infoMessage = null
+                                    sendPasswordReset(
+                                        email = email,
+                                        scope = scope,
+                                        onSent = { msg -> infoMessage = msg },
+                                        onError = { msg -> errorMessage = msg }
+                                    )
+                                }
+                            ) {
+                                Text("Forgot password?")
+                            }
+                        }
+                    } else {
+                        Spacer(Modifier.height(10.dp))
+                    }
+
+                    Button(
+                        onClick = {
+                            errorMessage = null
+                            infoMessage = null
+                            isLoading = true
+                            if (isSignUpMode) {
+                                signUpWithEmail(
+                                    displayName = displayName,
+                                    email = email,
+                                    password = password,
+                                    scope = scope,
+                                    onAuthSuccess = {
+                                        isLoading = false
+                                        onAuthSuccess()
+                                    },
+                                    onAuthError = { msg ->
+                                        isLoading = false
+                                        errorMessage = msg
+                                    }
+                                )
+                            } else {
+                                signInWithEmail(
+                                    email = email,
+                                    password = password,
+                                    scope = scope,
+                                    onAuthSuccess = {
+                                        isLoading = false
+                                        onAuthSuccess()
+                                    },
+                                    onAuthError = { msg ->
+                                        isLoading = false
+                                        errorMessage = msg
+                                    }
+                                )
+                            }
+                        },
+                        enabled = !isLoading,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = c.secondary,
+                            contentColor = c.onPrimary
+                        )
+                    ) {
+                        Text(
+                            text = if (isSignUpMode) "Create Account" else "Sign In with Email",
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(6.dp))
+
+                TextButton(
+                    onClick = onContinueOffline,
+                    enabled = !isLoading,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                ) {
+                    Text(
+                        text = "Continue Offline (Local Mode)",
+                        color = c.onSurfaceMuted,
+                        maxLines = 1,
+                        softWrap = false
+                    )
                 }
             }
 
