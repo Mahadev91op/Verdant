@@ -5,6 +5,6 @@
   "releaseDate": "2026-12-13",
   "fileSizeBytes": 18760762,
   "sha256Checksum": "6154498c87224c94226638436e8f85205e9c067fc6d0710642031322a1679962",
-  "officialDownloadUrl": "https://REPLACE_WITH_YOUR_VERIFIED_HTTPS_HOST/verdant-v2.1.0-release.apk",
+  "officialDownloadUrl": "https://github.com/Mahadev91op/Verdant/releases/download/v2.1.0/Verdant-v2.1.0-release.apk",
   "releaseNotes": "Verdant 2.1.0: Personalized Study Workspace (custom subjects, topic hierarchy, goals, reminders, analytics, calendar), 30 Native Android Home Screen Widgets, Daily Reward once-per-day integrity fix, streamlined Settings, and responsive UI polish."
 }
